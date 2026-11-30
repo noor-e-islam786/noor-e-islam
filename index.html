@@ -12,49 +12,99 @@ body{background:#f0fdf4;font-family:sans-serif}
 .card{background:white;border-radius:20px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,0.08);margin-bottom:20px}
 .btn{background:#059669;color:white;padding:12px;border-radius:12px;width:100%;font-weight:bold;text-align:center;display:block}
 input,select,textarea{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%;outline:none;background:white}
-.navlink{padding:8px 14px;background:white;border-radius:999px;font-weight:bold;color:#047857}
+.navlink{padding:10px 16px;background:white;border-radius:999px;font-weight:bold;color:#047857;cursor:pointer;border:2px solid #d1fae5}
+.navlink.active{background:#059669;color:white}
+.page{display:none}
+.page.active{display:block}
 #adminPanel{display:none}
+.header-bg{
+background-image:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),url('https://binjavedumrahservice.lovable.app/assets/hero-makkah-DApBz6Gc.jpg');
+background-size:cover;background-position:center;border-radius:24px;padding:30px 15px;
+}
+.header-bg h1{color:white !important;text-shadow:2px 2px 8px black}
+.header-bg p{color:white !important;text-shadow:1px 1px 5px black}
 </style>
 </head>
 <body>
 <div class="max-w-4xl mx-auto p-4">
-<div class="text-center py-6">
-<h1 id="siteTitle" class="text-4xl font-bold text-emerald-700">Noor-e-Islam - Loading...</h1>
+<div class="text-center py-6 header-bg">
+<h1 id="siteTitle" class="text-4xl font-bold">Noor-e-Islam - Loading...</h1>
 <p id="siteTagline" class="text-gray-600 mt-2">Quran - Hadith - Dua</p>
 <div class="flex flex-wrap justify-center gap-2 mt-4">
-<a class="navlink" href="#quran">Quran</a><a class="navlink" href="#hadith">Hadith</a><a class="navlink" href="#dua">Dua</a><a class="navlink" href="#articles">Articles</a><a class="navlink" href="#about">About</a><a class="navlink" href="#privacy">Privacy</a><a class="navlink" href="#contact">Contact</a>
+<button class="navlink" id="btn-quran" onclick="showPage('quran')">Quran</button>
+<button class="navlink" id="btn-hadith" onclick="showPage('hadith')">Hadith</button>
+<button class="navlink" id="btn-dua" onclick="showPage('dua')">Dua / Azkar</button>
+<button class="navlink" id="btn-hajj" onclick="showPage('hajj')">Hajj / Umrah</button>
+<button class="navlink" id="btn-zakat" onclick="showPage('zakat')">Zakat</button>
+<button class="navlink" id="btn-roza" onclick="showPage('roza')">Roza</button>
+<button class="navlink" id="btn-articles" onclick="showPage('articles')">Articles</button>
+<button class="navlink" id="btn-about" onclick="showPage('about')">About</button>
+<button class="navlink" id="btn-privacy" onclick="showPage('privacy')">Privacy</button>
+<button class="navlink" id="btn-contact" onclick="showPage('contact')">Contact</button>
 </div>
-<p id="liveStatus" class="text-xs mt-3 text-green-600 font-bold">● LIVE - Firebase se jura hua</p>
+<p id="liveStatus" class="text-xs mt-3 font-bold">● LIVE - Firebase se jura hua</p>
 </div>
 
-<div id="quran" class="card">
+<div id="home" class="page active card text-center mt-4">
+<h2 class="text-2xl font-bold text-emerald-700">Assalam-o-Alaikum</h2>
+<p class="text-gray-600 mt-3">Upar se kisi bhi button par click karein.<br>Jis par click karengi, sirf wohi khulega.</p>
+<p class="mt-4 text-4xl">🕌</p>
+<p class="text-gray-500 mt-3 text-sm">Quran - Hadith - Dua - Azkar - Hajj - Zakat - Roza</p>
+</div>
+
+<div id="quran" class="page card mt-4">
 <h2 class="text-2xl font-bold text-emerald-700 mb-3">Quran - Parah Search</h2>
 <label class="font-bold text-sm">Parah Number (1 se 30 tak)</label>
 <input id="surahNo" type="number" min="1" max="30" value="1">
 <label class="flex items-center gap-2 mt-3 text-gray-700"><input id="showUrdu" type="checkbox" checked style="width:auto"> Urdu tarjuma bhi dikhayein</label>
 <button class="btn mt-3" onclick="loadQuran()">Parah Dekhein</button>
-<div id="quranBox" class="mt-4 text-gray-500">Yahan Parah aayega...</div>
+<div id="quranBox" class="mt-4 text-gray-500">Parah Dekhein dabayein...</div>
 </div>
 
-<div id="hadith" class="card">
+<div id="hadith" class="page card mt-4">
 <h2 class="text-2xl font-bold text-emerald-700 mb-3">Hadith Search</h2>
 <select id="book"></select>
 <input id="hNo" type="number" value="12" class="mt-3">
 <button class="btn mt-3" onclick="loadHadith()">Hadith Dhoondhein</button>
-<div id="hadithBox" class="mt-4 text-gray-600">Yahan Hadith aayegi...</div>
+<div id="hadithBox" class="mt-4 text-gray-600">Hadith Dhoondhein dabayein...</div>
 </div>
 
-<div id="dua" class="card">
-<h2 class="text-2xl font-bold text-emerald-700 mb-3">Aaj Ki Dua</h2>
-<p id="duaText" class="text-lg">Loading...</p>
-<button class="btn mt-3" onclick="nextDua()">Agli Dua Dekhein</button>
+<div id="dua" class="page card mt-4">
+<h2 class="text-2xl font-bold text-emerald-700 mb-3">Duain Aur Sunnat Azkar</h2>
+<select id="duaCat" onchange="loadDuas()">
+<option value="dailyAdkar">Subah / Shaam Ke Azkar</option>
+<option value="postSalaah">Namaz Ke Baad Ke Azkar</option>
+<option value="usefulDuas">Sab Duain - Safar, Khana, Sona, Ghar</option>
+</select>
+<button class="btn mt-3" onclick="loadDuas()">Dua Dekhein</button>
+<div id="duaBox" class="mt-4 text-gray-500">Dua Dekhein dabayein...</div>
 </div>
 
-<div id="articles" class="card"><h2 class="text-2xl font-bold text-emerald-700 mb-3">Islami Articles</h2><div id="articlesBox"></div></div>
+<div id="hajj" class="page card mt-4">
+<h2 class="text-2xl font-bold text-emerald-700 mb-3">Hajj Aur Umrah Ke Masail</h2>
+<p class="text-gray-600 text-sm">Hajj, Umrah, Ihram, Tawaf, Sai, Mina, Arafat ke masail</p>
+<button class="btn mt-3" onclick="loadFiqh('hajj')">Masail Dekhein</button>
+<div id="hajjBox" class="mt-4 text-gray-500">Masail Dekhein dabayein...</div>
+</div>
 
-<div id="about" class="card"><h2 class="text-2xl font-bold text-emerald-700 mb-3">About Us</h2><p id="aboutText" class="text-gray-700">Loading...</p></div>
-<div id="privacy" class="card"><h2 class="text-2xl font-bold text-emerald-700 mb-3">Privacy Policy</h2><p class="text-gray-700">Hum aapki privacy ka poora khayal rakhte hain. Google AdSense ads dikhane ke liye cookies ka istemal kar sakta hai.</p></div>
-<div id="contact" class="card"><h2 class="text-2xl font-bold text-emerald-700 mb-3">Contact Us</h2><p class="text-gray-700 mb-3">Email: <span id="contactEmail">loading...</span></p><input placeholder="Apna Naam"><input placeholder="Apna Email" class="mt-3"><textarea placeholder="Apna Paigham" rows="3" class="mt-3"></textarea><button class="btn mt-3" onclick="alert('Shukriya!')">Paigham Bhejein</button></div>
+<div id="zakat" class="page card mt-4">
+<h2 class="text-2xl font-bold text-emerald-700 mb-3">Zakat Ke Masail</h2>
+<p class="text-gray-600 text-sm">Zakat kab farz hai, kitni, kis par, kis ko deni hai</p>
+<button class="btn mt-3" onclick="loadFiqh('zakat')">Masail Dekhein</button>
+<div id="zakatBox" class="mt-4 text-gray-500">Masail Dekhein dabayein...</div>
+</div>
+
+<div id="roza" class="page card mt-4">
+<h2 class="text-2xl font-bold text-emerald-700 mb-3">Roza Ke Masail</h2>
+<p class="text-gray-600 text-sm">Ramzan, Roza tootne wali cheezein, Sehri, Iftari, Qaza, Kaffara</p>
+<button class="btn mt-3" onclick="loadFiqh('roza')">Masail Dekhein</button>
+<div id="rozaBox" class="mt-4 text-gray-500">Masail Dekhein dabayein...</div>
+</div>
+
+<div id="articles" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700 mb-3">Islami Articles</h2><div id="articlesBox"></div></div>
+<div id="about" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700 mb-3">About Us</h2><p id="aboutText" class="text-gray-700">Loading...</p></div>
+<div id="privacy" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700 mb-3">Privacy Policy</h2><p class="text-gray-700">Hum aapki privacy ka poora khayal rakhte hain. Google AdSense ads dikhane ke liye cookies ka istemal kar sakta hai.</p></div>
+<div id="contact" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700 mb-3">Contact Us</h2><p class="text-gray-700 mb-3">Email: <span id="contactEmail">loading...</span></p><input placeholder="Apna Naam"><input placeholder="Apna Email" class="mt-3"><textarea placeholder="Apna Paigham" rows="3" class="mt-3"></textarea><button class="btn mt-3" onclick="alert('Shukriya!')">Paigham Bhejein</button></div>
 
 <div id="loginBox" class="card text-center">
 <h2 class="text-lg font-bold">Admin Login</h2>
@@ -65,14 +115,13 @@ input,select,textarea{border:2px solid #d1fae5;padding:12px;border-radius:12px;w
 
 <div id="adminPanel" class="card" style="border:3px solid #059669">
 <h2 class="text-2xl font-bold text-red-600">ADMIN PORTAL - FIREBASE LIVE</h2>
-<p class="text-sm text-green-600 font-bold">Ab SAVE dabate hi sab ke paas LIVE update ho jayega. Dobara upload ki zaroorat NAHI!</p>
+<p class="text-sm text-green-600 font-bold">Ab SAVE dabate hi sab ke paas LIVE update ho jayega.</p>
 <label class="font-bold mt-4 block">1. Site Ka Naam</label><input id="aTitle" class="mt-1">
 <label class="font-bold mt-4 block">2. Tagline</label><input id="aTagline" class="mt-1">
 <label class="font-bold mt-4 block">3. Contact Email</label><input id="aEmail" class="mt-1">
 <label class="font-bold mt-4 block">4. About Us</label><textarea id="aAbout" rows="3" class="mt-1"></textarea>
-<label class="font-bold mt-4 block">5. Duain (Har line par 1)</label><textarea id="aDuas" rows="5" class="mt-1"></textarea>
-<label class="font-bold mt-4 block">6. Articles (Title | Text)</label><textarea id="aArticles" rows="6" class="mt-1"></textarea>
-<label class="font-bold mt-4 block">7. Hadith Books (Naam | API URL)</label><textarea id="aBooks" rows="5" class="mt-1"></textarea>
+<label class="font-bold mt-4 block">5. Articles (Title | Text)</label><textarea id="aArticles" rows="6" class="mt-1"></textarea>
+<label class="font-bold mt-4 block">6. Hadith Books (Naam | API URL)</label><textarea id="aBooks" rows="5" class="mt-1"></textarea>
 <button class="btn mt-4" onclick="saveAdmin()">SAVE - LIVE KARO SAB KE LIYE</button>
 </div>
 <p class="text-center text-gray-400 text-sm pb-6">Copyright 2026 Noor-e-Islam</p>
@@ -95,14 +144,11 @@ const firebaseConfig = {
 let DEFAULTS = {
 title:"Noor-e-Islam", tagline:"Quran - Hadith - Dua - Islami Maloomat", email:"nooreislam786@gmail.com",
 about:"Noor-e-Islam ek Islami website hai jiska maqsad Quran, Hadith aur Dua ko aasan Urdu me logon tak pahunchana hai.",
-duas:["Aye hamare Rab! Humein duniya me bhi bhalai de aur aakhirat me bhi bhalai de aur humein aag ke azab se bacha. Ameen.","Aye Allah! Humein seedha rasta dikha.","Ya Allah! Hamare dilon ko apne deen par qaim rakh. Ameen."],
-articles:["Surah Yaseen Ki Fazilat | Surah Yaseen ko Quran ka dil kaha jata hai. Ise subah parhne se din bhar barkat hoti hai.","Namaz Ki Ahmiyat | Namaz Deen ka satoon hai. Rozana 5 waqt ki namaz Musalman par farz hai."],
-books:["Sahih Bukhari | https://api.hadith.gading.dev/books/bukhari/{no}","Sahih Muslim | https://api.hadith.gading.dev/books/muslim/{no}","Sunan Abu Dawood | https://api.hadith.gading.dev/books/abu-daud/{no}"],
-quranApi:"https://api.alquran.cloud/v1/juz/{n}/quran-uthmani"
+articles:["Surah Yaseen Ki Fazilat | Surah Yaseen ko Quran ka dil kaha jata hai. Ise subah parhne se din bhar barkat hoti hai.","Namaz Ki Ahmiyat | Namaz Deen ka satoon hai. Rozana 5 waqt ki namaz Musalman par farz hai.","Hajj Ki Fazilat | Hajj Islam ka 5wan rukn hai, jo sahib-e-istitaat par zindagi me 1 baar farz hai.","Zakat Ki Ahmiyat | Zakat maal ko paak karti hai, gareebon ka haq hai.","Roze Ki Fazilat | Roza taqwa sikhata hai, Ramzan me jannat ke darwaze khol diye jate hain."],
+books:["Sahih Bukhari | https://api.hadith.gading.dev/books/bukhari/{no}","Sahih Muslim | https://api.hadith.gading.dev/books/muslim/{no}","Sunan Abu Dawood | https://api.hadith.gading.dev/books/abu-daud/{no}"]
 };
 
 let SETTINGS = DEFAULTS;
-let duaIndex = 0;
 let db = null;
 try{
 const app = initializeApp(firebaseConfig);
@@ -120,20 +166,32 @@ document.getElementById('siteTitle').innerText = SETTINGS.title;
 document.getElementById('siteTagline').innerText = SETTINGS.tagline;
 document.getElementById('contactEmail').innerText = SETTINGS.email;
 document.getElementById('aboutText').innerText = SETTINGS.about;
-document.getElementById('duaText').innerText = SETTINGS.duas[0] || "";
-document.getElementById('articlesBox').innerHTML = SETTINGS.articles.map(a=>{let p=a.split('|'); return `<h3 class="font-bold text-lg mt-4">${p[0]||''}</h3><p class="text-gray-700 mt-1">${p[1]||''}</p>`;}).join('');
-document.getElementById('book').innerHTML = SETTINGS.books.map((b,i)=>{let p=b.split('|'); return `<option value="${i}">${(p[0]||'Book').trim()}</option>`;}).join('');
+document.getElementById('articlesBox').innerHTML = (SETTINGS.articles||[]).map(a=>{let p=a.split('|'); return `<h3 class="font-bold text-lg mt-4">${p[0]||''}</h3><p class="text-gray-700 mt-1">${p[1]||''}</p>`;}).join('');
+document.getElementById('book').innerHTML = (SETTINGS.books||[]).map((b,i)=>{let p=b.split('|'); return `<option value="${i}">${(p[0]||'Book').trim()}</option>`;}).join('');
 document.getElementById('aTitle').value = SETTINGS.title;
 document.getElementById('aTagline').value = SETTINGS.tagline;
 document.getElementById('aEmail').value = SETTINGS.email;
 document.getElementById('aAbout').value = SETTINGS.about;
-document.getElementById('aDuas').value = SETTINGS.duas.join("\n");
-document.getElementById('aArticles').value = SETTINGS.articles.join("\n");
-document.getElementById('aBooks').value = SETTINGS.books.join("\n");
+document.getElementById('aArticles').value = (SETTINGS.articles||[]).join("\n");
+document.getElementById('aBooks').value = (SETTINGS.books||[]).join("\n");
 }
 window.applySettings = applySettings;
 
-window.nextDua = function(){ duaIndex = (duaIndex+1) % SETTINGS.duas.length; document.getElementById('duaText').innerText = SETTINGS.duas[duaIndex]; }
+window.showPage = function(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.navlink').forEach(b=>b.classList.remove('active'));
+let el=document.getElementById(id);
+if(el) el.classList.add('active');
+let btn=document.getElementById('btn-'+id);
+if(btn) btn.classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+if(id==='quran' && document.getElementById('quranBox').innerText.includes('dabayein')) loadQuran();
+if(id==='dua' && document.getElementById('duaBox').innerText.includes('dabayein')) loadDuas();
+if(id==='hajj' && document.getElementById('hajjBox').innerText.includes('dabayein')) loadFiqh('hajj');
+if(id==='zakat' && document.getElementById('zakatBox').innerText.includes('dabayein')) loadFiqh('zakat');
+if(id==='roza' && document.getElementById('rozaBox').innerText.includes('dabayein')) loadFiqh('roza');
+}
+
 window.checkAdmin = function(){
 if(document.getElementById('adminPass').value === '12345'){ document.getElementById('adminPanel').style.display='block'; alert('Admin Khul Gaya!'); } else alert('Ghalat Password!');
 }
@@ -143,11 +201,10 @@ SETTINGS.title = document.getElementById('aTitle').value;
 SETTINGS.tagline = document.getElementById('aTagline').value;
 SETTINGS.email = document.getElementById('aEmail').value;
 SETTINGS.about = document.getElementById('aAbout').value;
-SETTINGS.duas = document.getElementById('aDuas').value.split("\n").filter(x=>x.trim());
 SETTINGS.articles = document.getElementById('aArticles').value.split("\n").filter(x=>x.trim());
 SETTINGS.books = document.getElementById('aBooks').value.split("\n").filter(x=>x.trim());
 if(db){ await set(ref(db,'settings'), SETTINGS); alert('LIVE HO GAYA!'); }
-else alert('Firebase nahi jura, pehle Config lagao.');
+else alert('Firebase nahi jura.');
 }
 
 window.loadQuran = async function(){
@@ -176,7 +233,38 @@ let idx=document.getElementById('book').value; let no=document.getElementById('h
 let parts=(SETTINGS.books[idx]||"").split('|'); let bookName=(parts[0]||'Book').trim(); let apiUrl=(parts[1]||'').trim().replace('{no}',no);
 try{ let r=await fetch(apiUrl); let j=await r.json(); if(j.data && j.data.contents){let h=j.data.contents; box.innerHTML=`<b>Hadith No: ${no} - ${bookName}</b><div class="arabic mt-3">${h.arab}</div><p class="mt-3">${h.id}</p>`; return;} box.innerHTML="API format alag hai."; }catch(e){box.innerHTML="API fail.";}
 }
-applySettings(); loadQuran();
-</script>
-</body>
-</html>
+window.loadDuas = async function(){
+let cat=document.getElementById('duaCat').value;
+let box=document.getElementById('duaBox');
+box.innerHTML="Duain Load ho rahi hain...";
+try{
+let r=await fetch(`https://dua-data-api.vercel.app/api/${cat}`);
+let j=await r.json();
+let list = j.data || j.duas || j.azkar || j || [];
+if(!Array.isArray(list)){ list = Object.values(list).flat(); }
+let html = list.slice(0,30).map(d=>{
+if(typeof d==='string') return `<div class="mb-3 border-b pb-3"><p class="arabic">${d}</p></div>`;
+let arabic = d.arabic || d.arabicText || d.text || d.dua || "";
+let trans = d.transliteration || d.translit || "";
+let urdu = d.urdu || d.translation || d.english || d.meaning || d.benefit || "";
+let title = d.title || d.name || d.category || d.id || "Dua";
+let rep = d.repeat || d.count || d.repetitions;
+return `<div class="mb-4 border-b pb-3"><b class="text-emerald-700">${title}</b>${arabic?`<p class="arabic mt-2">${arabic}</p>`:''}${trans?`<p class="mt-2 text-gray-500 italic">${trans}</p>`:''}${urdu?`<p class="mt-2 text-gray-700">${urdu}</p>`:''}${rep?`<p class="mt-1 font-bold text-sm">Repeat: ${rep} baar</p>`:''}</div>`;
+}).join('');
+box.innerHTML = html || "Koi Dua nahi mili, dobara try karein.";
+}catch(e){ box.innerHTML="Internet check karein, dobara try karein."; }
+}
+
+// HAJJ / ZAKAT / ROZA - FIQH API
+let FIQH_CACHE = null;
+window.loadFiqh = async function(type){
+let boxId = type==='hajj' ? 'hajjBox' : type==='zakat' ? 'zakatBox' : 'rozaBox';
+let box=document.getElementById(boxId);
+box.innerHTML="Masail Load ho rahe hain...";
+try{
+if(!FIQH_CACHE){
+let r=await fetch(`https://dua-data-api.vercel.app/api/fiqhBasics`);
+let j=await r.json();
+let all = j.data || j.fiqh || j || [];
+if(!Array.isArray(all)){
+  // agar
