@@ -73,9 +73,14 @@ background-size:cover;background-position:center;border-radius:24px;padding:30px
 <div id="dua" class="page card mt-4">
 <h2 class="text-2xl font-bold text-emerald-700 mb-3">Duain Aur Sunnat Azkar</h2>
 <select id="duaCat" onchange="loadDuas()">
-<option value="dailyAdkar">Subah / Shaam Ke Azkar</option>
-<option value="postSalaah">Namaz Ke Baad Ke Azkar</option>
-<option value="usefulDuas">Sab Duain - Safar, Khana, Sona, Ghar</option>
+<option value="morning">Subah Ke Azkar</option>
+<option value="evening">Shaam Ke Azkar</option>
+<option value="after-prayer">Namaz Ke Baad Ke Azkar</option>
+<option value="before-sleep">Sone Se Pehle Ki Duain</option>
+<option value="travel">Safar Ki Duain</option>
+<option value="food">Khane Peene Ki Duain</option>
+<option value="home">Ghar Ki Duain</option>
+<option value="all">Sab Duain</option>
 </select>
 <button class="btn mt-3" onclick="loadDuas()">Dua Dekhein</button>
 <div id="duaBox" class="mt-4 text-gray-500">Dua Dekhein dabayein...</div>
@@ -145,155 +150,4 @@ const firebaseConfig = {
 let DEFAULTS = {
 title:"Noor-e-Islam", tagline:"Quran - Hadith - Dua - Islami Maloomat", email:"nooreislam786@gmail.com",
 about:"Noor-e-Islam ek Islami website hai jiska maqsad Quran, Hadith aur Dua ko aasan Urdu me logon tak pahunchana hai.",
-articles:["Surah Yaseen Ki Fazilat | Surah Yaseen ko Quran ka dil kaha jata hai. Ise subah parhne se din bhar barkat hoti hai.","Namaz Ki Ahmiyat | Namaz Deen ka satoon hai. Rozana 5 waqt ki namaz Musalman par farz hai.","Hajj Ki Fazilat | Hajj Islam ka 5wan rukn hai, jo sahib-e-istitaat par zindagi me 1 baar farz hai.","Zakat Ki Ahmiyat | Zakat maal ko paak karti hai, gareebon ka haq hai.","Roze Ki Fazilat | Roza taqwa sikhata hai, Ramzan me jannat ke darwaze khol diye jate hain."],
-books:["Sahih Bukhari | https://api.hadith.gading.dev/books/bukhari/{no}","Sahih Muslim | https://api.hadith.gading.dev/books/muslim/{no}","Sunan Abu Dawood | https://api.hadith.gading.dev/books/abu-daud/{no}"]
-};
-
-let SETTINGS = DEFAULTS;
-let db = null;
-try{
-const app = initializeApp(firebaseConfig);
-db = getDatabase(app);
-const settingsRef = ref(db, 'settings');
-onValue(settingsRef, (snap)=>{
-if(snap.exists()){ SETTINGS = snap.val(); applySettings(); }
-else{ set(settingsRef, DEFAULTS); }
-});
-document.getElementById('liveStatus').innerText = "● LIVE - Firebase se jura hua";
-}catch(e){ document.getElementById('liveStatus').innerText = "⚠ Firebase Config nahi lagi"; applySettings(); }
-
-function applySettings(){
-document.getElementById('siteTitle').innerText = SETTINGS.title;
-document.getElementById('siteTagline').innerText = SETTINGS.tagline;
-document.getElementById('contactEmail').innerText = SETTINGS.email;
-document.getElementById('aboutText').innerText = SETTINGS.about;
-document.getElementById('articlesBox').innerHTML = (SETTINGS.articles||[]).map(a=>{let p=a.split('|'); return `<h3 class="font-bold text-lg mt-4">${p[0]||''}</h3><p class="text-gray-700 mt-1">${p[1]||''}</p>`;}).join('');
-document.getElementById('book').innerHTML = (SETTINGS.books||[]).map((b,i)=>{let p=b.split('|'); return `<option value="${i}">${(p[0]||'Book').trim()}</option>`;}).join('');
-document.getElementById('aTitle').value = SETTINGS.title;
-document.getElementById('aTagline').value = SETTINGS.tagline;
-document.getElementById('aEmail').value = SETTINGS.email;
-document.getElementById('aAbout').value = SETTINGS.about;
-document.getElementById('aArticles').value = (SETTINGS.articles||[]).join("\n");
-document.getElementById('aBooks').value = (SETTINGS.books||[]).join("\n");
-}
-window.applySettings = applySettings;
-
-window.showPage = function(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.querySelectorAll('.navlink').forEach(b=>b.classList.remove('active'));
-let el=document.getElementById(id);
-if(el) el.classList.add('active');
-let btn=document.getElementById('btn-'+id);
-if(btn) btn.classList.add('active');
-window.scrollTo({top:0,behavior:'smooth'});
-if(id==='quran' && document.getElementById('quranBox').innerText.includes('dabayein')) loadQuran();
-if(id==='dua' && document.getElementById('duaBox').innerText.includes('dabayein')) loadDuas();
-if(id==='hajj' && document.getElementById('hajjBox').innerText.includes('dabayein')) loadFiqh('hajj');
-if(id==='zakat' && document.getElementById('zakatBox').innerText.includes('dabayein')) loadFiqh('zakat');
-if(id==='roza' && document.getElementById('rozaBox').innerText.includes('dabayein')) loadFiqh('roza');
-}
-
-window.checkAdmin = function(){
-if(document.getElementById('adminPass').value === 'Noor@2026'){ document.getElementById('adminPanel').style.display='block'; alert('Admin Khul Gaya!'); } else alert('Ghalat Password!');
-}
-// SIRF ?admin=1 LIKHNE PAR LOGIN BOX DIKHEGA, WARNA NAHI
-if(window.location.search.includes('admin=1')){ document.getElementById('loginBox').style.display='block'; document.getElementById('loginBox').scrollIntoView(); }
-window.saveAdmin = async function(){
-SETTINGS.title = document.getElementById('aTitle').value;
-SETTINGS.tagline = document.getElementById('aTagline').value;
-SETTINGS.email = document.getElementById('aEmail').value;
-SETTINGS.about = document.getElementById('aAbout').value;
-SETTINGS.articles = document.getElementById('aArticles').value.split("\n").filter(x=>x.trim());
-SETTINGS.books = document.getElementById('aBooks').value.split("\n").filter(x=>x.trim());
-if(db){ await set(ref(db,'settings'), SETTINGS); alert('LIVE HO GAYA!'); }
-else alert('Firebase nahi jura.');
-}
-
-window.loadQuran = async function(){
-let n=document.getElementById('surahNo').value||1;
-if(n<1) n=1; if(n>30) n=30;
-document.getElementById('surahNo').value=n;
-let box=document.getElementById('quranBox'); box.innerHTML="Parah Load ho raha hai...";
-let showUrdu=document.getElementById('showUrdu').checked;
-try{
-let r=await fetch(`https://api.alquran.cloud/v1/juz/${n}/quran-uthmani`);
-let j=await r.json();
-let urduMap={};
-if(showUrdu){
-let ru=await fetch(`https://api.alquran.cloud/v1/juz/${n}/ur.junagarhi`);
-let ju=await ru.json();
-ju.data.ayahs.forEach(a=>{ urduMap[a.number]=a.text; });
-}
-let html=`<b class="text-emerald-700 text-lg">Parah ${n}</b><div class="mt-3">`;
-html+=j.data.ayahs.map(a=>`<div class="mb-4 border-b pb-3"><p class="arabic">${a.text}</p>${showUrdu?`<p class="urdu mt-2">${urduMap[a.number]||''}</p>`:''}</div>`).join('');
-html+=`</div>`;
-box.innerHTML=html;
-}catch(e){box.innerHTML="Dobara try karein. Internet check karein.";}
-}
-window.loadHadith = async function(){
-let idx=document.getElementById('book').value; let no=document.getElementById('hNo').value||12; let box=document.getElementById('hadithBox'); box.innerHTML="Hadith Load Ho Rahi Hai...";
-let parts=(SETTINGS.books[idx]||"").split('|'); let bookName=(parts[0]||'Book').trim(); let apiUrl=(parts[1]||'').trim().replace('{no}',no);
-try{ let r=await fetch(apiUrl); let j=await r.json(); if(j.data && j.data.contents){let h=j.data.contents; box.innerHTML=`<b>Hadith No: ${no} - ${bookName}</b><div class="arabic mt-3">${h.arab}</div><p class="mt-3">${h.id}</p>`; return;} box.innerHTML="API format alag hai."; }catch(e){box.innerHTML="API fail.";}
-}
-window.loadDuas = async function(){
-let cat=document.getElementById('duaCat').value;
-let box=document.getElementById('duaBox');
-box.innerHTML="Duain Load ho rahi hain...";
-try{
-let r=await fetch(`https://dua-data-api.vercel.app/api/${cat}`);
-let j=await r.json();
-let list = j.data || j.duas || j.azkar || j || [];
-if(!Array.isArray(list)){ list = Object.values(list).flat(); }
-let html = list.slice(0,30).map(d=>{
-if(typeof d==='string') return `<div class="mb-3 border-b pb-3"><p class="arabic">${d}</p></div>`;
-let arabic = d.arabic || d.arabicText || d.text || d.dua || "";
-let trans = d.transliteration || d.translit || "";
-let urdu = d.urdu || d.translation || d.english || d.meaning || d.benefit || "";
-let title = d.title || d.name || d.category || d.id || "Dua";
-let rep = d.repeat || d.count || d.repetitions;
-return `<div class="mb-4 border-b pb-3"><b class="text-emerald-700">${title}</b>${arabic?`<p class="arabic mt-2">${arabic}</p>`:''}${trans?`<p class="mt-2 text-gray-500 italic">${trans}</p>`:''}${urdu?`<p class="mt-2 text-gray-700">${urdu}</p>`:''}${rep?`<p class="mt-1 font-bold text-sm">Repeat: ${rep} baar</p>`:''}</div>`;
-}).join('');
-box.innerHTML = html || "Koi Dua nahi mili, dobara try karein.";
-}catch(e){ box.innerHTML="Internet check karein, dobara try karein."; }
-}
-
-let FIQH_CACHE = null;
-window.loadFiqh = async function(type){
-let boxId = type==='hajj' ? 'hajjBox' : type==='zakat' ? 'zakatBox' : 'rozaBox';
-let box=document.getElementById(boxId);
-box.innerHTML="Masail Load ho rahe hain...";
-try{
-if(!FIQH_CACHE){
-let r=await fetch(`https://dua-data-api.vercel.app/api/fiqhBasics`);
-let j=await r.json();
-let all = j.data || j.fiqh || j || [];
-if(!Array.isArray(all)){
-  let tmp=[];
-  Object.values(all).forEach(v=>{ if(Array.isArray(v)) tmp.push(...v); else if(v.rulings) tmp.push(...v.rulings); else if(v.items) tmp.push(...v.items); });
-  all=tmp;
-}
-FIQH_CACHE=all;
-}
-let keys = type==='hajj' ? ['hajj','umrah','ihram','tawaf','sai','mina','arafat','muzdalifah'] : type==='zakat' ? ['zakat','sadaqah','charity','nisab'] : ['fast','fasting','ramadan','roza','sawm','sehri','iftar','suhoor','qaza','kaffara'];
-let filtered = FIQH_CACHE.filter(d=>{
-let txt = JSON.stringify(d).toLowerCase();
-return keys.some(k=>txt.includes(k));
-});
-if(filtered.length===0) filtered = FIQH_CACHE.slice(0,15);
-let html = filtered.slice(0,25).map(d=>{
-if(typeof d==='string') return `<div class="mb-3 border-b pb-3"><p>${d}</p></div>`;
-let title = d.title || d.question || d.name || d.topic || d.heading || "Masla";
-let answer = d.answer || d.ruling || d.text || d.description || d.explanation || d.details || "";
-let arabic = d.arabic || d.arabicText || "";
-let ref = d.source || d.reference || d.evidence || "";
-return `<div class="mb-4 border-b pb-3"><b class="text-emerald-700 text-lg">${title}</b>${arabic?`<p class="arabic mt-2">${arabic}</p>`:''}<p class="mt-2 text-gray-700 leading-relaxed">${answer}</p>${ref?`<p class="mt-1 text-xs text-gray-500">Hawala: ${ref}</p>`:''}</div>`;
-}).join('');
-box.innerHTML = html || "Masail nahi mile, dobara try karein.";
-}catch(e){
-box.innerHTML="API se masail nahi aaye. Internet check karein.";
-}
-}
-applySettings();
-</script>
-</body>
-</html>
+articles:["Surah Yaseen Ki Fazilat | Surah Yaseen ko Quran ka dil kaha jata hai. Ise subah parhne se din bhar barkat hoti hai.","Namaz Ki Ahmiyat | Namaz Deen ka satoon hai. Rozana 5 waqt ki namaz Musalman par farz hai.","Hajj Ki Fazilat | Hajj Islam ka 5wan rukn hai, jo sahib-e-istitaat par zindagi me 1 baar
