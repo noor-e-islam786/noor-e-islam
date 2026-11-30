@@ -17,6 +17,7 @@ input,select,textarea{border:2px solid #d1fae5;padding:12px;border-radius:12px;w
 .page{display:none}
 .page.active{display:block}
 #adminPanel{display:none}
+#loginBox{display:none}
 .header-bg{
 background-image:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),url('https://binjavedumrahservice.lovable.app/assets/hero-makkah-DApBz6Gc.jpg');
 background-size:cover;background-position:center;border-radius:24px;padding:30px 15px;
@@ -108,8 +109,8 @@ background-size:cover;background-position:center;border-radius:24px;padding:30px
 
 <div id="loginBox" class="card text-center">
 <h2 class="text-lg font-bold">Admin Login</h2>
-<p class="text-sm text-gray-500">Link ke aakhir me ?admin=1 likho, phir password daalo.</p>
-<input id="adminPass" type="password" placeholder="Password - 12345" class="mt-3">
+<p class="text-sm text-gray-500">Admin ke liye hai.</p>
+<input id="adminPass" type="password" placeholder="Password" class="mt-3">
 <button class="btn mt-3" onclick="checkAdmin()">Admin Kholo</button>
 </div>
 
@@ -193,9 +194,10 @@ if(id==='roza' && document.getElementById('rozaBox').innerText.includes('dabayei
 }
 
 window.checkAdmin = function(){
-if(document.getElementById('adminPass').value === '12345'){ document.getElementById('adminPanel').style.display='block'; alert('Admin Khul Gaya!'); } else alert('Ghalat Password!');
+if(document.getElementById('adminPass').value === 'Noor@2026'){ document.getElementById('adminPanel').style.display='block'; alert('Admin Khul Gaya!'); } else alert('Ghalat Password!');
 }
-if(window.location.search.includes('admin=1')){ document.getElementById('loginBox').scrollIntoView(); }
+// SIRF ?admin=1 LIKHNE PAR LOGIN BOX DIKHEGA, WARNA NAHI
+if(window.location.search.includes('admin=1')){ document.getElementById('loginBox').style.display='block'; document.getElementById('loginBox').scrollIntoView(); }
 window.saveAdmin = async function(){
 SETTINGS.title = document.getElementById('aTitle').value;
 SETTINGS.tagline = document.getElementById('aTagline').value;
@@ -255,7 +257,6 @@ box.innerHTML = html || "Koi Dua nahi mili, dobara try karein.";
 }catch(e){ box.innerHTML="Internet check karein, dobara try karein."; }
 }
 
-// HAJJ / ZAKAT / ROZA - FIQH API
 let FIQH_CACHE = null;
 window.loadFiqh = async function(type){
 let boxId = type==='hajj' ? 'hajjBox' : type==='zakat' ? 'zakatBox' : 'rozaBox';
@@ -267,4 +268,32 @@ let r=await fetch(`https://dua-data-api.vercel.app/api/fiqhBasics`);
 let j=await r.json();
 let all = j.data || j.fiqh || j || [];
 if(!Array.isArray(all)){
-  // agar
+  let tmp=[];
+  Object.values(all).forEach(v=>{ if(Array.isArray(v)) tmp.push(...v); else if(v.rulings) tmp.push(...v.rulings); else if(v.items) tmp.push(...v.items); });
+  all=tmp;
+}
+FIQH_CACHE=all;
+}
+let keys = type==='hajj' ? ['hajj','umrah','ihram','tawaf','sai','mina','arafat','muzdalifah'] : type==='zakat' ? ['zakat','sadaqah','charity','nisab'] : ['fast','fasting','ramadan','roza','sawm','sehri','iftar','suhoor','qaza','kaffara'];
+let filtered = FIQH_CACHE.filter(d=>{
+let txt = JSON.stringify(d).toLowerCase();
+return keys.some(k=>txt.includes(k));
+});
+if(filtered.length===0) filtered = FIQH_CACHE.slice(0,15);
+let html = filtered.slice(0,25).map(d=>{
+if(typeof d==='string') return `<div class="mb-3 border-b pb-3"><p>${d}</p></div>`;
+let title = d.title || d.question || d.name || d.topic || d.heading || "Masla";
+let answer = d.answer || d.ruling || d.text || d.description || d.explanation || d.details || "";
+let arabic = d.arabic || d.arabicText || "";
+let ref = d.source || d.reference || d.evidence || "";
+return `<div class="mb-4 border-b pb-3"><b class="text-emerald-700 text-lg">${title}</b>${arabic?`<p class="arabic mt-2">${arabic}</p>`:''}<p class="mt-2 text-gray-700 leading-relaxed">${answer}</p>${ref?`<p class="mt-1 text-xs text-gray-500">Hawala: ${ref}</p>`:''}</div>`;
+}).join('');
+box.innerHTML = html || "Masail nahi mile, dobara try karein.";
+}catch(e){
+box.innerHTML="API se masail nahi aaye. Internet check karein.";
+}
+}
+applySettings();
+</script>
+</body>
+</html>
