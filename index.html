@@ -1,24 +1,226 @@
-<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noor-e-Islam</title><script src="https://cdn.tailwindcss.com"></script><script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script><script>const firebaseConfig={apiKey:"AIzaSyAlad308XHGfbGVFmJxRqV5VkJ6wqbcSFM",authDomain:"noor-e-islam-a8d0a.firebaseapp.com",projectId:"noor-e-islam-a8d0a",storageBucket:"noor-e-islam-a8d0a.firebasestorage.app",messagingSenderId:"597064590424",appId:"1:597064590424:web:d5c3d248980a47cd30162d"};firebase.initializeApp(firebaseConfig);const auth=firebase.auth();const db=firebase.firestore();</script><style>body{background:#f0fdf4;font-family:sans-serif}.arabic{font-size:26px;line-height:2.1;direction:rtl;text-align:right}.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.08);margin-bottom:20px}.btn{background:#059669;color:#fff;padding:12px;border-radius:12px;width:100%;font-weight:bold}input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%;outline:none;background:#fff}.navlink{padding:10px 14px;background:#fff;border-radius:999px;font-weight:bold;color:#047857;cursor:pointer;border:2px solid #d1fae5}.navlink.active{background:#059669;color:#fff}.page{display:none}.page.active{display:block}#adminPanel,#loginBox{display:none}.daleelBox{background:#f0fdf4;border-right:4px solid #059669;padding:12px;border-radius:10px;margin-top:8px;font-size:14px;line-height:1.8}#loginGate{position:fixed;top:0;left:0;width:100%;height:100%;background-image:linear-gradient(rgba(4,60,40,.92),rgba(0,0,0,.95)),url('https://upload.wikimedia.org/wikipedia/commons/8/8f/Green_Dome%2C_Medina.jpg');background-size:cover;background-position:center;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}#mainContent{display:none}.googleBtn{background:#fff;border:2px solid #dadce0;padding:12px;border-radius:12px;width:100%;font-weight:bold}.userTable{width:100%;font-size:13px;border-collapse:collapse}.userTable th,.userTable td{border:1px solid #d1fae5;padding:8px;text-align:left}.userTable th{background:#059669;color:#fff}.searchBtn,.langBtn,.tarjumaBtn{padding:10px 8px;background:#ecfdf5;border:2px solid #a7f3d0;border-radius:12px;font-weight:bold;color:#065f46;cursor:pointer;text-align:center;font-size:13px}.searchBtn.active,.langBtn.active,.tarjumaBtn.active{background:#059669;color:#fff}</style></head><body>
-<div id="loginGate"><div style="max-width:400px;width:100%;text-align:center"><div style="background:#fff;border-radius:24px;padding:26px"><p class="text-5xl">🕌</p><h1 class="text-3xl font-bold text-emerald-700 mt-2">Noor-e-Islam</h1><p class="text-gray-500 text-sm">Quran - Hadith - Dua - Fiqhi Masail</p><p class="font-bold mt-4">Login karein</p><button class="googleBtn mt-4" onclick="googleLoginReal()">G Google Se Login</button><p class="text-center text-xs my-3">--- YA ---</p><input id="gateName" placeholder="Apna Naam"><input id="gateEmail" type="email" placeholder="Gmail" class="mt-2"><button class="btn mt-4" onclick="doGateLogin()">✅ Login Karein</button><p id="loginError" class="text-red-500 text-sm mt-2"></p></div></div></div>
-<div id="mainContent"><div class="max-w-4xl mx-auto p-4">
-<div class="flex justify-between bg-white rounded-full p-2 px-4 mb-3 shadow"><div id="userInfo" class="text-sm font-bold">👤 Guest</div><button onclick="logoutUser()" class="bg-gray-500 text-white px-4 py-1 rounded-full font-bold text-sm">Logout</button></div>
-<div class="bg-emerald-700 text-white text-center rounded-3xl p-6"><h1 class="text-4xl font-bold">Noor-e-Islam</h1><p class="mt-2">Quran 114 Surah + Sihah Sitta + Dua Mukammal</p><div class="flex flex-wrap justify-center gap-2 mt-4"><button class="navlink active" onclick="showPage('home',this)">Home</button><button class="navlink" onclick="showPage('quran',this)">Quran</button><button class="navlink" onclick="showPage('hadith',this)">Hadith</button><button class="navlink" onclick="showPage('dua',this)">Dua - Mukammal</button><button class="navlink" onclick="showPage('fiqh',this)">Fiqhi - 30</button><button class="navlink" onclick="showPage('hajj',this)">Hajj - 30</button><button class="navlink" onclick="showPage('zakat',this)">Zakat - 30</button><button class="navlink" onclick="showPage('roza',this)">Roza - 30</button><button class="navlink" onclick="showPage('about',this)">About</button></div></div>
-<div class="mt-3 bg-[#ecfdf5] border-2 border-emerald-600 rounded-3xl p-4"><b class="text-emerald-700">📖 AAJ KI AYAT</b><p id="dailyAyatArabic" class="arabic mt-3"></p><p id="dailyAyatUrdu" class="mt-3"></p><p id="dailyAyatRef" class="text-xs mt-2"></p></div>
-<div class="mt-3 bg-[#fffbeb] border-2 border-amber-300 rounded-3xl p-4"><b class="text-amber-700">📖 AAJ KI HADITH - POORI</b><p id="dailyHadithArabic" class="arabic mt-3"></p><p id="dailyHadithUrdu" class="mt-3"></p><p id="dailyHadithRef" class="text-xs mt-2"></p></div>
-<div id="home" class="page active card text-center mt-4"><h2 class="text-2xl font-bold text-emerald-700">Assalam-o-Alaikum</h2><p class="mt-3">Quran <b>API se</b> - Hadith <b>API se</b> - Dua <b>Mukammal Arabic + Urdu Tarjuma</b></p><button class="btn mt-4" onclick="showPage('quran',document.querySelectorAll('.navlink')[1])">📖 Mukammal Quran</button><button class="btn mt-2" style="background:#d97706" onclick="showPage('hadith',document.querySelectorAll('.navlink')[2])">📖 Mukammal Hadith</button><button class="btn mt-2" style="background:#2563eb" onclick="showPage('dua',document.querySelectorAll('.navlink')[3])">🤲 Mukammal Duain</button></div>
-<div id="quran" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700 mb-3">Quran - 114 Surah - 30 Parah</h2><div class="grid grid-cols-2 gap-2 mb-3"><button class="searchBtn active" onclick="selectSearch('parah',this)">📖 Parah 1-30</button><button class="searchBtn" onclick="selectSearch('surah',this)">📗 Surah 1-114</button><button class="searchBtn" onclick="selectSearch('ayat',this)">🔢 Mashhoor Ayat</button><button class="searchBtn" onclick="selectSearch('lafz',this)">🔍 Lafz Se</button></div><div id="search-parah"><select id="parahNo"></select></div><div id="search-surah" style="display:none"><select id="surahNo"></select><input id="ayatNo" type="number" placeholder="Ayat No. Khali to poori Surah - Misal: 255" class="mt-2"></div><div id="search-ayat" style="display:none"><select id="globalAyatNo"><option value="2:255">Ayat-ul-Kursi - 2:255</option><option value="1:1">Fatiha - 1:1</option><option value="112:1">Ikhlas - 112:1</option><option value="36:1">Yaseen - 36:1</option><option value="55:1">Rahman - 55:1</option><option value="67:1">Mulk - 67:1</option><option value="18:110">Kahf - 18:110</option><option value="2:152">Baqarah - 2:152</option></select></div><div id="search-lafz" style="display:none"><input id="lafzText" placeholder="Lafz - Allah, Sabar, Jannah"><button class="btn mt-2" onclick="searchQuranLafzAPI()">Lafz Se Dhoondhein</button></div><label class="font-bold text-sm mt-4 block">🌍 Tarjuma:</label><div class="grid grid-cols-3 gap-2 mt-2"><button class="langBtn active" onclick="selectLang('urdu',this)">🇵🇰 Urdu</button><button class="langBtn" onclick="selectLang('english',this)">🇬🇧 English</button><button class="langBtn" onclick="selectLang('farsi',this)">🇮🇷 Farsi</button><button class="langBtn" onclick="selectLang('hindi',this)">🇮🇳 Hindi</button><button class="langBtn" onclick="selectLang('chinese',this)">🇨🇳 Chinese</button><button class="langBtn" onclick="selectLang('turkish',this)">🇹🇷 Turkish</button></div><div id="urduTarjumaBox" class="mt-3"><div class="grid grid-cols-3 gap-2"><button class="tarjumaBtn" onclick="selectTarjuma('thanvi',this)">Thanvi</button><button class="tarjumaBtn active" onclick="selectTarjuma('alahazrat',this)">Kanz-ul-Iman</button><button class="tarjumaBtn" onclick="selectTarjuma('junagarhi',this)">Junagarhi</button></div></div><button class="btn mt-3" onclick="doQuranSearch()">🔍 Search Karein</button><p id="tarjumaName" class="text-center text-emerald-700 font-bold mt-2">Zuban: Urdu - Kanz-ul-Iman</p><div id="quranBox" class="mt-4 text-gray-500">Parah ya Surah select karke Search dabayein.</div></div>
-<div id="hadith" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700 mb-2">Hadith - Sihah Sitta Mukammal</h2><div class="grid grid-cols-3 gap-2 mb-3"><button class="langBtn active" onclick="selectHadithLang('urdu',this)">🇵🇰 Urdu</button><button class="langBtn" onclick="selectHadithLang('arabic',this)">🕋 Arabic</button><button class="langBtn" onclick="selectHadithLang('english',this)">🇬🇧 English</button></div><div class="grid grid-cols-2 gap-2 mb-3"><button class="searchBtn active" onclick="selectHadithSearch('book',this)">📚 Kitab Se</button><button class="searchBtn" onclick="selectHadithSearch('number',this)">🔢 Hadith No. Se</button><button class="searchBtn" onclick="selectHadithSearch('lafz',this)">🔍 Lafz Se</button><button class="searchBtn" onclick="selectHadithSearch('hawala',this)">📖 Hawala Se</button></div><div id="hadith-search-book"><select id="hadithBook" onchange="loadHadithBook()"><option value="bukhari">Sahih Bukhari - 7563</option><option value="muslim">Sahih Muslim - 3033</option><option value="abudawud">Sunan Abu Dawood - 5274</option><option value="tirmizi">Jami Tirmizi - 3956</option><option value="nasai">Sunan Nasai - 5761</option><option value="ibnmajah">Sunan Ibn Majah - 4341</option></select><input id="hadithPage" type="number" value="1" min="1" class="mt-2"></div><div id="hadith-search-number" style="display:none"><select id="hadithBookNum"><option value="bukhari">Sahih Bukhari</option><option value="muslim">Sahih Muslim</option><option value="abudawud">Abu Dawood</option><option value="tirmizi">Tirmizi</option><option value="nasai">Nasai</option><option value="ibnmajah">Ibn Majah</option></select><input id="hadithNumber" type="number" value="2200" class="mt-2"></div><div id="hadith-search-lafz" style="display:none"><input id="hadithLafz" placeholder="Misal: Namaz, Roza, Sabar"></div><div id="hadith-search-hawala" style="display:none"><input id="hadithHawala" placeholder="Misal: Bukhari 1, Muslim 100"></div><button class="btn mt-3" onclick="doHadithSearch()">🔍 Hadith Dhoondhein</button><div id="hadithBox" class="mt-4"></div></div>
-<div id="dua" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700">Duain - Mukammal - Arabic + Urdu Tarjuma</h2><p class="text-sm text-gray-500 mb-2">Har Dua poori hai - Aadhi nahi.</p><input id="duaSearch" placeholder="Dua dhoondhein... Subah, Shaam, Khana, Safar..." oninput="loadDuas()"><select id="duaCat" onchange="loadDuas()" class="mt-2"><option value="all">Sab - 52+ Mukammal</option><option value="morning">Subah - 8</option><option value="evening">Shaam - 6</option><option value="after-prayer">Namaz Ke Baad - 7</option><option value="before-sleep">Sone Se Pehle - 5</option><option value="travel">Safar - 4</option><option value="food">Khana - 5</option><option value="home">Ghar / Rozana - 17</option></select><div id="duaBox" class="mt-4"></div></div>
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noor-e-Islam</title>
+<meta name="theme-color" content="#059669">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Noor-e-Islam">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/8/8f/Green_Dome%2C_Medina.jpg">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Noor-e-Islam","short_name":"Noor-e-Islam","display":"standalone","background_color":"%23059669","theme_color":"%23059669","start_url":".","icons":[{"src":"https://upload.wikimedia.org/wikipedia/commons/8/8f/Green_Dome%2C_Medina.jpg","sizes":"512x512","type":"image/jpeg"}]}'>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyAlad308XHGfbGVFmJxRqV5VkJ6wqbcSFM",authDomain:"noor-e-islam-a8d0a.firebaseapp.com",projectId:"noor-e-islam-a8d0a",storageBucket:"noor-e-islam-a8d0a.firebasestorage.app",messagingSenderId:"597064590424",appId:"1:597064590424:web:d5c3d248980a47cd30162d"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
+</script>
+<style>
+body{background:#f0fdf4;font-family:sans-serif}
+.arabic{font-size:26px;line-height:2.1;direction:rtl;text-align:right}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.08);margin-bottom:20px}
+.btn{background:#059669;color:#fff;padding:12px;border-radius:12px;width:100%;font-weight:bold}
+input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%;outline:none;background:#fff}
+.navlink{padding:10px 14px;background:#fff;border-radius:999px;font-weight:bold;color:#047857;cursor:pointer;border:2px solid #d1fae5}
+.navlink.active{background:#059669;color:#fff}
+.page{display:none}
+.page.active{display:block}
+#adminPanel,#loginBox{display:none}
+.daleelBox{background:#f0fdf4;border-right:4px solid #059669;padding:12px;border-radius:10px;margin-top:8px;font-size:14px;line-height:1.8}
+#loginGate{position:fixed;top:0;left:0;width:100%;height:100%;background-image:linear-gradient(rgba(4,60,40,.92),rgba(0,0,0,.95)),url('https://upload.wikimedia.org/wikipedia/commons/8/8f/Green_Dome%2C_Medina.jpg');background-size:cover;background-position:center;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+#mainContent{display:none}
+.googleBtn{background:#fff;border:2px solid #dadce0;padding:12px;border-radius:12px;width:100%;font-weight:bold}
+.userTable{width:100%;font-size:13px;border-collapse:collapse}
+.userTable th,.userTable td{border:1px solid #d1fae5;padding:8px;text-align:left}
+.userTable th{background:#059669;color:#fff}
+.searchBtn,.langBtn,.tarjumaBtn{padding:10px 8px;background:#ecfdf5;border:2px solid #a7f3d0;border-radius:12px;font-weight:bold;color:#065f46;cursor:pointer;text-align:center;font-size:13px}
+.searchBtn.active,.langBtn.active,.tarjumaBtn.active{background:#059669;color:#fff}
+.kaabaBg{background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),url('https://upload.wikimedia.org/wikipedia/commons/0/0d/Kaaba_Masjid_al-Haram_Mecca.jpg');background-size:cover;background-position:center}
+.gumbadBg{background-image:linear-gradient(rgba(4,60,40,.75),rgba(0,0,0,.85)),url('https://upload.wikimedia.org/wikipedia/commons/8/8f/Green_Dome%2C_Medina.jpg');background-size:cover;background-position:center}
+#installBtn{display:none}
+</style>
+</head>
+<body>
+<div id="loginGate">
+<div style="max-width:400px;width:100%;text-align:center">
+<div style="background:#fff;border-radius:24px;padding:26px">
+<p class="text-5xl">🕌</p>
+<h1 class="text-3xl font-bold text-emerald-700 mt-2">Noor-e-Islam</h1>
+<p class="text-gray-500 text-sm">Quran - Hadith - Dua - Fiqhi Masail</p>
+<p class="font-bold mt-4">Login karein</p>
+<button class="googleBtn mt-4" onclick="googleLoginReal()">G Google Se Login</button>
+<p class="text-center text-xs my-3">--- YA ---</p>
+<input id="gateName" placeholder="Apna Naam">
+<input id="gateEmail" type="email" placeholder="Gmail" class="mt-2">
+<button class="btn mt-4" onclick="doGateLogin()">✅ Login Karein</button>
+<p id="loginError" class="text-red-500 text-sm mt-2"></p>
+</div>
+</div>
+</div>
+
+<div id="mainContent">
+<div class="max-w-4xl mx-auto p-4">
+<div class="flex justify-between bg-white rounded-full p-2 px-4 mb-3 shadow">
+<div id="userInfo" class="text-sm font-bold">👤 Guest</div>
+<button onclick="logoutUser()" class="bg-gray-500 text-white px-4 py-1 rounded-full font-bold text-sm">Logout</button>
+</div>
+
+<!-- HEADER - KAABA BACKGROUND -->
+<div class="kaabaBg text-white text-center rounded-3xl p-6">
+<h1 class="text-4xl font-bold">Noor-e-Islam</h1>
+<p class="mt-2">Quran 114 Surah + Sihah Sitta + Dua Mukammal</p>
+<button id="installBtn" class="bg-white text-emerald-700 font-bold px-5 py-2 rounded-full mt-3" onclick="installPWA()">📱 APP Install Karo (APK Jaisa)</button>
+<p id="installHint" class="text-xs mt-2">Agar button na aaye to Chrome ke 3 dots > Add to Home Screen dabayein</p>
+<div class="flex flex-wrap justify-center gap-2 mt-4">
+<button class="navlink active" onclick="showPage('home',this)">Home</button>
+<button class="navlink" onclick="showPage('quran',this)">Quran</button>
+<button class="navlink" onclick="showPage('hadith',this)">Hadith</button>
+<button class="navlink" onclick="showPage('dua',this)">Dua - Mukammal</button>
+<button class="navlink" onclick="showPage('fiqh',this)">Fiqhi - 30</button>
+<button class="navlink" onclick="showPage('hajj',this)">Hajj - 30</button>
+<button class="navlink" onclick="showPage('zakat',this)">Zakat - 30</button>
+<button class="navlink" onclick="showPage('roza',this)">Roza - 30</button>
+<button class="navlink" onclick="showPage('about',this)">About</button>
+</div>
+</div>
+
+<!-- KALMA SHAHADAT - GUMBAD BACKGROUND -->
+<div class="gumbadBg mt-3 text-white text-center rounded-3xl p-6">
+<b class="text-yellow-300">🕌 KALMA SHAHADAT</b>
+<p class="arabic mt-3" style="text-align:center;font-size:30px">أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</p>
+<p class="mt-3"><b>Urdu Tarjuma:</b> Main gawahi deta hoon ke Allah ke siwa koi mabood nahi, wo akela hai, uska koi shareek nahi. Aur main gawahi deta hoon ke Muhammad ﷺ uske bande aur Rasool hain.</p>
+</div>
+
+<div class="mt-3 bg-[#ecfdf5] border-2 border-emerald-600 rounded-3xl p-4">
+<b class="text-emerald-700">📖 AAJ KI AYAT</b>
+<p id="dailyAyatArabic" class="arabic mt-3"></p>
+<p id="dailyAyatUrdu" class="mt-3"></p>
+<p id="dailyAyatRef" class="text-xs mt-2"></p>
+</div>
+<div class="mt-3 bg-[#fffbeb] border-2 border-amber-300 rounded-3xl p-4">
+<b class="text-amber-700">📖 AAJ KI HADITH - POORI</b>
+<p id="dailyHadithArabic" class="arabic mt-3"></p>
+<p id="dailyHadithUrdu" class="mt-3"></p>
+<p id="dailyHadithRef" class="text-xs mt-2"></p>
+</div>
+
+<div id="home" class="page active card text-center mt-4">
+<h2 class="text-2xl font-bold text-emerald-700">Assalam-o-Alaikum</h2>
+<p class="mt-3">Quran <b>API se</b> - Hadith <b>API se</b> - Dua <b>Mukammal Arabic + Urdu Tarjuma</b></p>
+<button class="btn mt-4" onclick="showPage('quran',document.querySelectorAll('.navlink')[1])">📖 Mukammal Quran</button>
+<button class="btn mt-2" style="background:#d97706" onclick="showPage('hadith',document.querySelectorAll('.navlink')[2])">📖 Mukammal Hadith</button>
+<button class="btn mt-2" style="background:#2563eb" onclick="showPage('dua',document.querySelectorAll('.navlink')[3])">🤲 Mukammal Duain</button>
+</div>
+
+<div id="quran" class="page card mt-4">
+<h2 class="text-2xl font-bold text-emerald-700 mb-3">Quran - 114 Surah - 30 Parah</h2>
+<div class="grid grid-cols-2 gap-2 mb-3">
+<button class="searchBtn active" onclick="selectSearch('parah',this)">📖 Parah 1-30</button>
+<button class="searchBtn" onclick="selectSearch('surah',this)">📗 Surah 1-114</button>
+<button class="searchBtn" onclick="selectSearch('ayat',this)">🔢 Mashhoor Ayat</button>
+<button class="searchBtn" onclick="selectSearch('lafz',this)">🔍 Lafz Se</button>
+</div>
+<div id="search-parah"><select id="parahNo"></select></div>
+<div id="search-surah" style="display:none"><select id="surahNo"></select><input id="ayatNo" type="number" placeholder="Ayat No. Khali to poori Surah - Misal: 255" class="mt-2"></div>
+<div id="search-ayat" style="display:none"><select id="globalAyatNo"><option value="2:255">Ayat-ul-Kursi - 2:255</option><option value="1:1">Fatiha - 1:1</option><option value="112:1">Ikhlas - 112:1</option><option value="36:1">Yaseen - 36:1</option><option value="55:1">Rahman - 55:1</option><option value="67:1">Mulk - 67:1</option><option value="18:110">Kahf - 18:110</option><option value="2:152">Baqarah - 2:152</option></select></div>
+<div id="search-lafz" style="display:none"><input id="lafzText" placeholder="Lafz - Allah, Sabar, Jannah"><button class="btn mt-2" onclick="searchQuranLafzAPI()">Lafz Se Dhoondhein</button></div>
+<label class="font-bold text-sm mt-4 block">🌍 Tarjuma:</label>
+<div class="grid grid-cols-3 gap-2 mt-2">
+<button class="langBtn active" onclick="selectLang('urdu',this)">🇵🇰 Urdu</button>
+<button class="langBtn" onclick="selectLang('english',this)">🇬🇧 English</button>
+<button class="langBtn" onclick="selectLang('farsi',this)">🇮🇷 Farsi</button>
+<button class="langBtn" onclick="selectLang('hindi',this)">🇮🇳 Hindi</button>
+<button class="langBtn" onclick="selectLang('chinese',this)">🇨🇳 Chinese</button>
+<button class="langBtn" onclick="selectLang('turkish',this)">🇹🇷 Turkish</button>
+</div>
+<div id="urduTarjumaBox" class="mt-3">
+<div class="grid grid-cols-3 gap-2">
+<button class="tarjumaBtn" onclick="selectTarjuma('thanvi',this)">Thanvi</button>
+<button class="tarjumaBtn active" onclick="selectTarjuma('alahazrat',this)">Kanz-ul-Iman</button>
+<button class="tarjumaBtn" onclick="selectTarjuma('junagarhi',this)">Junagarhi</button>
+</div>
+</div>
+<button class="btn mt-3" onclick="doQuranSearch()">🔍 Search Karein</button>
+<p id="tarjumaName" class="text-center text-emerald-700 font-bold mt-2">Zuban: Urdu - Kanz-ul-Iman</p>
+<div id="quranBox" class="mt-4 text-gray-500">Parah ya Surah select karke Search dabayein.</div>
+</div>
+
+<div id="hadith" class="page card mt-4">
+<h2 class="text-2xl font-bold text-emerald-700 mb-2">Hadith - Sihah Sitta Mukammal</h2>
+<div class="grid grid-cols-3 gap-2 mb-3">
+<button class="langBtn active" onclick="selectHadithLang('urdu',this)">🇵🇰 Urdu</button>
+<button class="langBtn" onclick="selectHadithLang('arabic',this)">🕋 Arabic</button>
+<button class="langBtn" onclick="selectHadithLang('english',this)">🇬🇧 English</button>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-3">
+<button class="searchBtn active" onclick="selectHadithSearch('book',this)">📚 Kitab Se</button>
+<button class="searchBtn" onclick="selectHadithSearch('number',this)">🔢 Hadith No. Se</button>
+<button class="searchBtn" onclick="selectHadithSearch('lafz',this)">🔍 Lafz Se</button>
+<button class="searchBtn" onclick="selectHadithSearch('hawala',this)">📖 Hawala Se</button>
+</div>
+<div id="hadith-search-book">
+<select id="hadithBook" onchange="loadHadithBook()">
+<option value="bukhari">Sahih Bukhari - 7563</option>
+<option value="muslim">Sahih Muslim - 3033</option>
+<option value="abudawud">Sunan Abu Dawood - 5274</option>
+<option value="tirmizi">Jami Tirmizi - 3956</option>
+<option value="nasai">Sunan Nasai - 5761</option>
+<option value="ibnmajah">Sunan Ibn Majah - 4341</option>
+</select>
+<input id="hadithPage" type="number" value="1" min="1" class="mt-2">
+</div>
+<div id="hadith-search-number" style="display:none">
+<select id="hadithBookNum"><option value="bukhari">Sahih Bukhari</option><option value="muslim">Sahih Muslim</option><option value="abudawud">Abu Dawood</option><option value="tirmizi">Tirmizi</option><option value="nasai">Nasai</option><option value="ibnmajah">Ibn Majah</option></select>
+<input id="hadithNumber" type="number" value="2200" class="mt-2">
+</div>
+<div id="hadith-search-lafz" style="display:none"><input id="hadithLafz" placeholder="Misal: Namaz, Roza, Sabar"></div>
+<div id="hadith-search-hawala" style="display:none"><input id="hadithHawala" placeholder="Misal: Bukhari 1, Muslim 100"></div>
+<button class="btn mt-3" onclick="doHadithSearch()">🔍 Hadith Dhoondhein</button>
+<div id="hadithBox" class="mt-4"></div>
+</div>
+
+<div id="dua" class="page card mt-4">
+<h2 class="text-2xl font-bold text-emerald-700">Duain - Mukammal - Arabic + Urdu Tarjuma</h2>
+<p class="text-sm text-gray-500 mb-2">Har Dua poori hai - Aadhi nahi.</p>
+<input id="duaSearch" placeholder="Dua dhoondhein... Subah, Shaam, Khana, Safar..." oninput="loadDuas()">
+<select id="duaCat" onchange="loadDuas()" class="mt-2">
+<option value="all">Sab - 52+ Mukammal</option>
+<option value="morning">Subah - 8</option>
+<option value="evening">Shaam - 6</option>
+<option value="after-prayer">Namaz Ke Baad - 7</option>
+<option value="before-sleep">Sone Se Pehle - 5</option>
+<option value="travel">Safar - 4</option>
+<option value="food">Khana - 5</option>
+<option value="home">Ghar / Rozana - 17</option>
+</select>
+<div id="duaBox" class="mt-4"></div>
+</div>
+
 <div id="fiqh" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700">Fiqhi Masail - 30</h2><input id="fiqhSearch" placeholder="Search..." oninput="searchFiqh()"><div id="fiqhBox" class="mt-3"></div></div>
 <div id="hajj" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700">Hajj - 30</h2><div id="hajjBox"></div></div>
 <div id="zakat" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700">Zakat - 30</h2><div id="zakatBox"></div></div>
 <div id="roza" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700">Roza - 30</h2><div id="rozaBox"></div></div>
-<div id="about" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700">About</h2><p>Noor-e-Islam - Quran + Sihah Sitta API se + Duain Mukammal.</p></div>
+<div id="about" class="page card mt-4"><h2 class="text-2xl font-bold text-emerald-700">About</h2><p>Noor-e-Islam - Quran + Sihah Sitta API se + Duain Mukammal. App Install karke APK jaisa use karein.</p></div>
 <div id="loginBox" class="card text-center"><h2 class="font-bold">Admin Login</h2><input id="adminPass" type="password" placeholder="Noor@2026" class="mt-3"><button class="btn mt-3" onclick="checkAdmin()">Admin Kholo</button></div>
 <div id="adminPanel" class="card" style="border:3px solid #059669"><h2 class="text-2xl font-bold text-red-600">ADMIN</h2><div class="grid grid-cols-3 gap-2 mt-4 text-center"><div class="bg-emerald-50 p-3 rounded-xl"><b id="totalUsers">0</b><p class="text-xs">Total</p></div><div class="bg-amber-50 p-3 rounded-xl"><b id="todayUsers">0</b><p class="text-xs">Aaj</p></div><div class="bg-blue-50 p-3 rounded-xl"><b id="lastUserName">-</b><p class="text-xs">Last</p></div></div><button class="btn mt-3" style="background:#2563eb" onclick="loadUsersFromFirebase()">🔄 Refresh</button><input id="userSearch" placeholder="Search..." oninput="renderFirebaseUsers()" class="mt-3"><table class="userTable mt-2"><thead><tr><th>#</th><th>Naam</th><th>Gmail</th><th>Date</th><th>Time</th></tr></thead><tbody id="usersTableBody"></tbody></table><p id="firebaseStatus" class="text-xs mt-2"></p><button class="btn mt-3" style="background:#2563eb" onclick="downloadUsers()">📥 CSV</button></div>
 <p class="text-center text-gray-400 text-sm pb-6">Copyright 2026 Noor-e-Islam - Admin: ?admin=1</p>
-</div></div>
+</div>
+</div>
+
 <script>
+// ===== PWA / APK INSTALL =====
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='inline-block';});
+function installPWA(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;});}else{alert('Chrome ke 3 dots > Add to Home Screen dabayein');}}
+if('serviceWorker' in navigator){try{let code="self.addEventListener('fetch',e=>{})";let blob=new Blob([code],{type:'text/javascript'});let url=URL.createObjectURL(blob);navigator.serviceWorker.register(url).catch(()=>{});}catch(e){}}
+
+// ===== LOGIN / ADMIN =====
 let currentLang='urdu',currentTarjuma='alahazrat',currentSearch='parah',firebaseUsers=[],currentHadithLang='urdu',currentHadithSearch='book',hadithCache={};
 function showSite(){document.getElementById('loginGate').style.display='none';document.getElementById('mainContent').style.display='block';}
 function showGate(){document.getElementById('loginGate').style.display='flex';document.getElementById('mainContent').style.display='none';}
@@ -34,6 +236,8 @@ if(window.location.search.includes('admin=1'))document.getElementById('loginBox'
 async function loadUsersFromFirebase(){try{const s=await db.collection('users').orderBy('timestamp','desc').get();firebaseUsers=[];s.forEach(d=>firebaseUsers.push({id:d.id,...d.data()}));document.getElementById('firebaseStatus').innerText='✅ '+firebaseUsers.length+' users.';renderFirebaseUsers();}catch(e){document.getElementById('firebaseStatus').innerText=e.message;}}
 function renderFirebaseUsers(){let q=(document.getElementById('userSearch')?.value.toLowerCase()||'');let f=firebaseUsers.filter(u=>(u.name+' '+u.email).toLowerCase().includes(q));document.getElementById('totalUsers').innerText=firebaseUsers.length;let t=new Date().toISOString().slice(0,10);document.getElementById('todayUsers').innerText=firebaseUsers.filter(u=>u.fullDate===t).length;document.getElementById('lastUserName').innerText=firebaseUsers.length?firebaseUsers[0].name:'-';document.getElementById('usersTableBody').innerHTML=f.map((u,i)=>`<tr><td>${i+1}</td><td>${u.name}</td><td>${u.email}</td><td>${u.date}</td><td>${u.time}</td></tr>`).join('');}
 function downloadUsers(){let csv="Naam,Gmail,Date,Time\n"+firebaseUsers.map(u=>`"${u.name}","${u.email}","${u.date}","${u.time}"`).join("\n");let b=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='users.csv';a.click();}
+
+// ===== QURAN API =====
 const LANG_INFO={urdu:{label:"Urdu"},english:{label:"English",api:"en.asad"},farsi:{label:"Farsi",api:"fa.fooladvand"},hindi:{label:"Hindi",api:"hi.hindi"},chinese:{label:"Chinese",api:"zh.jian"},turkish:{label:"Turkish",api:"tr.diyanet"}};
 const TARJUMA_INFO={thanvi:{name:"Thanvi",api:"ur.ahmedali"},alahazrat:{name:"Kanz-ul-Iman",api:"ur.kanzuliman"},junagarhi:{name:"Junagarhi",api:"ur.junagarhi"}};
 function getTarjumaApi(){return currentLang==='urdu'?TARJUMA_INFO[currentTarjuma].api:LANG_INFO[currentLang].api;}
@@ -45,20 +249,72 @@ const SURAH_NAMES=["Fatiha","Baqarah","Aal-e-Imran","Nisa","Maida","Anam","Araf"
 const PARAH_NAMES=["Alif Lam Meem","Sayaqoolu","Tilkar Rusul","Lan Tanalu","Wal Muhsanat","La Yuhibbullah","Wa Iza Samiu","Wa Lau Annana","Qalal Mala","Wa'lamu","Ya'tazirun","Wa Mimmay","Wa Ma Ubarri","Rubama","Subhanallazi","Qalal Malam","Iqtaraba","Qad Aflaha","Wa Qalallazina","Amman Khalaqa","Utlu","Wa Manyaqnut","Wa Mali","Faman Azlam","Ilaihi Yuraddu","Ha Meem","Qalafama","Qad Sami","Tabarakallazi","Amma"];
 document.getElementById('surahNo').innerHTML=SURAH_NAMES.map((n,i)=>`<option value="${i+1}">${i+1} - ${n}</option>`).join('');
 document.getElementById('parahNo').innerHTML=PARAH_NAMES.map((n,i)=>`<option value="${i+1}">Parah ${i+1} - ${n}</option>`).join('');
-async function doQuranSearch(){let box=document.getElementById('quranBox');let api=getTarjumaApi();box.innerHTML="⏳ Load ho raha hai...";try{if(currentSearch==='parah'){let n=document.getElementById('parahNo').value;let r1=await fetch(`https://api.alquran.cloud/v1/juz/${n}/quran-uthmani`);let j1=await r1.json();let r2=await fetch(`https://api.alquran.cloud/v1/juz/${n}/${api}`);let j2=await r2.json();let map={};j2.data.ayahs.forEach(a=>map[a.number]=a.text);box.innerHTML=`<b>Parah ${n} - ${j1.data.ayahs.length} Ayat - ${getTarjumaName()}</b>`+j1.data.ayahs.map(a=>`<div class="mb-4 border-b pb-3"><p class="text-xs font-bold">Surah ${a.surah.number}:${a.numberInSurah}</p><p class="arabic">${a.text}</p><p class="mt-2">${map[a.number]||''}</p></div>`).join('');}else if(currentSearch==='surah'){let s=document.getElementById('surahNo').value;let aNo=document.getElementById('ayatNo').value;let r1=await fetch(`https://api.alquran.cloud/v1/surah/${s}`);let j1=await r1.json();let r2=await fetch(`https://api.alquran.cloud/v1/surah/${s}/${api}`);let j2=await r2.json();let list=j1.data.ayahs.map((a,i)=>({...a,trans:j2.data.ayahs[i].text}));if(aNo)list=list.filter(a=>a.numberInSurah==aNo);box.innerHTML=`<b>Surah ${s} - ${j1.data.name} - ${list.length} Ayat</b>`+list.map(a=>`<div class="mb-4 border-b pb-3"><p class="text-xs font-bold">Ayat ${a.numberInSurah}</p><p class="arabic">${a.text}</p><p class="mt-2">${a.trans}</p></div>`).join('');}else if(currentSearch==='ayat'){let v=document.getElementById('globalAyatNo').value;let r1=await fetch(`https://api.alquran.cloud/v1/ayah/${v}/quran-uthmani`);let j1=await r1.json();let r2=await fetch(`https://api.alquran.cloud/v1/ayah/${v}/${api}`);let j2=await r2.json();box.innerHTML=`<b>Ayat ${v}</b><div class="mt-3"><p class="arabic">${j1.data.text}</p><p class="mt-3">${j2.data.text}</p></div>`;}}catch(e){box.innerHTML="❌ Internet check karein: "+e.message;}}
-async function searchQuranLafzAPI(){let q=document.getElementById('lafzText').value.trim();let box=document.getElementById('quranBox');if(!q){box.innerHTML="Pehle lafz likhein";return;}box.innerHTML="⏳ Dhoondha ja raha hai...";try{let api=getTarjumaApi();let r=await fetch(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/${api}`);let j=await r.json();if(!j.data||j.data.count===0){box.innerHTML="Koi Ayat nahi mili.";return;}let m=j.data.matches.slice(0,50);box.innerHTML=`<b>${m.length} Ayat mili - ${q}</b>`+m.map(x=>`<div class="mb-4 border-b pb-3"><p class="text-xs font-bold">Surah ${x.surah.number}:${x.numberInSurah}</p><p class="arabic">${x.text}</p></div>`).join('');}catch(e){box.innerHTML="Dobara try karein.";}}
+async function doQuranSearch(){
+let box=document.getElementById('quranBox');let api=getTarjumaApi();box.innerHTML="⏳ Load ho raha hai...";
+try{
+if(currentSearch==='parah'){
+let n=document.getElementById('parahNo').value;
+let r1=await fetch(`https://api.alquran.cloud/v1/juz/${n}/quran-uthmani`);let j1=await r1.json();
+let r2=await fetch(`https://api.alquran.cloud/v1/juz/${n}/${api}`);let j2=await r2.json();
+let map={};j2.data.ayahs.forEach(a=>map[a.number]=a.text);
+box.innerHTML=`<b>Parah ${n} - ${j1.data.ayahs.length} Ayat</b>`+j1.data.ayahs.map(a=>`<div class="mb-4 border-b pb-3"><p class="text-xs font-bold">Surah ${a.surah.number}:${a.numberInSurah}</p><p class="arabic">${a.text}</p><p class="mt-2">${map[a.number]||''}</p></div>`).join('');
+}else if(currentSearch==='surah'){
+let s=document.getElementById('surahNo').value;let aNo=document.getElementById('ayatNo').value;
+let r1=await fetch(`https://api.alquran.cloud/v1/surah/${s}`);let j1=await r1.json();
+let r2=await fetch(`https://api.alquran.cloud/v1/surah/${s}/${api}`);let j2=await r2.json();
+let list=j1.data.ayahs.map((a,i)=>({...a,trans:j2.data.ayahs[i].text}));if(aNo)list=list.filter(a=>a.numberInSurah==aNo);
+box.innerHTML=`<b>Surah ${s} - ${list.length} Ayat</b>`+list.map(a=>`<div class="mb-4 border-b pb-3"><p class="text-xs font-bold">Ayat ${a.numberInSurah}</p><p class="arabic">${a.text}</p><p class="mt-2">${a.trans}</p></div>`).join('');
+}else if(currentSearch==='ayat'){
+let v=document.getElementById('globalAyatNo').value;
+let r1=await fetch(`https://api.alquran.cloud/v1/ayah/${v}/quran-uthmani`);let j1=await r1.json();
+let r2=await fetch(`https://api.alquran.cloud/v1/ayah/${v}/${api}`);let j2=await r2.json();
+box.innerHTML=`<b>Ayat ${v}</b><div class="mt-3"><p class="arabic">${j1.data.text}</p><p class="mt-3">${j2.data.text}</p></div>`;
+}}catch(e){box.innerHTML="❌ Internet check karein: "+e.message;}
+}
+async function searchQuranLafzAPI(){
+let q=document.getElementById('lafzText').value.trim();let box=document.getElementById('quranBox');
+if(!q){box.innerHTML="Pehle lafz likhein";return;}
+box.innerHTML="⏳ Dhoondha ja raha hai...";
+try{let api=getTarjumaApi();let r=await fetch(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/${api}`);let j=await r.json();
+if(!j.data||j.data.count===0){box.innerHTML="Koi Ayat nahi mili.";return;}
+let m=j.data.matches.slice(0,50);box.innerHTML=`<b>${m.length} Ayat mili</b>`+m.map(x=>`<div class="mb-4 border-b pb-3"><p class="text-xs font-bold">Surah ${x.surah.number}:${x.numberInSurah}</p><p class="arabic">${x.text}</p></div>`).join('');}catch(e){box.innerHTML="Dobara try karein.";}
+}
+
+// ===== HADITH API =====
 const HADITH_BOOKS_INFO={bukhari:{name:"Sahih Bukhari",ara:"ara-bukhari",urd:"urd-bukhari",eng:"eng-bukhari"},muslim:{name:"Sahih Muslim",ara:"ara-muslim",urd:"urd-muslim",eng:"eng-muslim"},abudawud:{name:"Sunan Abu Dawood",ara:"ara-abudawud",urd:"urd-abudawud",eng:"eng-abudawud"},tirmizi:{name:"Jami Tirmizi",ara:"ara-tirmidhi",urd:"urd-tirmidhi",eng:"eng-tirmidhi"},nasai:{name:"Sunan Nasai",ara:"ara-nasai",urd:"urd-nasai",eng:"eng-nasai"},ibnmajah:{name:"Sunan Ibn Majah",ara:"ara-ibnmajah",urd:"urd-ibnmajah",eng:"eng-ibnmajah"}};
 function selectHadithLang(l,b){currentHadithLang=l;document.querySelectorAll('#hadith .langBtn').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');hadithCache={};}
 function selectHadithSearch(t,b){currentHadithSearch=t;document.querySelectorAll('#hadith .searchBtn').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');['book','number','lafz','hawala'].forEach(x=>{document.getElementById('hadith-search-'+x).style.display=(x===t?'block':'none');});}
 function getHadithEdition(book){let info=HADITH_BOOKS_INFO[book];if(currentHadithLang==='urdu')return info.urd;if(currentHadithLang==='arabic')return info.ara;return info.eng;}
 async function fetchHadithBook(book){let edition=getHadithEdition(book);let key=book+"_"+edition;if(hadithCache[key])return hadithCache[key];let r=await fetch(`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/${edition}.json`);let j=await r.json();let list=j.hadiths||j.data||j;hadithCache[key]=list;return list;}
-async function doHadithSearch(){let box=document.getElementById('hadithBox');box.innerHTML="⏳ Load ho rahi hai...";try{if(currentHadithSearch==='book'){let book=document.getElementById('hadithBook').value;let page=parseInt(document.getElementById('hadithPage').value||1);let list=await fetchHadithBook(book);let start=(page-1)*20;let show=list.slice(start,start+20);box.innerHTML=`<b>${HADITH_BOOKS_INFO[book].name} - Total ${list.length} - Page ${page}</b>`+show.map(h=>`<div class="mb-5 border-b pb-4"><b class="text-emerald-700">Hadith No. ${h.hadithnumber||h.number||''}</b><p class="arabic mt-2">${h.arabic||''}</p><p class="mt-2">${h.text||h.urdu||h.english||''}</p></div>`).join('')+`<button class="btn mt-3" onclick="document.getElementById('hadithPage').value=${page+1};doHadithSearch()">Agli 20 Hadith ➡️</button>`;}else if(currentHadithSearch==='number'){let book=document.getElementById('hadithBookNum').value;let num=document.getElementById('hadithNumber').value;let list=await fetchHadithBook(book);let h=list.find(x=>String(x.hadithnumber)==String(num)||String(x.number)==String(num))||list[num-1];if(!h){box.innerHTML=`❌ Hadith ${num} nahi mili.`;return;}box.innerHTML=`<b>${HADITH_BOOKS_INFO[book].name} - Hadith ${num} - Poori</b><div class="mt-3"><p class="arabic">${h.arabic||''}</p><p class="mt-3">${h.text||h.urdu||h.english||''}</p></div>`;}else if(currentHadithSearch==='lafz'){let q=document.getElementById('hadithLafz').value.trim();if(!q){box.innerHTML="Pehle lafz likhein";return;}let found=[];for(let book of Object.keys(HADITH_BOOKS_INFO)){let list=await fetchHadithBook(book);let m=list.filter(h=>((h.text||'')+(h.arabic||'')).toLowerCase().includes(q.toLowerCase())).slice(0,5);m.forEach(h=>found.push({book,h}));if(found.length>=20)break;}if(!found.length){box.innerHTML="Koi Hadith nahi mili.";return;}box.innerHTML=`<b>${found.length} Hadith mili - ${q}</b>`+found.map(f=>`<div class="mb-4 border-b pb-3"><b>${HADITH_BOOKS_INFO[f.book].name} - ${f.h.hadithnumber||''}</b><p class="arabic mt-2">${f.h.arabic||''}</p><p>${f.h.text||''}</p></div>`).join('');}else if(currentHadithSearch==='hawala'){let q=document.getElementById('hadithHawala').value.trim().toLowerCase();if(!q){box.innerHTML="Hawala likhein";return;}let book='bukhari';if(q.includes('muslim'))book='muslim';if(q.includes('dawood'))book='abudawud';if(q.includes('tirmizi'))book='tirmizi';if(q.includes('nasai'))book='nasai';if(q.includes('majah'))book='ibnmajah';let num=q.replace(/[^0-9]/g,'');document.getElementById('hadithBookNum').value=book;document.getElementById('hadithNumber').value=num;currentHadithSearch='number';doHadithSearch();}}catch(e){box.innerHTML="❌ Internet check karein: "+e.message;}}
+async function doHadithSearch(){
+let box=document.getElementById('hadithBox');box.innerHTML="⏳ Load ho rahi hai...";
+try{
+if(currentHadithSearch==='book'){
+let book=document.getElementById('hadithBook').value;let page=parseInt(document.getElementById('hadithPage').value||1);let list=await fetchHadithBook(book);let start=(page-1)*20;let show=list.slice(start,start+20);
+box.innerHTML=`<b>${HADITH_BOOKS_INFO[book].name} - Total ${list.length} - Page ${page}</b>`+show.map(h=>`<div class="mb-5 border-b pb-4"><b class="text-emerald-700">Hadith No. ${h.hadithnumber||h.number||''}</b><p class="arabic mt-2">${h.arabic||''}</p><p class="mt-2">${h.text||h.urdu||h.english||''}</p></div>`).join('')+`<button class="btn mt-3" onclick="document.getElementById('hadithPage').value=${page+1};doHadithSearch()">Agli 20 Hadith ➡️</button>`;
+}else if(currentHadithSearch==='number'){
+let book=document.getElementById('hadithBookNum').value;let num=document.getElementById('hadithNumber').value;let list=await fetchHadithBook(book);let h=list.find(x=>String(x.hadithnumber)==String(num)||String(x.number)==String(num))||list[num-1];
+if(!h){box.innerHTML=`❌ Hadith ${num} nahi mili.`;return;}
+box.innerHTML=`<b>${HADITH_BOOKS_INFO[book].name} - Hadith ${num}</b><div class="mt-3"><p class="arabic">${h.arabic||''}</p><p class="mt-3">${h.text||h.urdu||h.english||''}</p></div>`;
+}else if(currentHadithSearch==='lafz'){
+let q=document.getElementById('hadithLafz').value.trim();if(!q){box.innerHTML="Pehle lafz likhein";return;}let found=[];
+for(let book of Object.keys(HADITH_BOOKS_INFO)){let list=await fetchHadithBook(book);let m=list.filter(h=>((h.text||'')+(h.arabic||'')).toLowerCase().includes(q.toLowerCase())).slice(0,5);m.forEach(h=>found.push({book,h}));if(found.length>=20)break;}
+if(!found.length){box.innerHTML="Koi Hadith nahi mili.";return;}
+box.innerHTML=`<b>${found.length} Hadith mili</b>`+found.map(f=>`<div class="mb-4 border-b pb-3"><b>${HADITH_BOOKS_INFO[f.book].name} - ${f.h.hadithnumber||''}</b><p class="arabic mt-2">${f.h.arabic||''}</p><p>${f.h.text||''}</p></div>`).join('');
+}else if(currentHadithSearch==='hawala'){
+let q=document.getElementById('hadithHawala').value.trim().toLowerCase();if(!q){box.innerHTML="Hawala likhein";return;}let book='bukhari';if(q.includes('muslim'))book='muslim';if(q.includes('dawood'))book='abudawud';if(q.includes('tirmizi'))book='tirmizi';if(q.includes('nasai'))book='nasai';if(q.includes('majah'))book='ibnmajah';let num=q.replace(/[^0-9]/g,'');document.getElementById('hadithBookNum').value=book;document.getElementById('hadithNumber').value=num;currentHadithSearch='number';doHadithSearch();
+}}catch(e){box.innerHTML="❌ Internet check karein: "+e.message;}
+}
 function loadHadithBook(){currentHadithSearch='book';doHadithSearch();}
+
+// ===== DAILY =====
 const DAILY_AYAT=[{a:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",u:"Allah ke naam se jo bara meherban, nihayat rehem wala hai.",r:"Fatiha 1:1"},{a:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",u:"Beshak Allah sabar karne walon ke saath hai.",r:"Baqarah 2:153"},{a:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",u:"Allah ke zikr se hi dilon ko sukoon milta hai.",r:"Raad 13:28"},{a:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",u:"Beshak har mushkil ke saath aasani hai.",r:"Sharh 94:6"},{a:"وَلَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ",u:"Allah ki rehmat se na-umeed na ho.",r:"Zumar 39:53"},{a:"فَاذْكُرُونِي أَذْكُرْكُمْ",u:"Tum mujhe yaad karo, main tumhe yaad karunga.",r:"Baqarah 2:152"}];
-const DAILY=[{a:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",u:"Amaal ka daromadar niyyaton par hai. Har shakhs ko wohi milega jis ki us ne niyyat ki.",r:"Bukhari 1"},{a:"الصِّيَامُ جُنَّةٌ، فَإِذَا كَانَ يَوْمُ صَوْمِ أَحَدِكُمْ فَلَا يَرْفُثْ وَلَا يَصْخَبْ",u:"Roza dhaal hai. Jab tum me se kisi ka roza ho to wo behayai ki baat na kare aur na shor machaye.",r:"Bukhari 1894"},{a:"طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ",u:"Ilm seekhna har Musalman par farz hai.",r:"Ibn Majah 224"},{a:"خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ",u:"Tum me behtar wo hai jo apne ghar walon ke liye behtar hai.",r:"Tirmizi 3895"}];
+const DAILY=[{a:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",u:"Amaal ka daromadar niyyaton par hai.",r:"Bukhari 1"},{a:"الصِّيَامُ جُنَّةٌ",u:"Roza dhaal hai.",r:"Bukhari 1894"},{a:"طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ",u:"Ilm seekhna har Musalman par farz hai.",r:"Ibn Majah 224"},{a:"خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ",u:"Tum me behtar wo hai jo apne ghar walon ke liye behtar hai.",r:"Tirmizi 3895"}];
 function loadDailyAyat(){let d=new Date();let i=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000)%DAILY_AYAT.length;let x=DAILY_AYAT[i];document.getElementById('dailyAyatArabic').innerText=x.a;document.getElementById('dailyAyatUrdu').innerHTML="<b>Urdu Tarjuma:</b> "+x.u;document.getElementById('dailyAyatRef').innerText="Hawala: "+x.r;}
-function loadDaily(){let d=new Date();let i=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000)%DAILY.length;let h=DAILY[i];document.getElementById('dailyHadithArabic').innerText=h.a;document.getElementById('dailyHadithUrdu').innerHTML="<b>Urdu Tarjuma - Poora:</b> "+h.u;document.getElementById('dailyHadithRef').innerText="Hawala: "+h.r;}
+function loadDaily(){let d=new Date();let i=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000)%DAILY.length;let h=DAILY[i];document.getElementById('dailyHadithArabic').innerText=h.a;document.getElementById('dailyHadithUrdu').innerHTML="<b>Urdu Tarjuma:</b> "+h.u;document.getElementById('dailyHadithRef').innerText="Hawala: "+h.r;}
 loadDailyAyat();loadDaily();
+
+// ===== DUA - MUKAMMAL =====
 const AK="اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ";
 const AKU="Allah ke siwa koi mabood nahi. Wo zinda hai, sab ko sambhalne wala hai. Usay na oongh aati hai na neend. Aasmanon aur zameen me jo kuch hai sab usi ka hai. Kaun hai jo uski ijazat ke baghair sifarish kare? Wo janta hai jo unke aage hai aur jo peeche hai. Uski Kursi aasmanon aur zameen ko ghere hue hai aur unki hifazat use thakati nahi. Wo buland, azmat wala hai.";
 const IK="قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ";
@@ -68,12 +324,53 @@ const FLU="Keh dijiye: Main subah ke Rab ki panah mangta hoon. Har us cheez ke s
 const NS="قُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَهِ النَّاسِ، مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ، الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَالنَّاسِ";
 const NSU="Keh dijiye: Main logon ke Rab ki panah mangta hoon. Logon ke Badshah ki. Logon ke Mabood ki. Chhup kar waswasa dalne wale ke shar se. Jo logon ke seenon me waswasa dalta hai. Chahe wo jinno me se ho ya insano me se.";
 const DUAS_DATA={
-morning:[["Ayat-ul-Kursi",AK,AKU,"1 baar"],["Subah Ki Dua","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","Hum ne subah ki aur saara mulk Allah ka hai. Sab tareef Allah ki hai. Allah ke siwa koi mabood nahi, wo akela hai, uska koi shareek nahi. Usi ki badshahi hai aur usi ki tareef hai aur wo har cheez par qadir hai.","1 baar"],["Surah Ikhlas",IK,IKU,"3 baar"],["Surah Falaq",FL,FLU,"3 baar"],["Surah Naas",NS,NSU,"3 baar"],["Sayyid-ul-Istighfar","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","Aye Allah! Tu mera Rab hai, tere siwa koi mabood nahi. Tune mujhe paida kiya aur main tera banda hoon. Main apni taqat ke mutabiq tere ahad aur waade par qayam hoon. Main apne kiye ke shar se teri panah mangta hoon. Main teri neemat ka iqrar karta hoon aur apne gunah ka iqrar karta hoon, pas mujhe maaf farma, kyun ke tere siwa gunah koi maaf nahi karta.","1 baar"],["Afiyat Ki Dua","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي","Aye Allah! Main tujh se duniya aur aakhirat me maafi aur afiyat mangta hoon. Apne deen, duniya, ghar walon aur maal me maafi aur afiyat mangta hoon.","1 baar"],["Subah Tasbeeh","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ","Allah paak hai aur usi ki tareef ke saath. Allah jo azeem hai, paak hai.","100 baar"]],
-evening:[["Shaam Ki Dua","أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","Hum ne shaam ki aur saara mulk Allah ka hai. Sab tareef Allah ki hai. Allah ke siwa koi mabood nahi, wo akela hai, uska koi shareek nahi. Usi ki badshahi hai aur usi ki tareef hai aur wo har cheez par qadir hai.","1 baar"],["Surah Ikhlas",IK,IKU,"3 baar"],["Surah Falaq",FL,FLU,"3 baar"],["Surah Naas",NS,NSU,"3 baar"],["Shaam Ki Panah","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","Main Allah ke kaamil kalmon ki panah mangta hoon har us cheez ke shar se jo us ne paida ki.","3 baar"],["Jannat Ki Dua","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ، وَأَعُوذُ بِكَ مِنَ النَّارِ","Aye Allah! Main tujh se Jannat mangta hoon aur Jahannum ki aag se teri panah mangta hoon.","3 baar"]],
-"after-prayer":[["Astaghfar","أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ","Main Allah se maghfirat mangta hoon. Aye Allah! Tu hi Salam hai aur tujh hi se salamti hai. Tu barkat wala hai, aye jalal aur izzat wale!","3 baar"],["Tasbeeh","سُبْحَانَ اللَّهِ","Allah paak hai.","33 baar"],["Alhamdulillah","الْحَمْدُ لِلَّهِ","Sab tareef Allah hi ke liye hai.","33 baar"],["Allahu Akbar","اللَّهُ أَكْبَرُ","Allah sab se bara hai.","33 baar"],["Namaz Ke Baad Dua","اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ","Aye Allah! Apne zikr, apne shukr aur apni achi ibadat par meri madad farma.","1 baar"],["Ayat-ul-Kursi",AK,AKU,"1 baar"],["Durood Sharif","اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ","Aye Allah! Muhammad ﷺ aur unki aal par rehmat bhej, jaise tune Ibrahim aur unki aal par rehmat bheji. Beshak Tu tareef wala, buzurg hai. Aur Muhammad ﷺ aur unki aal par barkat de, jaise tune Ibrahim aur unki aal par barkat di.","1 baar"]],
-"before-sleep":[["Sone Ki Dua","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","Aye Allah! Tere naam se main marta hoon aur jeeta hoon.","1 baar"],["Surah Mulk Shuru","تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا، وَهُوَ الْعَزِيزُ الْغَفُورُ","Bara barkat wala hai wo jiske haath me badshahi hai aur wo har cheez par qadir hai. Jis ne maut aur zindagi ko paida kiya taake tumhe aazmaye ke tum me se kaun behtar amal karta hai. Aur wo zabardast, bakhshne wala hai.","1 baar"],["Ayat-ul-Kursi",AK,AKU,"1 baar"],["Ikhlas",IK,IKU,"3 baar"],["Sone Ka Zikr","سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ","Allah paak hai, sab tareef Allah ki hai, Allah sab se bara hai.","33 baar"]],
-travel:[["Safar Ki Dua","سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ","Paak hai wo zaat jis ne is sawari ko hamare bas me kar diya, warna hum is par qabu paane wale nahi the. Aur beshak hum apne Rab ki taraf lautne wale hain.","1 baar"],["Sawari Ki Dua","بِسْمِ اللَّهِ، الْحَمْدُ لِلَّهِ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ","Allah ke naam se. Sab tareef Allah ki hai. Paak hai wo jis ne is ko hamare bas me kar diya.","1 baar"],["Wapsi Ki Dua","آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ","Hum lautne wale hain, tauba karne wale hain, apne Rab ki ibadat karne wale hain, apne Rab ki tareef karne wale hain.","1 baar"],["Manzil Ki Dua","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","Main Allah ke kaamil kalmon ki panah mangta hoon har us cheez ke shar se jo us ne paida ki.","1 baar"]],
-food:[["Khana Shuru","بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ","Allah ke naam se aur Allah ki barkat par shuru karta hoon.","1 baar"],["Khana Khatam","الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ","Sab tareef Allah ki hai jis ne humein khilaya aur pilaya aur humein Musalman banaya.","1 baar"],["Doodh Ki Dua","اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ","Aye Allah! Is me hamare liye barkat de aur humein is se zyada ata farma.","1 baar"],["Dawat Ki Dua","أَفْطَرَ عِنْدَكُمُ الصَّائِمُونَ، وَأَكَلَ طَعَامَكُمُ الْأَبْرَارُ، وَصَلَّتْ عَلَيْكُمُ الْمَلَائِكَةُ","Tumhare paas rozedar iftar karein, naik log tumhara khana khayein aur farishte tumhare liye dua karein.","1 baar"],["Pani Peene Ki Dua","بِسْمِ اللَّهِ، وَالْحَمْدُ لِلَّهِ الَّذِي جَعَلَهُ عَذْبًا فُرَاتًا بِرَحْمَتِهِ وَلَمْ يَجْعَلْهُ مِلْحًا أُجَاجًا بِذُنُوبِنَا","Allah ke naam se. Sab tareef Allah ki hai jis ne apni rehmat se is pani ko meetha banaya aur hamare gunahon ki wajah se usay khara nahi banaya.","1 baar"]],
+morning:[
+["Ayat-ul-Kursi",AK,AKU,"1 baar"],
+["Subah Ki Dua","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","Hum ne subah ki aur saara mulk Allah ka hai. Sab tareef Allah ki hai. Allah ke siwa koi mabood nahi, wo akela hai, uska koi shareek nahi. Usi ki badshahi hai aur usi ki tareef hai aur wo har cheez par qadir hai.","1 baar"],
+["Surah Ikhlas",IK,IKU,"3 baar"],
+["Surah Falaq",FL,FLU,"3 baar"],
+["Surah Naas",NS,NSU,"3 baar"],
+["Sayyid-ul-Istighfar","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","Aye Allah! Tu mera Rab hai, tere siwa koi mabood nahi. Tune mujhe paida kiya aur main tera banda hoon. Main apni taqat ke mutabiq tere ahad aur waade par qayam hoon. Main apne kiye ke shar se teri panah mangta hoon. Main teri neemat ka iqrar karta hoon aur apne gunah ka iqrar karta hoon, pas mujhe maaf farma, kyun ke tere siwa gunah koi maaf nahi karta.","1 baar"],
+["Afiyat Ki Dua","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي","Aye Allah! Main tujh se duniya aur aakhirat me maafi aur afiyat mangta hoon. Apne deen, duniya, ghar walon aur maal me maafi aur afiyat mangta hoon.","1 baar"],
+["Subah Tasbeeh","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ","Allah paak hai aur usi ki tareef ke saath. Allah jo azeem hai, paak hai.","100 baar"]
+],
+evening:[
+["Shaam Ki Dua","أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","Hum ne shaam ki aur saara mulk Allah ka hai. Sab tareef Allah ki hai. Allah ke siwa koi mabood nahi, wo akela hai, uska koi shareek nahi. Usi ki badshahi hai aur usi ki tareef hai aur wo har cheez par qadir hai.","1 baar"],
+["Surah Ikhlas",IK,IKU,"3 baar"],
+["Surah Falaq",FL,FLU,"3 baar"],
+["Surah Naas",NS,NSU,"3 baar"],
+["Shaam Ki Panah","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","Main Allah ke kaamil kalmon ki panah mangta hoon har us cheez ke shar se jo us ne paida ki.","3 baar"],
+["Jannat Ki Dua","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ، وَأَعُوذُ بِكَ مِنَ النَّارِ","Aye Allah! Main tujh se Jannat mangta hoon aur Jahannum ki aag se teri panah mangta hoon.","3 baar"]
+],
+"after-prayer":[
+["Astaghfar","أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ","Main Allah se maghfirat mangta hoon. Aye Allah! Tu hi Salam hai aur tujh hi se salamti hai. Tu barkat wala hai, aye jalal aur izzat wale!","3 baar"],
+["Tasbeeh","سُبْحَانَ اللَّهِ","Allah paak hai.","33 baar"],
+["Alhamdulillah","الْحَمْدُ لِلَّهِ","Sab tareef Allah hi ke liye hai.","33 baar"],
+["Allahu Akbar","اللَّهُ أَكْبَرُ","Allah sab se bara hai.","33 baar"],
+["Namaz Ke Baad Dua","اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ","Aye Allah! Apne zikr, apne shukr aur apni achi ibadat par meri madad farma.","1 baar"],
+["Ayat-ul-Kursi",AK,AKU,"1 baar"],
+["Durood Sharif","اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ","Aye Allah! Muhammad ﷺ aur unki aal par rehmat bhej, jaise tune Ibrahim aur unki aal par rehmat bheji. Beshak Tu tareef wala, buzurg hai. Aur Muhammad ﷺ aur unki aal par barkat de, jaise tune Ibrahim aur unki aal par barkat di.","1 baar"]
+],
+"before-sleep":[
+["Sone Ki Dua","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","Aye Allah! Tere naam se main marta hoon aur jeeta hoon.","1 baar"],
+["Surah Mulk Shuru","تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا، وَهُوَ الْعَزِيزُ الْغَفُورُ","Bara barkat wala hai wo jiske haath me badshahi hai aur wo har cheez par qadir hai. Jis ne maut aur zindagi ko paida kiya taake tumhe aazmaye ke tum me se kaun behtar amal karta hai. Aur wo zabardast, bakhshne wala hai.","1 baar"],
+["Ayat-ul-Kursi",AK,AKU,"1 baar"],
+["Ikhlas",IK,IKU,"3 baar"],
+["Sone Ka Zikr","سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ","Allah paak hai, sab tareef Allah ki hai, Allah sab se bara hai.","33 baar"]
+],
+travel:[
+["Safar Ki Dua","سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ","Paak hai wo zaat jis ne is sawari ko hamare bas me kar diya, warna hum is par qabu paane wale nahi the. Aur beshak hum apne Rab ki taraf lautne wale hain.","1 baar"],
+["Sawari Ki Dua","بِسْمِ اللَّهِ، الْحَمْدُ لِلَّهِ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ","Allah ke naam se. Sab tareef Allah ki hai. Paak hai wo jis ne is ko hamare bas me kar diya.","1 baar"],
+["Wapsi Ki Dua","آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ","Hum lautne wale hain, tauba karne wale hain, apne Rab ki ibadat karne wale hain, apne Rab ki tareef karne wale hain.","1 baar"],
+["Manzil Ki Dua","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","Main Allah ke kaamil kalmon ki panah mangta hoon har us cheez ke shar se jo us ne paida ki.","1 baar"]
+],
+food:[
+["Khana Shuru","بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ","Allah ke naam se aur Allah ki barkat par shuru karta hoon.","1 baar"],
+["Khana Khatam","الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ","Sab tareef Allah ki hai jis ne humein khilaya aur pilaya aur humein Musalman banaya.","1 baar"],
+["Doodh Ki Dua","اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ","Aye Allah! Is me hamare liye barkat de aur humein is se zyada ata farma.","1 baar"],
+["Dawat Ki Dua","أَفْطَرَ عِنْدَكُمُ الصَّائِمُونَ، وَأَكَلَ طَعَامَكُمُ الْأَبْرَارُ، وَصَلَّتْ عَلَيْكُمُ الْمَلَائِكَةُ","Tumhare paas rozedar iftar karein, naik log tumhara khana khayein aur farishte tumhare liye dua karein.","1 baar"],
+["Pani Peene Ki Dua","بِسْمِ اللَّهِ، وَالْحَمْدُ لِلَّهِ الَّذِي جَعَلَهُ عَذْبًا فُرَاتًا بِرَحْمَتِهِ وَلَمْ يَجْعَلْهُ مِلْحًا أُجَاجًا بِذُنُوبِنَا","Allah ke naam se. Sab tareef Allah ki hai jis ne apni rehmat se is pani ko meetha banaya aur hamare gunahon ki wajah se usay khara nahi banaya.","1 baar"]
+],
 home:[
 ["Ghar Se Nikalne Ki Dua","بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","Allah ke naam se nikla. Maine Allah par bharosa kiya. Allah ke siwa na koi taqat hai na quwwat.","1 baar"],
 ["Ghar Dakhil Hone Ki Dua","بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا","Allah ke naam se hum dakhil hue aur Allah ke naam se hum nikle aur apne Rab par hum ne bharosa kiya.","1 baar"],
@@ -91,11 +388,20 @@ home:[
 ["Rizq Ki Dua","اللَّهُمَّ إِنِّي أَسْأَلُكَ رِزْقًا طَيِّبًا وَعِلْمًا نَافِعًا وَعَمَلًا مُتَقَبَّلًا","Aye Allah! Main tujh se paak rizq, faida dene wala ilm aur qubool hone wala amal mangta hoon.","1 baar"],
 ["Ilm Ki Dua","رَبِّ زِدْنِي عِلْمًا","Aye mere Rab! Mera ilm barha de.","1 baar"],
 ["Ache Khatme Ki Dua","اللَّهُمَّ إِنَّا نَسْأَلُكَ حُسْنَ الْخَاتِمَةِ، وَنَعُوذُ بِكَ مِنْ سُوءِ الْخَاتِمَةِ","Aye Allah! Hum tujh se acha khatma mangte hain aur bure khatme se teri panah mangte hain.","1 baar"],
-["Dukhi Dil Ki Dua","يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","Aye hamesha zinda rehne wale! Aye sab ko sambhalne wale! Main teri rehmat se madad mangta hoon. Mere saare kaam durust farma de aur mujhe pal bhar ke liye bhi mere nafs ke hawale na kar.","1 baar"] ]
+["Dukhi Dil Ki Dua","يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","Aye hamesha zinda rehne wale! Aye sab ko sambhalne wale! Main teri rehmat se madad mangta hoon. Mere saare kaam durust farma de aur mujhe pal bhar ke liye bhi mere nafs ke hawale na kar.","1 baar"]
+]
 };
 DUAS_DATA.all=[...DUAS_DATA.morning,...DUAS_DATA.evening,...DUAS_DATA["after-prayer"],...DUAS_DATA["before-sleep"],...DUAS_DATA.travel,...DUAS_DATA.food,...DUAS_DATA.home];
-async function loadDuas(){let cat=document.getElementById('duaCat').value;let q=(document.getElementById('duaSearch')?.value.trim().toLowerCase()||'');let list=DUAS_DATA[cat]||DUAS_DATA.all;if(q)list=list.filter(d=>(d[0]+" "+d[1]+" "+d[2]).toLowerCase().includes(q));document.getElementById('duaBox').innerHTML=`<b class="text-emerald-700">${list.length} Duain - Mukammal</b>`+list.map((d,i)=>`<div class="mb-6 border-b pb-4"><b class="text-emerald-700 text-lg">${i+1}. ${d[0]}</b><p class="arabic mt-3">${d[1]}</p><div class="daleelBox"><b>📖 Urdu Tarjuma - Mukammal:</b><br>${d[2]}</div><p class="font-bold text-sm mt-2 text-amber-600">🔁 Repeat: ${d[3]}</p></div>`).join('');}
+async function loadDuas(){
+let cat=document.getElementById('duaCat').value;
+let q=(document.getElementById('duaSearch')?.value.trim().toLowerCase()||'');
+let list=DUAS_DATA[cat]||DUAS_DATA.all;
+if(q)list=list.filter(d=>(d[0]+" "+d[1]+" "+d[2]).toLowerCase().includes(q));
+document.getElementById('duaBox').innerHTML=`<b class="text-emerald-700">${list.length} Duain - Mukammal</b>`+list.map((d,i)=>`<div class="mb-6 border-b pb-4"><b class="text-emerald-700 text-lg">${i+1}. ${d[0]}</b><p class="arabic mt-3">${d[1]}</p><div class="daleelBox"><b>📖 Urdu Tarjuma - Mukammal:</b><br>${d[2]}</div><p class="font-bold text-sm mt-2 text-amber-600">🔁 Repeat: ${d[3]}</p></div>`).join('');
+}
 loadDuas();
+
+// ===== FIQH / HAJJ / ZAKAT / ROZA =====
 function renderList(id,list){document.getElementById(id).innerHTML=`<b>${list.length} Masail</b>`+list.map(m=>`<div class="mb-6 border-b pb-4"><b class="text-emerald-700 text-lg">${m[0]}</b><p class="mt-2">${m[1]}</p><div class="daleelBox"><b>📖 Daleel:</b><br>${m[2]}<br><b>✅ Hawala:</b> ${m[3]}</div></div>`).join('');}
 const FIQH=[["1. Wuzu Ke Faraiz","4 farz: Chehra, haath kohniyon samet, sar masah, paon takhnon samet.","Quran: Jab namaz ke liye khare ho to chehre dho lo.","Maida 5:6"],["2. Wuzu Ke Baghair Namaz Nahi","Wuzu ke baghair namaz qubool nahi.","Hadith: Allah namaz qubool nahi karta baghair taharat ke.","Abu Dawood 1"],["3. Wuzu Toot-ta Hai","Peshab, hawa, khoon, qai, neend se.","Hadith: Wuzu sirf awaaz ya boo se toot-ta hai.","Bukhari 137"],["4. Ghusl Kab Farz","Janabat, haiz, nifas par.","Quran: Agar junbi ho to paak ho jao.","Maida 5:6"],["5. Tayammum","Paani na mile to mitti se.","Quran: Paani na mile to paak mitti se tayammum karo.","Maida 5:6"],["6. Miswak","Sunnat hai, sawab 70 guna.","Hadith: Agar ummat par bhari na hota to miswak ka hukm deta.","Bukhari 887"],["7. 5 Namaz Farz","Fajr 2, Zuhar 4, Asr 4, Maghrib 3, Isha 4.","Quran: Namazon ki hifazat karo.","Baqarah 2:238"],["8. Jamaat 27 Darje","Jamaat akele se 27 darje afzal.","Hadith: Jamaat ki namaz akele se 27 darje afzal hai.","Bukhari 645"],["9. Qaza Namaz","Bhool jaye to jab yaad aaye parh lo.","Hadith: Jo namaz bhool jaye jab yaad aaye parh le.","Bukhari 597"],["10. Namaz Satoon","Namaz deen ka satoon hai.","Hadith: Namaz deen ka satoon hai.","Tirmizi"],["11. Sajde Me Dua","Sajde me Rab sab se qareeb.","Hadith: Banda sajde me Rab se sab se zyada qareeb hota hai.","Muslim 482"],["12. Fajr Asr Jannat","Fajr Asr parhne wala jannat me.","Hadith: Jis ne 2 thandi namazein parhi wo jannat me jayega.","Bukhari 574"],["13. Roza Toot-ta Hai","Jaan boojh kar khana, jimaa se.","Hadith: Bhool kar khane wale ka roza poora hai.","Bukhari 1933"],["14. Sehri Barkat","Sehri me barkat hai.","Hadith: Sehri karo, sehri me barkat hai.","Bukhari 1923"],["15. Iftari Jaldi","Suraj doobte hi iftar.","Hadith: Log bhalai me rahenge jab tak iftar jaldi karenge.","Bukhari 1957"],["16. Roza Dhaal","Jahannum se dhaal.","Hadith: Roza dhaal hai.","Bukhari 1894"],["17. Zakat Kab Farz","Nisab par 1 saal guzarne par.","Quran: Namaz qayam karo aur zakat do.","Baqarah 2:43"],["18. Zakat Kitni","Kul maal ka 2.5%.","Hadith: Chandi me chauthai ushr hai.","Bukhari 1454"],["19. Zakat Na Dene Ka Azab","Maal saanp banega.","Quran: Jo sona chandi jama karte hain unhe dardnaak azab ki khabar do.","Tauba 9:34"],["20. Hajj Kab Farz","Zindagi me 1 baar.","Quran: Allah ke liye Baitullah ka Hajj farz hai.","Aal-e-Imran 3:97"],["21. Umrah Tareeqa","Ihram, Tawaf 7, Sai 7, Halq.","Hadith: Nabi ﷺ ne Tawaf aur Sai kiya.","Bukhari 1536"],["22. Hajj-e-Mabroor Jannat","Qubool Hajj ka badla Jannat.","Hadith: Hajj-e-Mabroor ka badla Jannat hi hai.","Bukhari 1773"],["23. Nikah Zaroori","Ijab Qubool, 2 gawah, Mehr.","Quran: Aurton ko unke mehr khushi se do.","Nisa 4:4"],["24. Walima","Nikah ke baad Walima sunnat.","Hadith: Walima karo chahe 1 bakri se hi ho.","Bukhari 5167"],["25. Behtareen Shohar","Jo biwi ke saath behtar.","Hadith: Tum me behtar wo hai jo apne ghar walon ke liye behtar hai.","Tirmizi 3895"],["26. Talaq Tareeqa","Tuhr me 1 talaq sunnat.","Quran: Talaq 2 baar hai.","Baqarah 2:229"],["27. Iddat","Talaq 3 haiz, bewa 4 mahine 10 din.","Quran: Talaq wali aurtein 3 haiz tak intezar karein.","Baqarah 2:228"],["28. Sood Haram","Sood lena dena haram.","Quran: Allah ne tijarat halal aur sood haram kiya.","Baqarah 2:275"],["29. Dhoka Haram","Dhoka dena haram.","Hadith: Jis ne dhoka diya wo hum me se nahi.","Muslim 102"],["30. Dua Ibadat","Dua hi ibadat hai.","Hadith: Dua hi ibadat hai.","Tirmizi 3372"]];
 function renderFiqh(l){document.getElementById('fiqhBox').innerHTML=`<b>${l.length} Masail</b>`+l.map(m=>`<div class="mb-6 border-b pb-4"><b class="text-emerald-700 text-lg">${m[0]}</b><p class="mt-2">${m[1]}</p><div class="daleelBox"><b>📖 Daleel:</b><br>${m[2]}<br><b>✅ Hawala:</b> ${m[3]}</div></div>`).join('');}
@@ -105,4 +411,6 @@ const HAJJ=[["1. Hajj Kab Farz?","Zindagi me 1 baar.","Quran: Hajj farz hai.","A
 const ZAKAT=[["1. Zakat Kab Farz?","Nisab par 1 saal.","Quran: Zakat do.","Baqarah 2:43"],["2. Zakat Kitni?","2.5%.","Hadith: Chauthai ushr.","Bukhari 1454"],["3. Sone Nisab","7.5 tola.","Hadith: Sone ka nisab.","Abu Dawood 1573"],["4. Chandi Nisab","52.5 tola.","Hadith: 200 dirham.","Bukhari 1447"],["5. Cash Zakat","Bank cash par bhi.","Hadith: Har maal par.","Muslim 987"],["6. Tijarat Zakat","Dukan maal par 2.5%.","Hadith: Tijarat par.","Abu Dawood 1562"],["7. Ushr","Barani 10%, nehri 5%.","Hadith: Ushr ka hukm.","Bukhari 1483"],["8. Janwaron Zakat","Oont gaaye bakri par.","Hadith: Nisab.","Bukhari 1454"],["9. Kisko Dein?","Faqeer miskeen.","Quran: Zakat faqiron ke liye hai.","Tauba 9:60"],["10. Kisko Nahi?","Maa-baap ko nahi.","Hadith: Aal-e-Muhammad par haram.","Muslim 1072"],["11. Na Dene Azab","Maal saanp banega.","Quran: Sona chandi jama karne walon ko azab ki khabar do.","Tauba 9:34"],["12. Zakat Sadqa","Zakat farz, sadqa nafl.","Hadith: Islam ke 5 rukn.","Bukhari 8"],["13. Zewar Zakat","Biwi ke zewar par bhi.","Hadith: Kangano par.","Tirmizi 637"],["14. Qarz Zakat","Qarz nikal kar.","Hadith: Qarz pehle.","Bukhari 2387"],["15. Ramadan Zakat","Zyada sawab.","Hadith: Ramadan sadqa.","Tirmizi 663"],["16. Advance Zakat","Jaiz.","Hadith: Advance li.","Abu Dawood 1624"],["17. Niyyat","Niyyat zaroori.","Hadith: Amaal niyyaton par.","Bukhari 1"],["18. Masjid Ko Nahi","Masjid me zakat nahi.","Quran: 8 masarif.","Tauba 9:60"],["19. Qarz Ada","Qarzdaar ka qarz ada.","Quran: Qarzdaar ke liye.","Tauba 9:60"],["20. Fitrana","Eid se pehle wajib.","Hadith: Fitrana farz.","Bukhari 1503"],["21. Fitrana Kitna?","1 saa - 2.5 kg.","Hadith: 1 saa.","Bukhari 1506"],["22. Waqt","Saal poora hote hi dein.","Hadith: Der na karo.","Bukhari 1438"],["23. Haram Maal","Haram par zakat nahi.","Hadith: Paak hi qubool.","Muslim 1015"],["24. Chup Khul Kar","Dono jaiz.","Quran: Chup kar ya khul kar do.","Baqarah 2:271"],["25. Maal Paak","Zakat maal ko paak karti.","Quran: Zakat unhe paak karti hai.","Tauba 9:103"],["26. Bachon Maal","Yateem ke maal par bhi.","Hadith: Tijarat karo.","Tirmizi 641"],["27. Plot Zakat","Bechne wale par.","Hadith: Niyyat par.","Abu Dawood 1562"],["28. Tax Zakat Nahi","Tax zakat ki jagah nahi.","Quran: Allah ka hukm.","Tauba 9:103"],["29. Maal Kam Nahi","Sadqe se maal kam nahi.","Hadith: Sadqe se maal kam nahi hota.","Muslim 2588"],["30. Hisab","Kul - qarz x 2.5%.","Hadith: Hisab karke do.","Bukhari 1454"]];
 const ROZA=[["1. Roza Kab Farz?","Ramzan ke roze farz.","Quran: Tum par roze farz kiye gaye.","Baqarah 2:183"],["2. Sehri","Sehri me barkat.","Hadith: Sehri karo.","Bukhari 1923"],["3. Iftari Jaldi","Suraj doobte hi iftar.","Hadith: Iftar jaldi karo.","Bukhari 1957"],["4. Iftari Dua","Zahabaz-zamao.","Hadith: Pyaas khatam hui.","Abu Dawood 2357"],["5. Roza Toot-ta","Jaan boojh kar khana.","Hadith: Bhool wale ka poora.","Bukhari 1933"],["6. Bhool Kar Kha Liya","Roza nahi tootta.","Hadith: Bhool kar khane wale ka roza poora.","Bukhari 1933"],["7. Roza Dhaal","Jahannum se dhaal.","Hadith: Roza dhaal hai.","Bukhari 1894"],["8. Taraweeh","20 rakat sunnat.","Hadith: Taraweeh parhi.","Bukhari 2012"],["9. Lailat-ul-Qadr","1000 mahinon se behtar.","Quran: Qadr ki raat 1000 mahinon se behtar.","Qadr 97:3"],["10. Qadr Kab?","Aakhri 10 taaq raaton.","Hadith: Taaq raaton me dhoondho.","Bukhari 2017"],["11. Aitekaf","Aakhri 10 din.","Hadith: Aitekaf karte.","Bukhari 2026"],["12. Jhoot","Jhoot chor do.","Hadith: Jhoot chorna zaroori.","Bukhari 1903"],["13. Miswak","Roze me jaiz.","Hadith: Miswak karte.","Bukhari 1934"],["14. Injection","Injection se nahi tootta.","Fiqh: Injection nahi torta.","Hanafi"],["15. Qai","Khud se aaye to nahi tootta.","Hadith: Qai par ghalib.","Tirmizi 720"],["16. Khoon Dena","Makrooh, toot-ta nahi.","Hadith: Kamzori.","Bukhari 1940"],["17. Musafir Roza","Chor sakta hai.","Quran: Musafir baad me poora kare.","Baqarah 2:184"],["18. Bimar Roza","Chor sakta hai.","Quran: Bimar baad me.","Baqarah 2:184"],["19. Hamla Aurat","Khatra ho to chor sakti.","Hadith: Hamla se hata.","Tirmizi 715"],["20. Kaffara","60 roze ya 60 miskeen.","Hadith: Kaffara.","Bukhari 1936"],["21. Qaza","Ramzan ke baad qaza.","Hadith: Shaban me qaza.","Bukhari 1950"],["22. 6 Roze Shawwal","Saal bhar ke barabar.","Hadith: 6 roze saal bhar ke barabar.","Muslim 1164"],["23. Ashura","1 saal ke gunah maaf.","Hadith: Kaffara.","Muslim 1162"],["24. Arafat Roza","2 saal ke gunah maaf.","Hadith: Kaffara.","Muslim 1162"],["25. Peer Jumerat","Peer ko milad.","Hadith: Peer ka roza.","Muslim 1162"],["26. Iftar Dua","Roze daar ki dua qubool.","Hadith: Dua qubool.","Tirmizi 2526"],["27. Roze Sawab","Roza mere liye hai.","Hadith: Roza mere liye hai.","Bukhari 1904"],["28. Ghusl","Roze me jaiz.","Hadith: Ghusl jaiz.","Bukhari 1936"],["29. Biwi Pyar","Qaboo ho to jaiz.","Hadith: Choomte the.","Bukhari 1928"],["30. Eid Roza Haram","Eid ke din roza haram.","Hadith: Haram.","Bukhari 1990"]];
 renderList('hajjBox',HAJJ);renderList('zakatBox',ZAKAT);renderList('rozaBox',ROZA);
-</script></body></html>
+</script>
+</body>
+</html>
