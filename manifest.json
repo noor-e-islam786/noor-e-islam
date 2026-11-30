@@ -1,13 +1,1 @@
-{
-  "name": "Noor-e-Islam",
-  "short_name": "Noor-e-Islam",
-  "description": "Quran - Hadith - Dua - Fiqhi Masail",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#059669",
-  "theme_color": "#059669",
-  "icons": [
-    { "src": "https://cdn-icons-png.flaticon.com/512/1708/1708236.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "https://cdn-icons-png.flaticon.com/512/1708/1708236.png", "sizes": "192x192", "type": "image/png" }
-  ]
-}
+{"name":"Noor-e-Islam","short_name":"Noor-e-Islam","start_url":".","display":"standalone","background_color":"#059669","theme_color":"#059669","icons":[{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Dome_of_Prophet%27s_Mosque_-_Medina.jpg/960px-Dome_of_Prophet%27s_Mosque_-_Medina.jpg","sizes":"512x512","type":"image/jpeg"}]}
