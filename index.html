@@ -151,8 +151,7 @@ else alert('Firebase nahi jura, pehle Config lagao.');
 }
 window.loadQuran = async function(){
 let n=document.getElementById('surahNo').value||1; let box=document.getElementById('quranBox'); box.innerHTML="Load ho raha hai...";
-try{ let url=SETTINGS.quranApi.replace('{n}',n); let r=await fetch(url); let j=await r.json(); let ayats=j.data.ayahs.slice(0,300).map(a=>`<p class="arabic mb-3">${a.text}</p>`).join(''); box.innerHTML=`<b>${j.data.englishName} - ${j.data.name}</b>`+ayats; }catch(e){box.innerHTML="Dobara try karein.";}
-}
+try{ let url=SETTINGS.quranApi.replace('{n}',n); let r=await fetch(url); let j=await r.json(); let ru=await fetch(`https://api.alquran.cloud/v1/surah/${n}/ur.junagarhi`); let ju=await ru.json(); let ats=j.data.ayahs.map((a,i)=>({text:a.text, urdu: ju.data.ayahs[i]?ju.data.ayahs[i].text:''})); let list=document.getElementById('quranList'); if(list){ list.innerHTML=ats.map(a=>`<div class="mb-4"><p class="arabic mb-1">${a.text}</p><p style="direction:rtl;text-align:right;font-size:18px;color:#444">${a.urdu}</p></div>`).join(''); } }catch(e){ console.log(e); }
 window.loadHadith = async function(){
 let idx=document.getElementById('book').value; let no=document.getElementById('hNo').value||12; let box=document.getElementById('hadithBox'); box.innerHTML="Hadith Load Ho Rahi Hai...";
 let parts=(SETTINGS.books[idx]||"").split('|'); let bookName=(parts[0]||'Book').trim(); let apiUrl=(parts[1]||'').trim().replace('{no}',no);
