@@ -704,14 +704,10 @@ async function loadLeaderboard(){
 }
 loadLeaderboard();
 function shareApp(){
-  let text = "Assalam-o-Alaikum! 🔥 Maine Noor-e-Islam Quiz me " + (totalScore || 0) + " Points liye! Kya tum mujhe hara sakte ho? Aao Muqabla Karte Hain! 👇";
-  let url = window.location.href;
-  if(navigator.share){
-    navigator.share({title:"Noor-e-Islam Quiz", text:text, url:url});
-  } else {
-    window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url));
-  }
+  let text = "Assalam-o-Alaikum! Maine Noor-e-Islam Quiz khela! Kya tum mujhe hara sakte ho? Aao Muqabla Karte Hain! " + window.location.href;
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
 }
+  
 function copyLink(){
   navigator.clipboard.writeText(window.location.href);
   alert("Link Copy Ho Gaya! Ab Doston Ko Bhej Do ❤️");
