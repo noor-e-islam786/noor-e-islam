@@ -68,6 +68,45 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
 <div id="userInfo" class="text-sm font-bold">👤 Guest</div>
 <button onclick="logoutUser()" class="bg-gray-500 text-white px-4 py-1 rounded-full font-bold text-sm">Logout</button>
 </div>
+<!-- LIVE MAKKAH / MADINA START -->
+<div style="max-width:750px;margin:20px auto;padding:15px;background:#000;border-radius:15px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.3);">
+  
+  <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;">
+    <span style="width:12px;height:12px;background:red;border-radius:50%;display:inline-block;animation:blink 1s infinite;"></span>
+    <span style="color:white;font-size:20px;font-weight:bold;">🕋 LIVE - Haramain</span>
+  </div>
+
+  <div style="display:flex;justify-content:center;gap:10px;margin-bottom:12px;">
+    <button onclick="changeLive('makkah')" id="btnMakkah" style="padding:10px 20px;border:none;border-radius:20px;background:#d4af37;color:#000;font-weight:bold;cursor:pointer;">🕋 Makkah Live</button>
+    <button onclick="changeLive('madina')" id="btnMadina" style="padding:10px 20px;border:none;border-radius:20px;background:#fff;color:#000;font-weight:bold;cursor:pointer;">🕌 Madina Live</button>
+  </div>
+
+  <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;">
+    <iframe id="liveFrame" src="https://www.youtube.com/embed/live_stream?channel=UCfQ7qg8yZvDg1x5uZJvY0sA" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+  </div>
+
+  <p style="color:#ccc;font-size:13px;margin-top:10px;">Makkah Mukarramah aur Madina Munawwara se Live - Noor-e-Islam</p>
+</div>
+
+<style>
+@keyframes blink { 0%{opacity:1} 50%{opacity:0.2} 100%{opacity:1} }
+</style>
+
+<script>
+function changeLive(city){
+  let frame = document.getElementById('liveFrame');
+  let b1 = document.getElementById('btnMakkah');
+  let b2 = document.getElementById('btnMadina');
+  if(city === 'makkah'){
+    frame.src = "https://www.youtube.com/embed/live_stream?channel=UCfQ7qg8yZvDg1x5uZJvY0sA";
+    b1.style.background = "#d4af37"; b2.style.background = "#fff";
+  } else {
+    frame.src = "https://www.youtube.com/embed/live_stream?channel=UC0A0Z0Q3Z0Q3Z0Q3Z0Q3Z0Q3";
+    b1.style.background = "#fff"; b2.style.background = "#d4af37";
+  }
+}
+</script>
+<!-- LIVE MAKKAH / MADINA END -->
 <div class="kaabaBg text-white text-center rounded-3xl p-6">
 <h1 class="text-4xl font-bold">Noor-e-Islam</h1>
 <p class="mt-2">Quran 114 Surah + Sihah Sitta + Dua Mukammal</p>
