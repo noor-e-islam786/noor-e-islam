@@ -198,12 +198,10 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
 <div id="wasiyat" class="page card mt-4">
 <h2 class="text-2xl font-bold text-emerald-700">Nabi ﷺ Ki TAMAM Wasiyatain - Mukammal</h2>
 <p class="text-sm text-gray-500 mt-1">Khutba Hajjat-ul-Wida + Aakhri Bimari + Aakhri Lamhaat - Sihah Sitta Ki Roshni Me</p>
-
 <div class="gumbadBg text-white text-center rounded-3xl p-5 mt-4">
 <b class="text-yellow-300">🕋 KHUTBA HAJJAT-UL-WIDA - 9 ZIL-HAJJAH, ARAFAAT</b>
 <p class="mt-3">Aye Logo! Meri baat gaur se suno, shayad is saal ke baad main tum se is jagah kabhi na mil sakoon. Jo yahan hai wo ghaib tak mera paigham pahuncha de.</p>
 </div>
-
 <div class="mt-4"><b class="text-emerald-700 text-lg">1. Tauheed - Allah Ek Hai, Shirk Na Karna</b><p class="mt-1">Allah ke saath kisi ko shareek na karo. Shirk sab se bara zulm hai.</p><div class="daleelBox"><b>📖 Daleel:</b> Allah ke saath kisi ko shareek na karo. <br><b>✅ Hawala:</b> Bukhari 1, Muslim 16</div></div>
 <div class="mt-4"><b class="text-emerald-700 text-lg">2. Namaz - Aakhri Alfaaz: Namaz! Namaz!</b><p class="mt-1">Namaz kabhi na chhorna. Nabi ﷺ ke aakhri alfaaz yehi the.</p><div class="daleelBox"><b>📖 Daleel:</b> Namaz, Namaz aur apne ghulamon se daro. <br><b>✅ Hawala:</b> Abu Dawood 5156, Ibn Majah 2697</div></div>
 <div class="mt-4"><b class="text-emerald-700 text-lg">3. Quran Aur Sunnat Ko Pakro</b><p class="mt-1">Main tum me 2 cheezein chhor raha hoon, Quran aur Meri Sunnat, jab tak pakre rahoge gumrah nahi hoge.</p><div class="daleelBox"><b>📖 Daleel:</b> Maine tum me 2 cheezein chhori hain. <br><b>✅ Hawala:</b> Muwatta Malik 1594</div></div>
@@ -226,7 +224,6 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
 <div class="mt-4"><b class="text-emerald-700 text-lg">20. Ansar Se Acha Sulook</b><p class="mt-1">Ansar ne tumhe jagah di, madad ki. Unke ache ko qubool karo, bure ko maaf karo.</p><div class="daleelBox"><b>📖 Daleel:</b> Main tumhe Ansar ke baare me wasiyat karta hoon. <br><b>✅ Hawala:</b> Bukhari 3799</div></div>
 <div class="mt-4"><b class="text-emerald-700 text-lg">21. Ahel-e-Bait Se Mohabbat</b><p class="mt-1">Main tumhe apne Ahel-e-Bait ke baare me Allah ka wasta de kar kehta hoon.</p><div class="daleelBox"><b>📖 Daleel:</b> Main tumhe Ahel-e-Bait ke baare me Allah yaad dilata hoon. <br><b>✅ Hawala:</b> Muslim 2408</div></div>
 <div class="mt-4"><b class="text-emerald-700 text-lg">22. Apna Paigham Aage Pahunchao</b><p class="mt-1">Jo yahan hai wo ghaib tak pahuncha de.</p><div class="daleelBox"><b>📖 Daleel:</b> Haazir ghaib tak pahuncha de. <br><b>✅ Hawala:</b> Bukhari 67</div></div>
-
 <div class="mt-4 bg-[#f0fdf4] border-2 border-emerald-600 rounded-2xl p-4">
 <b class="text-emerald-700">🌙 AAKHRI LAMHAAT - Hazrat Ayesha (R.A) Ke Hujre Me</b>
 <p class="mt-2">Aap ﷺ ne aakhri waqt me Miswak ki, phir aasman ki taraf dekha aur farmaya: <b>"Allahumma Fir-Rafeeqil-A'la"</b> - Aye Allah! Mujhe Sab se Buland Dost se mila de.</p>
@@ -236,7 +233,14 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
 <div id="about" class="page card mt-4">
 <h2 class="text-2xl font-bold text-emerald-700">About</h2><p>Noor-e-Islam - Quran + Sihah Sitta API se + Duain Mukammal. App Install karke APK jaisa use karein.</p></div>
 <div id="loginBox" class="card text-center"><h2 class="font-bold">Admin Login</h2><input id="adminPass" type="password" placeholder="Noor@2026" class="mt-3"><button class="btn mt-3" onclick="checkAdmin()">Admin Kholo</button></div>
-<div id="adminPanel" class="card" style="border:3px solid #059669"><h2 class="text-2xl font-bold text-red-600">ADMIN</h2><div class="grid grid-cols-3 gap-2 mt-4 text-center"><div class="bg-emerald-50 p-3 rounded-xl"><b id="totalUsers">0</b><p class="text-xs">Total</p></div><div class="bg-amber-50 p-3 rounded-xl"><b id="todayUsers">0</b><p class="text-xs">Aaj</p></div><div class="bg-blue-50 p-3 rounded-xl"><b id="lastUserName">-</b><p class="text-xs">Last</p></div></div><button class="btn mt-3" style="background:#2563eb" onclick="loadUsersFromFirebase()">🔄 Refresh</button><input id="userSearch" placeholder="Search..." oninput="renderFirebaseUsers()" class="mt-3"><table class="userTable mt-2"><thead><tr><th>#</th><th>Naam</th><th>Gmail</th><th>Date</th><th>Time</th></tr></thead><tbody id="usersTableBody"></tbody></table><p id="firebaseStatus" class="text-xs mt-2"></p><button class="btn mt-3" style="background:#2563eb" onclick="downloadUsers()">📥 CSV</button></div>
+<div id="adminPanel" class="card" style="border:3px solid #059669"><h2 class="text-2xl font-bold text-red-600">ADMIN</h2>
+<!-- LIVE USERS - NAYA -->
+<div class="mt-4 p-4 rounded-xl" style="background:#ecfdf5;border:2px solid #059669">
+  <h3 class="font-bold text-lg">🟢 Abhi Live: <span id="liveCount">0</span> Users</h3>
+  <div id="liveList" class="mt-2 text-sm">Koi live nahi hai...</div>
+  <button class="btn mt-2" style="background:#059669" onclick="startLiveListener()">🔄 Live Dekho</button>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-4 text-center"><div class="bg-emerald-50 p-3 rounded-xl"><b id="totalUsers">0</b><p class="text-xs">Total</p></div><div class="bg-amber-50 p-3 rounded-xl"><b id="todayUsers">0</b><p class="text-xs">Aaj</p></div><div class="bg-blue-50 p-3 rounded-xl"><b id="lastUserName">-</b><p class="text-xs">Last</p></div></div><button class="btn mt-3" style="background:#2563eb" onclick="loadUsersFromFirebase()">🔄 Refresh</button><input id="userSearch" placeholder="Search..." oninput="renderFirebaseUsers()" class="mt-3"><table class="userTable mt-2"><thead><tr><th>#</th><th>Naam</th><th>Gmail</th><th>Date</th><th>Time</th></tr></thead><tbody id="usersTableBody"></tbody></table><p id="firebaseStatus" class="text-xs mt-2"></p><button class="btn mt-3" style="background:#2563eb" onclick="downloadUsers()">📥 CSV</button></div>
 <p class="text-center text-gray-400 text-sm pb-6">Copyright 2026 Noor-e-Islam - Admin: ?admin=1</p>
 </div>
 </div>
@@ -425,6 +429,56 @@ const HAJJ=[["1. Hajj Kab Farz?","Zindagi me 1 baar.","Quran: Hajj farz hai.","A
 const ZAKAT=[["1. Zakat Kab Farz?","Nisab par 1 saal.","Quran: Zakat do.","Baqarah 2:43"],["2. Zakat Kitni?","2.5%.","Hadith: Chauthai ushr.","Bukhari 1454"],["3. Sone Nisab","7.5 tola.","Hadith: Sone ka nisab.","Abu Dawood 1573"],["4. Chandi Nisab","52.5 tola.","Hadith: 200 dirham.","Bukhari 1447"],["5. Cash Zakat","Bank cash par bhi.","Hadith: Har maal par.","Muslim 987"],["6. Tijarat Zakat","Dukan maal par 2.5%.","Hadith: Tijarat par.","Abu Dawood 1562"],["7. Ushr","Barani 10%, nehri 5%.","Hadith: Ushr ka hukm.","Bukhari 1483"],["8. Janwaron Zakat","Oont gaaye bakri par.","Hadith: Nisab.","Bukhari 1454"],["9. Kisko Dein?","Faqeer miskeen.","Quran: Zakat faqiron ke liye hai.","Tauba 9:60"],["10. Kisko Nahi?","Maa-baap ko nahi.","Hadith: Aal-e-Muhammad par haram.","Muslim 1072"],["11. Na Dene Azab","Maal saanp banega.","Quran: Sona chandi jama karne walon ko azab ki khabar do.","Tauba 9:34"],["12. Zakat Sadqa","Zakat farz, sadqa nafl.","Hadith: Islam ke 5 rukn.","Bukhari 8"],["13. Zewar Zakat","Biwi ke zewar par bhi.","Hadith: Kangano par.","Tirmizi 637"],["14. Qarz Zakat","Qarz nikal kar.","Hadith: Qarz pehle.","Bukhari 2387"],["15. Ramadan Zakat","Zyada sawab.","Hadith: Ramadan sadqa.","Tirmizi 663"],["16. Advance Zakat","Jaiz.","Hadith: Advance li.","Abu Dawood 1624"],["17. Niyyat","Niyyat zaroori.","Hadith: Amaal niyyaton par.","Bukhari 1"],["18. Masjid Ko Nahi","Masjid me zakat nahi.","Quran: 8 masarif.","Tauba 9:60"],["19. Qarz Ada","Qarzdaar ka qarz ada.","Quran: Qarzdaar ke liye.","Tauba 9:60"],["20. Fitrana","Eid se pehle wajib.","Hadith: Fitrana farz.","Bukhari 1503"],["21. Fitrana Kitna?","1 saa - 2.5 kg.","Hadith: 1 saa.","Bukhari 1506"],["22. Waqt","Saal poora hote hi dein.","Hadith: Der na karo.","Bukhari 1438"],["23. Haram Maal","Haram par zakat nahi.","Hadith: Paak hi qubool.","Muslim 1015"],["24. Chup Khul Kar","Dono jaiz.","Quran: Chup kar ya khul kar do.","Baqarah 2:271"],["25. Maal Paak","Zakat maal ko paak karti.","Quran: Zakat unhe paak karti hai.","Tauba 9:103"],["26. Bachon Maal","Yateem ke maal par bhi.","Hadith: Tijarat karo.","Tirmizi 641"],["27. Plot Zakat","Bechne wale par.","Hadith: Niyyat par.","Abu Dawood 1562"],["28. Tax Zakat Nahi","Tax zakat ki jagah nahi.","Quran: Allah ka hukm.","Tauba 9:103"],["29. Maal Kam Nahi","Sadqe se maal kam nahi.","Hadith: Sadqe se maal kam nahi hota.","Muslim 2588"],["30. Hisab","Kul - qarz x 2.5%.","Hadith: Hisab karke do.","Bukhari 1454"]];
 const ROZA=[["1. Roza Kab Farz?","Ramzan ke roze farz.","Quran: Tum par roze farz kiye gaye.","Baqarah 2:183"],["2. Sehri","Sehri me barkat.","Hadith: Sehri karo.","Bukhari 1923"],["3. Iftari Jaldi","Suraj doobte hi iftar.","Hadith: Iftar jaldi karo.","Bukhari 1957"],["4. Iftari Dua","Zahabaz-zamao.","Hadith: Pyaas khatam hui.","Abu Dawood 2357"],["5. Roza Toot-ta","Jaan boojh kar khana.","Hadith: Bhool wale ka poora.","Bukhari 1933"],["6. Bhool Kar Kha Liya","Roza nahi tootta.","Hadith: Bhool kar khane wale ka roza poora.","Bukhari 1933"],["7. Roza Dhaal","Jahannum se dhaal.","Hadith: Roza dhaal hai.","Bukhari 1894"],["8. Taraweeh","20 rakat sunnat.","Hadith: Taraweeh parhi.","Bukhari 2012"],["9. Lailat-ul-Qadr","1000 mahinon se behtar.","Quran: Qadr ki raat 1000 mahinon se behtar.","Qadr 97:3"],["10. Qadr Kab?","Aakhri 10 taaq raaton.","Hadith: Taaq raaton me dhoondho.","Bukhari 2017"],["11. Aitekaf","Aakhri 10 din.","Hadith: Aitekaf karte.","Bukhari 2026"],["12. Jhoot","Jhoot chor do.","Hadith: Jhoot chorna zaroori.","Bukhari 1903"],["13. Miswak","Roze me jaiz.","Hadith: Miswak karte.","Bukhari 1934"],["14. Injection","Injection se nahi tootta.","Fiqh: Injection nahi torta.","Hanafi"],["15. Qai","Khud se aaye to nahi tootta.","Hadith: Qai par ghalib.","Tirmizi 720"],["16. Khoon Dena","Makrooh, toot-ta nahi.","Hadith: Kamzori.","Bukhari 1940"],["17. Musafir Roza","Chor sakta hai.","Quran: Musafir baad me poora kare.","Baqarah 2:184"],["18. Bimar Roza","Chor sakta hai.","Quran: Bimar baad me.","Baqarah 2:184"],["19. Hamla Aurat","Khatra ho to chor sakti.","Hadith: Hamla se hata.","Tirmizi 715"],["20. Kaffara","60 roze ya 60 miskeen.","Hadith: Kaffara.","Bukhari 1936"],["21. Qaza","Ramzan ke baad qaza.","Hadith: Shaban me qaza.","Bukhari 1950"],["22. 6 Roze Shawwal","Saal bhar ke barabar.","Hadith: 6 roze saal bhar ke barabar.","Muslim 1164"],["23. Ashura","1 saal ke gunah maaf.","Hadith: Kaffara.","Muslim 1162"],["24. Arafat Roza","2 saal ke gunah maaf.","Hadith: Kaffara.","Muslim 1162"],["25. Peer Jumerat","Peer ko milad.","Hadith: Peer ka roza.","Muslim 1162"],["26. Iftar Dua","Roze daar ki dua qubool.","Hadith: Dua qubool.","Tirmizi 2526"],["27. Roze Sawab","Roza mere liye hai.","Hadith: Roza mere liye hai.","Bukhari 1904"],["28. Ghusl","Roze me jaiz.","Hadith: Ghusl jaiz.","Bukhari 1936"],["29. Biwi Pyar","Qaboo ho to jaiz.","Hadith: Choomte the.","Bukhari 1928"],["30. Eid Roza Haram","Eid ke din roza haram.","Hadith: Haram.","Bukhari 1990"]];
 renderList('hajjBox',HAJJ);renderList('zakatBox',ZAKAT);renderList('rozaBox',ROZA);
+
+// ===== LIVE USERS SYSTEM - Firestore Wala =====
+let myLiveId = null;
+async function trackMeLive(){
+  try{
+    let user = null;
+    try{ user = JSON.parse(localStorage.getItem('noor_current_user')||'null'); }catch(e){}
+    myLiveId = 'live_' + Date.now() + '_' + Math.floor(Math.random()*1000);
+    let data = {
+      name: user ? user.name : 'Guest',
+      email: user ? user.email : 'guest',
+      device: /Mobi|Android/i.test(navigator.userAgent) ? '📱 Mobile' : '💻 Laptop',
+      page: 'Home',
+      time: new Date().toLocaleTimeString('en-GB'),
+      timestamp: Date.now()
+    };
+    await db.collection('live_users').doc(myLiveId).set(data);
+    setInterval(async ()=>{
+      try{ await db.collection('live_users').doc(myLiveId).update({timestamp: Date.now(), time: new Date().toLocaleTimeString('en-GB')}); }catch(e){}
+    }, 30000);
+    window.addEventListener('beforeunload', ()=>{
+      db.collection('live_users').doc(myLiveId).delete();
+    });
+  }catch(e){}
+}
+trackMeLive();
+function startLiveListener(){
+  db.collection('live_users').onSnapshot((snap)=>{
+    let count = snap.size;
+    document.getElementById('liveCount').innerText = count;
+    let html = "";
+    if(count === 0){
+      html = "Koi live nahi hai...";
+    } else {
+      snap.forEach(doc=>{
+        let u = doc.data();
+        html += `<p style="border-bottom:1px solid #d1fae5;padding:6px 0">✅ ${u.device} - <b>${u.name}</b> - ${u.email} - ${u.time}</p>`;
+      });
+    }
+    document.getElementById('liveList').innerHTML = html;
+  });
+}
+let oldCheckAdmin = checkAdmin;
+checkAdmin = function(){
+  if(document.getElementById('adminPass').value==='Noor@2026'){
+    document.getElementById('adminPanel').style.display='block';
+    loadUsersFromFirebase();
+    startLiveListener();
+  } else alert('Ghalat Password!');
+}
 </script>
 </body>
 </html>
