@@ -270,6 +270,45 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
 <p class="text-center text-gray-400 text-sm pb-6">Copyright 2026 Noor-e-Islam - Admin: ?admin=1</p>
 </div>
 </div>
+  <!-- QUIZ BATTLE PAGE -->
+<div id="quiz" class="page">
+  <div class="p-4 rounded-3xl text-center" style="background:linear-gradient(135deg,#7c3aed,#db2777);color:white">
+    <h2 class="text-2xl font-bold">🔥 ISLAMIC QUIZ BATTLE</h2>
+    <p class="text-sm opacity-80">10 Second me Jawab Do, Warna Time Khatam!</p>
+    <div class="flex justify-between mt-3 text-center">
+      <div style="background:rgba(255,255,255,.2);padding:10px;border-radius:12px;flex:1;margin:2px"><b>SCORE</b><br><span id="quizScore">0</span></div>
+      <div style="background:rgba(255,255,255,.2);padding:10px;border-radius:12px;flex:1;margin:2px"><b>TIME</b><br><span id="quizTime">10</span>s</div>
+      <div style="background:rgba(255,255,255,.2);padding:10px;border-radius:12px;flex:1;margin:2px"><b>LEVEL</b><br><span id="quizQNo">1/20</span></div>
+    </div>
+  </div>
+
+  <div id="quizStartBox" class="mt-3 p-5 rounded-3xl text-center" style="background:white;border:2px solid #7c3aed">
+    <h3 class="font-bold text-lg">Tayyar Ho?</h3>
+    <p class="text-sm text-gray-500 mt-1">20 Sawal - Har Sahi Jawab = +10 Points<br>Ghalat Jawab = Game Over!</p>
+    <input id="quizName" placeholder="Apna Naam Likho..." class="w-full p-3 mt-3 rounded-xl" style="border:1px solid #ddd" />
+    <button class="btn mt-3" style="background:#7c3aed" onclick="startQuiz()">🚀 GAME START KARO</button>
+    <p class="text-xs mt-2">Tumhara Best Score: <b id="myBestScore">0</b></p>
+  </div>
+
+  <div id="quizPlayBox" class="hidden mt-3 p-5 rounded-3xl" style="background:white;border:2px solid #f59e0b">
+    <div class="w-full h-2 rounded-full bg-gray-200"><div id="quizBar" class="h-2 rounded-full" style="background:#ef4444;width:100%"></div></div>
+    <h3 id="quizQuestion" class="font-bold text-lg mt-3">Sawal...</h3>
+    <div id="quizOptions" class="grid gap-2 mt-3"></div>
+  </div>
+
+  <div id="quizOverBox" class="hidden mt-3 p-5 rounded-3xl text-center" style="background:#fffbeb;border:2px solid #f59e0b">
+    <h3 class="text-2xl font-bold">🏁 GAME OVER!</h3>
+    <p class="text-5xl font-bold my-3" id="quizFinalScore">0</p>
+    <p id="quizMsg">MashaAllah!</p>
+    <button class="btn mt-2" style="background:#059669" onclick="startQuiz()">🔁 DOBARA KHELO</button>
+    <button class="btn mt-2" style="background:#6b7280" onclick="showPage('home')">🏠 Home Jao</button>
+  </div>
+
+  <div class="mt-3 p-4 rounded-3xl" style="background:white">
+    <b>🏆 TOP 10 CHAMPIONS - LIVE LEADERBOARD</b>
+    <div id="leaderboardBox" class="mt-2 text-sm">Load ho raha hai...</div>
+  </div>
+</div>
 <script>
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
@@ -558,6 +597,106 @@ checkAdmin = function(){
     startLiveListener();
   } else alert('Ghalat Password!');
 }
+  // ===== QUIZ BATTLE - FULL AUTOMATIC =====
+const quizData = [
+  {q:"Quran Majid me kitni Surtein hain?", o:["110","114","116","120"], a:1},
+  {q:"Pehli Wahi kis Surah ki nazil hui?", o:["Surah Fatiha","Surah Alaq","Surah Yaseen","Surah Baqarah"], a:1},
+  {q:"Hazrat Muhammad (SAW) kis saal paida hue?", o:["570","571","575","580"], a:1},
+  {q:"Sab se pehli Namaz kon si farz hui?", o:["Fajr","Zuhar","Asr","Maghrib"], a:0},
+  {q:"Jannat ke kitne darwaze hain?", o:["7","8","9","10"], a:1},
+  {q:"Quran me sab se lambi Surah konsi hai?", o:["Surah Yaseen","Surah Baqarah","Surah Kahf","Surah Rehman"], a:1},
+  {q:"Roza kis mahine me farz hai?", o:["Shawwal","Rajab","Ramzan","Zil Hajj"], a:2},
+  {q:"Hazrat Abu Bakr (RA) ka laqab kya hai?", o:["Farooq","Siddique","Ghani","Haider"], a:1},
+  {q:"Baitullah Sharif kahan hai?", o:["Madina","Makkah","Jerusalem","Baghdad"], a:1},
+  {q:"Wuzu me kitne farz hain?", o:["3","4","5","6"], a:1},
+  {q:"Surah Fatiha me kitni Ayatein hain?", o:["5","6","7","8"], a:2},
+  {q:"Hazrat Musa (AS) ko konsi kitab mili?", o:["Zaboor","Injeel","Torait","Quran"], a:2},
+  {q:"Islam ke kitne arkaan hain?", o:["4","5","6","7"], a:1},
+  {q:"Pehli Hijrat kahan hui?", o:["Madina","Habsha","Taif","Kufa"], a:1},
+  {q:"Azan sab se pehle kis ne di?", o:["Hazrat Bilal (RA)","Hazrat Umar (RA)","Hazrat Ali (RA)","Hazrat Usman (RA)"], a:0},
+  {q:"Jang-e-Badr kab hui?", o:["1 Hijri","2 Hijri","3 Hijri","4 Hijri"], a:1},
+  {q:"Surah Yaseen ko kya kehte hain?", o:["Quran ka Dil","Quran ki Roshni","Quran ka Noor","Quran ki Jaan"], a:0},
+  {q:"Namaz-e-Janaza me kitni Takbeerein hoti hain?", o:["3","4","5","6"], a:1},
+  {q:"Hazrat Ibrahim (AS) ko kya laqab mila?", o:["Khalilullah","Kaleemullah","Roohullah","Habibullah"], a:0},
+  {q:"Qayamat ke din sab se pehle kis cheez ka hisab hoga?", o:["Roza","Zakat","Namaz","Hajj"], a:2},
+];
+let quizIdx=0, quizScore=0, quizTimer=null, quizTimeLeft=10;
+let myBest = parseInt(localStorage.getItem('noor_quiz_best')||'0');
+document.getElementById('myBestScore').innerText = myBest;
+
+function startQuiz(){
+  let name = document.getElementById('quizName').value.trim();
+  if(!name){ alert('Pehle Apna Naam Likho!'); return; }
+  localStorage.setItem('noor_quiz_name', name);
+  quizIdx=0; quizScore=0;
+  document.getElementById('quizScore').innerText='0';
+  document.getElementById('quizStartBox').classList.add('hidden');
+  document.getElementById('quizOverBox').classList.add('hidden');
+  document.getElementById('quizPlayBox').classList.remove('hidden');
+  showQuizQ();
+}
+function showQuizQ(){
+  if(quizIdx>=quizData.length){ endQuiz(true); return; }
+  let data = quizData[quizIdx];
+  document.getElementById('quizQNo').innerText = (quizIdx+1)+'/'+quizData.length;
+  document.getElementById('quizQuestion').innerText = data.q;
+  document.getElementById('quizOptions').innerHTML = data.o.map((opt,i)=>`<button onclick="answerQuiz(${i})" class="p-3 rounded-xl text-left font-bold" style="background:#f3f4f6;border:1px solid #ddd">${['A','B','C','D'][i]}. ${opt}</button>`).join('');
+  quizTimeLeft=10;
+  clearInterval(quizTimer);
+  quizTimer=setInterval(()=>{
+    quizTimeLeft--;
+    document.getElementById('quizTime').innerText=quizTimeLeft;
+    document.getElementById('quizBar').style.width=(quizTimeLeft*10)+'%';
+    if(quizTimeLeft<=0){ clearInterval(quizTimer); endQuiz(false); }
+  },1000);
+}
+function answerQuiz(i){
+  clearInterval(quizTimer);
+  if(i===quizData[quizIdx].a){
+    quizScore+=10;
+    document.getElementById('quizScore').innerText=quizScore;
+    quizIdx++; showQuizQ();
+  } else {
+    endQuiz(false);
+  }
+}
+async function endQuiz(win){
+  clearInterval(quizTimer);
+  document.getElementById('quizPlayBox').classList.add('hidden');
+  document.getElementById('quizOverBox').classList.remove('hidden');
+  document.getElementById('quizFinalScore').innerText=quizScore;
+  document.getElementById('quizMsg').innerText = win ? 'MashaAllah! Tum ne 20/20 kar liya! Tum Champion ho!' : 'Koi baat nahi! Dobara try karo, is dafa jeet pakki!';
+  if(quizScore>myBest){ myBest=quizScore; localStorage.setItem('noor_quiz_best', myBest); document.getElementById('myBestScore').innerText=myBest; }
+  // Leaderboard me save karo - AUTOMATIC
+  let name = localStorage.getItem('noor_quiz_name')||'Mehman';
+  try{
+    if(typeof db!=='undefined' && db){
+      await db.collection('noor_quiz_leaderboard').add({name:name, score:quizScore, time: new Date()});
+    }
+  }catch(e){}
+  loadLeaderboard();
+}
+async function loadLeaderboard(){
+  try{
+    if(typeof db!=='undefined' && db){
+      let snap = await db.collection('noor_quiz_leaderboard').orderBy('score','desc').limit(10).get();
+      let html='';
+      let rank=1;
+      snap.forEach(doc=>{
+        let d=doc.data();
+        let medal = rank==1?'🥇':rank==2?'🥈':rank==3?'🥉':rank+'.';
+        html+=`<div class="flex justify-between p-2 rounded-lg mb-1" style="background:${rank==1?'#fef3c7':'#f9fafb'}"><span>${medal} ${d.name}</span><b>${d.score} Pts</b></div>`;
+        rank++;
+      });
+      document.getElementById('leaderboardBox').innerHTML = html||'Abhi koi Champion nahi, Pehle tum bano!';
+    } else {
+      document.getElementById('leaderboardBox').innerHTML = 'Best Score: '+myBest+' Pts (Tumhara)';
+    }
+  }catch(e){
+    document.getElementById('leaderboardBox').innerHTML = 'Best Score: '+myBest;
+  }
+}
+loadLeaderboard();
 </script>
 </body>
 </html>
