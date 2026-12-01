@@ -105,6 +105,31 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
 </div>
 <div id="home" class="page active card text-center mt-4">
 <h2 class="text-2xl font-bold text-emerald-700">Assalam-o-Alaikum</h2>
+<!-- TASBEEH + NAMAZ TIME - NAYA -->
+<div class="mt-4 p-4 rounded-3xl text-center" style="background:#064e3b;color:white">
+  <b class="text-yellow-300">🕌 AAJ KE NAMAZ KE WAQT - LAHORE</b>
+  <div id="namazBox" class="grid grid-cols-3 gap-2 mt-3 text-sm">Load ho raha hai...</div>
+  <p id="namazCity" class="text-xs mt-2 opacity-70">Lahore, Pakistan</p>
+</div>
+
+<div class="mt-3 p-5 rounded-3xl text-center" style="background:#fffbeb;border:2px solid #f59e0b">
+  <b class="text-amber-700 text-lg">📿 TASBEEH COUNTER</b>
+  <p class="text-5xl font-bold my-3" id="tasbeehCount">0</p>
+  <p class="text-sm">Target: <span id="tasbeehTarget">100</span> - <span id="tasbeehDua">SubhanAllah</span></p>
+  <div class="flex gap-2 mt-3">
+    <button class="btn" style="background:#059669" onclick="tasbeehPlus()">+ TASBEEH 🤲</button>
+    <button class="btn" style="background:#ef4444" onclick="tasbeehReset()">Reset</button>
+  </div>
+  <div class="grid grid-cols-3 gap-2 mt-3">
+    <button class="searchBtn" onclick="setTasbeeh('SubhanAllah',100)">SubhanAllah</button>
+    <button class="searchBtn" onclick="setTasbeeh('Alhamdulillah',100)">Alhamdulillah</button>
+    <button class="searchBtn" onclick="setTasbeeh('Allahu Akbar',100)">Allahu Akbar</button>
+    <button class="searchBtn" onclick="setTasbeeh('Astaghfirullah',100)">Astaghfirullah</button>
+    <button class="searchBtn" onclick="setTasbeeh('Durood Sharif',100)">Durood</button>
+    <button class="searchBtn" onclick="setTasbeeh('La Ilaha Illallah',100)">Kalma</button>
+  </div>
+  <p class="text-xs mt-2 text-gray-500">Counter band kar ke bhi yaad rahega, save ho jata hai.</p>
+</div>
 <p class="mt-3">Quran <b>API se</b> - Hadith <b>API se</b> - Dua <b>Mukammal Arabic + Urdu Tarjuma</b></p>
 <button class="btn mt-4" onclick="showPage('quran',document.querySelectorAll('.navlink')[1])">📖 Mukammal Quran</button>
 <button class="btn mt-2" style="background:#d97706" onclick="showPage('hadith',document.querySelectorAll('.navlink')[2])">📖 Mukammal Hadith</button>
@@ -429,7 +454,60 @@ const HAJJ=[["1. Hajj Kab Farz?","Zindagi me 1 baar.","Quran: Hajj farz hai.","A
 const ZAKAT=[["1. Zakat Kab Farz?","Nisab par 1 saal.","Quran: Zakat do.","Baqarah 2:43"],["2. Zakat Kitni?","2.5%.","Hadith: Chauthai ushr.","Bukhari 1454"],["3. Sone Nisab","7.5 tola.","Hadith: Sone ka nisab.","Abu Dawood 1573"],["4. Chandi Nisab","52.5 tola.","Hadith: 200 dirham.","Bukhari 1447"],["5. Cash Zakat","Bank cash par bhi.","Hadith: Har maal par.","Muslim 987"],["6. Tijarat Zakat","Dukan maal par 2.5%.","Hadith: Tijarat par.","Abu Dawood 1562"],["7. Ushr","Barani 10%, nehri 5%.","Hadith: Ushr ka hukm.","Bukhari 1483"],["8. Janwaron Zakat","Oont gaaye bakri par.","Hadith: Nisab.","Bukhari 1454"],["9. Kisko Dein?","Faqeer miskeen.","Quran: Zakat faqiron ke liye hai.","Tauba 9:60"],["10. Kisko Nahi?","Maa-baap ko nahi.","Hadith: Aal-e-Muhammad par haram.","Muslim 1072"],["11. Na Dene Azab","Maal saanp banega.","Quran: Sona chandi jama karne walon ko azab ki khabar do.","Tauba 9:34"],["12. Zakat Sadqa","Zakat farz, sadqa nafl.","Hadith: Islam ke 5 rukn.","Bukhari 8"],["13. Zewar Zakat","Biwi ke zewar par bhi.","Hadith: Kangano par.","Tirmizi 637"],["14. Qarz Zakat","Qarz nikal kar.","Hadith: Qarz pehle.","Bukhari 2387"],["15. Ramadan Zakat","Zyada sawab.","Hadith: Ramadan sadqa.","Tirmizi 663"],["16. Advance Zakat","Jaiz.","Hadith: Advance li.","Abu Dawood 1624"],["17. Niyyat","Niyyat zaroori.","Hadith: Amaal niyyaton par.","Bukhari 1"],["18. Masjid Ko Nahi","Masjid me zakat nahi.","Quran: 8 masarif.","Tauba 9:60"],["19. Qarz Ada","Qarzdaar ka qarz ada.","Quran: Qarzdaar ke liye.","Tauba 9:60"],["20. Fitrana","Eid se pehle wajib.","Hadith: Fitrana farz.","Bukhari 1503"],["21. Fitrana Kitna?","1 saa - 2.5 kg.","Hadith: 1 saa.","Bukhari 1506"],["22. Waqt","Saal poora hote hi dein.","Hadith: Der na karo.","Bukhari 1438"],["23. Haram Maal","Haram par zakat nahi.","Hadith: Paak hi qubool.","Muslim 1015"],["24. Chup Khul Kar","Dono jaiz.","Quran: Chup kar ya khul kar do.","Baqarah 2:271"],["25. Maal Paak","Zakat maal ko paak karti.","Quran: Zakat unhe paak karti hai.","Tauba 9:103"],["26. Bachon Maal","Yateem ke maal par bhi.","Hadith: Tijarat karo.","Tirmizi 641"],["27. Plot Zakat","Bechne wale par.","Hadith: Niyyat par.","Abu Dawood 1562"],["28. Tax Zakat Nahi","Tax zakat ki jagah nahi.","Quran: Allah ka hukm.","Tauba 9:103"],["29. Maal Kam Nahi","Sadqe se maal kam nahi.","Hadith: Sadqe se maal kam nahi hota.","Muslim 2588"],["30. Hisab","Kul - qarz x 2.5%.","Hadith: Hisab karke do.","Bukhari 1454"]];
 const ROZA=[["1. Roza Kab Farz?","Ramzan ke roze farz.","Quran: Tum par roze farz kiye gaye.","Baqarah 2:183"],["2. Sehri","Sehri me barkat.","Hadith: Sehri karo.","Bukhari 1923"],["3. Iftari Jaldi","Suraj doobte hi iftar.","Hadith: Iftar jaldi karo.","Bukhari 1957"],["4. Iftari Dua","Zahabaz-zamao.","Hadith: Pyaas khatam hui.","Abu Dawood 2357"],["5. Roza Toot-ta","Jaan boojh kar khana.","Hadith: Bhool wale ka poora.","Bukhari 1933"],["6. Bhool Kar Kha Liya","Roza nahi tootta.","Hadith: Bhool kar khane wale ka roza poora.","Bukhari 1933"],["7. Roza Dhaal","Jahannum se dhaal.","Hadith: Roza dhaal hai.","Bukhari 1894"],["8. Taraweeh","20 rakat sunnat.","Hadith: Taraweeh parhi.","Bukhari 2012"],["9. Lailat-ul-Qadr","1000 mahinon se behtar.","Quran: Qadr ki raat 1000 mahinon se behtar.","Qadr 97:3"],["10. Qadr Kab?","Aakhri 10 taaq raaton.","Hadith: Taaq raaton me dhoondho.","Bukhari 2017"],["11. Aitekaf","Aakhri 10 din.","Hadith: Aitekaf karte.","Bukhari 2026"],["12. Jhoot","Jhoot chor do.","Hadith: Jhoot chorna zaroori.","Bukhari 1903"],["13. Miswak","Roze me jaiz.","Hadith: Miswak karte.","Bukhari 1934"],["14. Injection","Injection se nahi tootta.","Fiqh: Injection nahi torta.","Hanafi"],["15. Qai","Khud se aaye to nahi tootta.","Hadith: Qai par ghalib.","Tirmizi 720"],["16. Khoon Dena","Makrooh, toot-ta nahi.","Hadith: Kamzori.","Bukhari 1940"],["17. Musafir Roza","Chor sakta hai.","Quran: Musafir baad me poora kare.","Baqarah 2:184"],["18. Bimar Roza","Chor sakta hai.","Quran: Bimar baad me.","Baqarah 2:184"],["19. Hamla Aurat","Khatra ho to chor sakti.","Hadith: Hamla se hata.","Tirmizi 715"],["20. Kaffara","60 roze ya 60 miskeen.","Hadith: Kaffara.","Bukhari 1936"],["21. Qaza","Ramzan ke baad qaza.","Hadith: Shaban me qaza.","Bukhari 1950"],["22. 6 Roze Shawwal","Saal bhar ke barabar.","Hadith: 6 roze saal bhar ke barabar.","Muslim 1164"],["23. Ashura","1 saal ke gunah maaf.","Hadith: Kaffara.","Muslim 1162"],["24. Arafat Roza","2 saal ke gunah maaf.","Hadith: Kaffara.","Muslim 1162"],["25. Peer Jumerat","Peer ko milad.","Hadith: Peer ka roza.","Muslim 1162"],["26. Iftar Dua","Roze daar ki dua qubool.","Hadith: Dua qubool.","Tirmizi 2526"],["27. Roze Sawab","Roza mere liye hai.","Hadith: Roza mere liye hai.","Bukhari 1904"],["28. Ghusl","Roze me jaiz.","Hadith: Ghusl jaiz.","Bukhari 1936"],["29. Biwi Pyar","Qaboo ho to jaiz.","Hadith: Choomte the.","Bukhari 1928"],["30. Eid Roza Haram","Eid ke din roza haram.","Hadith: Haram.","Bukhari 1990"]];
 renderList('hajjBox',HAJJ);renderList('zakatBox',ZAKAT);renderList('rozaBox',ROZA);
+// ===== TASBEEH + NAMAZ TIME =====
+let tasbeehNum = parseInt(localStorage.getItem('noor_tasbeeh')||'0');
+let tasbeehName = localStorage.getItem('noor_tasbeeh_name')||'SubhanAllah';
+function updateTasbeehUI(){
+  document.getElementById('tasbeehCount').innerText = tasbeehNum;
+  document.getElementById('tasbeehDua').innerText = tasbeehName;
+  // Jab 100 poora ho to Mubarak
+  if(tasbeehNum>0 && tasbeehNum%100===0){
+    document.getElementById('tasbeehCount').style.color = '#059669';
+  }
+}
+function tasbeehPlus(){
+  tasbeehNum++;
+  localStorage.setItem('noor_tasbeeh', tasbeehNum);
+  updateTasbeehUI();
+  // Chota sa vibration mobile me
+  if(navigator.vibrate) navigator.vibrate(20);
+  if(tasbeehNum%100===0) alert('MashaAllah! 100 Tasbeeh Mukammal! 🤲');
+}
+function tasbeehReset(){
+  if(confirm('Counter 0 kar dun?')){
+    tasbeehNum = 0;
+    localStorage.setItem('noor_tasbeeh', '0');
+    updateTasbeehUI();
+  }
+}
+function setTasbeeh(name, target){
+  tasbeehName = name;
+  tasbeehNum = 0;
+  localStorage.setItem('noor_tasbeeh_name', name);
+  localStorage.setItem('noor_tasbeeh', '0');
+  document.getElementById('tasbeehTarget').innerText = target;
+  updateTasbeehUI();
+}
+updateTasbeehUI();
 
+// Namaz Time - Lahore API se
+async function loadNamazTime(){
+  try{
+    let today = new Date();
+    let d = today.getDate(), m = today.getMonth()+1, y = today.getFullYear();
+    let res = await fetch(`https://api.aladhan.com/v1/timingsByCity/${d}-${m}-${y}?city=Lahore&country=Pakistan&method=1`);
+    let j = await res.json();
+    let t = j.data.timings;
+    let list = [
+      ['Fajr', t.Fajr], ['Sunrise', t.Sunrise], ['Zuhar', t.Dhuhr],
+      ['Asr', t.Asr], ['Maghrib', t.Maghrib], ['Isha', t.Isha]
+    ];
+    document.getElementById('namazBox').innerHTML = list.map(x=>`<div style="background:rgba(255,255,255,.12);padding:10px;border-radius:12px"><b>${x[0]}</b><br>${x[1]}</div>`).join('');
+  }catch(e){
+    document.getElementById('namazBox').innerText = 'Internet check karein';
+  }
+}
+loadNamazTime();
 // ===== LIVE USERS SYSTEM - Firestore Wala =====
 let myLiveId = null;
 async function trackMeLive(){
