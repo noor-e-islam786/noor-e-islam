@@ -302,6 +302,12 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
     <p id="quizMsg">MashaAllah!</p>
     <button class="btn mt-2" style="background:#059669" onclick="startQuiz()">🔁 DOBARA KHELO</button>
     <button class="btn mt-2" style="background:#6b7280" onclick="showPage('home')">🏠 Home Jao</button>
+<button onclick="shareApp()" style="width:100%;padding:14px;margin-top:10px;background:#25D366;color:white;border:none;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;">
+  📤 Doston Ko Share Karo
+</button>
+<button onclick="copyLink()" style="width:100%;padding:12px;margin-top:8px;background:white;color:#333;border:2px solid #ddd;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;">
+  🔗 Link Copy Karo
+</button>
   </div>
 
   <div class="mt-3 p-4 rounded-3xl" style="background:white">
@@ -697,6 +703,19 @@ async function loadLeaderboard(){
   }
 }
 loadLeaderboard();
+function shareApp(){
+  let text = "Assalam-o-Alaikum! 🔥 Maine Noor-e-Islam Quiz me " + (totalScore || 0) + " Points liye! Kya tum mujhe hara sakte ho? Aao Muqabla Karte Hain! 👇";
+  let url = window.location.href;
+  if(navigator.share){
+    navigator.share({title:"Noor-e-Islam Quiz", text:text, url:url});
+  } else {
+    window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url));
+  }
+}
+function copyLink(){
+  navigator.clipboard.writeText(window.location.href);
+  alert("Link Copy Ho Gaya! Ab Doston Ko Bhej Do ❤️");
+}
 </script>
 </body>
 </html>
