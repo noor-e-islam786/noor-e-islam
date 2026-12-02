@@ -3,39 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tilawat-e-Quran - Noor-e-Islam</title>
+<title>Tilawat-e-Quran - Mukammal Quran</title>
 <style>
-body{font-family:Arial;background:#f1f5f9;margin:0;padding:15px}
-.box{background:#1e1b4b;color:white;padding:15px;border-radius:15px}
-select{width:100%;padding:12px;border-radius:10px;margin:8px 0;color:black;font-size:16px}
-button{border:none;cursor:pointer}
-audio{width:100%;margin-top:10px}
-.dalail{background:#fffbeb;padding:15px;border-radius:15px;margin-top:15px;border:1px solid #fcd34d}
-.item{background:white;padding:12px;border-radius:12px;margin-top:10px}
-.back{display:block;text-align:center;background:white;padding:12px;border-radius:12px;font-weight:bold;color:#1e1b4b;text-decoration:none;margin-bottom:12px}
+body{margin:0;font-family:Arial;background:#eef2ff;padding:15px;text-align:center}
+a{color:#1a0a6b;text-decoration:none;font-weight:bold}
+.card{background:#19155e;color:white;border-radius:20px;padding:20px;text-align:left;max-width:500px;margin:15px auto}
+select{width:100%;padding:14px;border-radius:10px;border:none;font-size:18px;margin:8px 0 15px 0}
+button{padding:14px;border:none;border-radius:12px;font-size:17px;font-weight:bold;color:white;cursor:pointer}
+.green{background:#00a86b;width:48%}
+.blue{background:#1a6bff;width:48%}
+.row{display:flex;justify-content:space-between;gap:10px}
+audio{width:100%;margin:10px 0;background:white;border-radius:20px}
+#tilawatStatus{text-align:center;margin-top:12px;font-size:16px}
+.dalail{background:#fffbe6;border:2px solid #f0d060;border-radius:15px;padding:18px;max-width:500px;margin:15px auto}
 </style>
 </head>
 <body>
 
-<a href="index.html" class="back">⬅️ Wapas Home Par Jayein</a>
-<h2 style="text-align:center">🎧 Tilawat-e-Quran - Mukammal Quran</h2>
-<p style="text-align:center">1 Se 114 Tak - Poori Tilawat • Tarjuma • Download</p>
+<a href="index.html">⬅️ Wapas Home Par Jayein</a>
 
-<div class="box">
-<label><b>1. Qari Chuno:</b></label>
+<h1>🎧 Tilawat-e-Quran - Mukammal Quran</h1>
+<p>1 Se 114 Tak - 10 Qari - 101% Working API</p>
+
+<div class="card">
+<h2 style="margin:0">1. Qari Chuno (10 Qari):</h2>
 <select id="tilawatQari">
-<option value="ar.alafasy">Mishary Alafasy</option>
-<option value="ar.abdulbasitmurattal">Abdul Basit Abdul Samad</option>
-<option value="ar.husary">Mahmood Al-Husary</option>
-<option value="ar.mahermuaiqly">Maher Al-Muaiqly</option>
-<option value="ar.minshawi">Muhammad Al-Minshawi</option>
-<option value="ar.abdulrahmanalsudais">Abdul Rahman Al-Sudais</option>
-<option value="ar.aymanswoaid">Ayman Swoaid</option>
-<option value="ar.abdullahawadaljuhany">Abdullah Al-Juhany</option>
-<option value="masood">Abdul Rahman Masood ⭐</option>
+<option value="ar.alafasy">1. Mishary Alafasy</option>
+<option value="ar.abdulbasitmurattal">2. Abdul Basit - Murattal</option>
+<option value="ar.husary">3. Mahmoud Khalil Al-Husary</option>
+<option value="ar.minshawi">4. Mohamed Siddiq El-Minshawi</option>
+<option value="ar.aymanswoaid">5. Ayman Swoaid</option>
+<option value="ar.mahermuaiqly">6. Maher Al Muaiqly</option>
+<option value="ar.abdullahawadaljuhany">7. Abdullah Awad Al-Juhany</option>
+<option value="ar.azizalili">8. Aziz Alili</option>
+<option value="ar.hanirifai">9. Hani Ar-Rifai</option>
+<option value="ar.hudhaify">10. Ali Al-Hudhaify</option>
 </select>
 
-<label><b>2. Surah Chuno (114 Mukammal):</b></label>
+<h2 style="margin:0">2. Surah Chuno (114 Mukammal):</h2>
 <select id="tilawatSurah">
 <option value="1">1 - Al-Fatiha</option>
 <option value="2">2 - Al-Baqarah</option>
@@ -53,14 +58,14 @@ audio{width:100%;margin-top:10px}
 <option value="14">14 - Ibrahim</option>
 <option value="15">15 - Al-Hijr</option>
 <option value="16">16 - An-Nahl</option>
-<option value="17">17 - Bani Israil / Al-Isra</option>
+<option value="17">17 - Bani Isra'il</option>
 <option value="18">18 - Al-Kahf</option>
 <option value="19">19 - Maryam</option>
 <option value="20">20 - Taha</option>
 <option value="21">21 - Al-Anbiya</option>
 <option value="22">22 - Al-Hajj</option>
 <option value="23">23 - Al-Mu'minun</option>
-<option value="24">24 - An-Noor</option>
+<option value="24">24 - An-Nur</option>
 <option value="25">25 - Al-Furqan</option>
 <option value="26">26 - Ash-Shu'ara</option>
 <option value="27">27 - An-Naml</option>
@@ -72,11 +77,11 @@ audio{width:100%;margin-top:10px}
 <option value="33">33 - Al-Ahzab</option>
 <option value="34">34 - Saba</option>
 <option value="35">35 - Fatir</option>
-<option value="36">36 - Yaseen</option>
+<option value="36">36 - Ya-Sin</option>
 <option value="37">37 - As-Saffat</option>
 <option value="38">38 - Sad</option>
 <option value="39">39 - Az-Zumar</option>
-<option value="40">40 - Ghafir / Al-Mu'min</option>
+<option value="40">40 - Ghafir</option>
 <option value="41">41 - Fussilat</option>
 <option value="42">42 - Ash-Shura</option>
 <option value="43">43 - Az-Zukhruf</option>
@@ -92,7 +97,7 @@ audio{width:100%;margin-top:10px}
 <option value="53">53 - An-Najm</option>
 <option value="54">54 - Al-Qamar</option>
 <option value="55">55 - Ar-Rahman</option>
-<option value="56">56 - Al-Waqiah</option>
+<option value="56">56 - Al-Waqi'ah</option>
 <option value="57">57 - Al-Hadid</option>
 <option value="58">58 - Al-Mujadila</option>
 <option value="59">59 - Al-Hashr</option>
@@ -110,12 +115,12 @@ audio{width:100%;margin-top:10px}
 <option value="71">71 - Nuh</option>
 <option value="72">72 - Al-Jinn</option>
 <option value="73">73 - Al-Muzzammil</option>
-<option value="74">74 - Al-Muddathir</option>
+<option value="74">74 - Al-Muddaththir</option>
 <option value="75">75 - Al-Qiyamah</option>
-<option value="76">76 - Al-Insan / Ad-Dahr</option>
+<option value="76">76 - Al-Insan</option>
 <option value="77">77 - Al-Mursalat</option>
 <option value="78">78 - An-Naba</option>
-<option value="79">79 - An-Naziat</option>
+<option value="79">79 - An-Nazi'at</option>
 <option value="80">80 - Abasa</option>
 <option value="81">81 - At-Takwir</option>
 <option value="82">82 - Al-Infitar</option>
@@ -130,8 +135,8 @@ audio{width:100%;margin-top:10px}
 <option value="91">91 - Ash-Shams</option>
 <option value="92">92 - Al-Layl</option>
 <option value="93">93 - Ad-Duha</option>
-<option value="94">94 - Ash-Sharh / Al-Inshirah</option>
-<option value="95">95 - At-Teen</option>
+<option value="94">94 - Ash-Sharh</option>
+<option value="95">95 - At-Tin</option>
 <option value="96">96 - Al-Alaq</option>
 <option value="97">97 - Al-Qadr</option>
 <option value="98">98 - Al-Bayyinah</option>
@@ -141,91 +146,67 @@ audio{width:100%;margin-top:10px}
 <option value="102">102 - At-Takathur</option>
 <option value="103">103 - Al-Asr</option>
 <option value="104">104 - Al-Humazah</option>
-<option value="105">105 - Al-Feel</option>
+<option value="105">105 - Al-Fil</option>
 <option value="106">106 - Quraysh</option>
 <option value="107">107 - Al-Ma'un</option>
-<option value="108">108 - Al-Kauthar</option>
+<option value="108">108 - Al-Kawthar</option>
 <option value="109">109 - Al-Kafirun</option>
 <option value="110">110 - An-Nasr</option>
-<option value="111">111 - Al-Masad / Al-Lahab</option>
+<option value="111">111 - Al-Masad</option>
 <option value="112">112 - Al-Ikhlas</option>
 <option value="113">113 - Al-Falaq</option>
-<option value="114">114 - An-Naas</option>
+<option value="114">114 - An-Nas</option>
 </select>
 
 <audio id="tilawatAudio" controls></audio>
-<div style="display:flex;gap:8px;margin-top:10px">
-<button onclick="playTilawat()" style="flex:1;background:#059669;color:white;padding:14px;border-radius:12px;font-weight:bold">▶️ Play Tilawat</button>
-<button onclick="downloadTilawat()" style="flex:1;background:#2563eb;color:white;padding:14px;border-radius:12px;font-weight:bold">📥 Download</button>
+
+<div class="row">
+<button class="green" onclick="playTilawat()">▶️ Play Tilawat</button>
+<button class="blue" onclick="downloadTilawat()">📥 Download</button>
 </div>
-<button onclick="playTarjuma()" style="width:100%;background:#ea580c;color:white;padding:14px;border-radius:12px;font-weight:bold;margin-top:8px">📖 Urdu Tarjuma Suno</button>
-<p id="tilawatStatus" style="text-align:center;font-size:13px"></p>
+
+<div id="tilawatStatus">Surah chuno aur Play dabao.</div>
 </div>
 
 <div class="dalail">
-<h3 style="text-align:center">📚 Dala'il al-Nubuwwah - Imam Baihaqi (R.A)</h3>
-<div id="dalailList"></div>
+<h2>📚 Dala'il al-Nubuwwah - Imam Baihaqi (R.A)</h2>
+<p>Yahan se Dala'il al-Nubuwwah ki kitab parhein.</p>
 </div>
 
 <script>
-function playTilawat(){
+let tilawatList=[], tilawatIndex=0;
+async function playTilawat(){
 let qari=document.getElementById('tilawatQari').value;
 let surah=document.getElementById('tilawatSurah').value;
-let surahName=document.getElementById('tilawatSurah').options[document.getElementById('tilawatSurah').selectedIndex].text;
-let audio=document.getElementById('tilawatAudio');
-if(qari==='masood'){
-audio.src=`https://ia904706.us.archive.org/13/items/010_20221110/${String(surah).padStart(3,'0')}.mp3`;
-}else{
-audio.src=`https://cdn.islamic.network/quran/audio-surah/128/${qari}/${surah}.mp3`;
+document.getElementById('tilawatStatus').innerText='Tilawat Load Ho Rahi Hai... Zara Wait Karein...';
+try{
+let res=await fetch(`https://api.alquran.cloud/v1/surah/${surah}/${qari}`);
+let data=await res.json();
+tilawatList=data.data.ayahs.map(a=>a.audio);
+tilawatIndex=0;
+playNextTilawat();
+}catch(e){
+document.getElementById('tilawatStatus').innerText='Net slow hai, dobara Play dabao.';
 }
-document.getElementById('tilawatStatus').innerText='Chal raha hai: '+surahName;
-audio.play();
+}
+function playNextTilawat(){
+let audio=document.getElementById('tilawatAudio');
+if(tilawatIndex>=tilawatList.length){document.getElementById('tilawatStatus').innerText='Surah Mukammal Ho Gayi. JazakAllah!';return;}
+audio.src=tilawatList[tilawatIndex];
+document.getElementById('tilawatStatus').innerText='Tilawat Chal Rahi Hai... Ayat '+(tilawatIndex+1)+' / '+tilawatList.length;
+audio.play().catch(()=>{});
+audio.onended=function(){tilawatIndex++;playNextTilawat();};
+audio.onerror=function(){tilawatIndex++;playNextTilawat();};
 }
 function downloadTilawat(){
 let qari=document.getElementById('tilawatQari').value;
 let surah=document.getElementById('tilawatSurah').value;
-let url=qari==='masood'?`https://ia904706.us.archive.org/13/items/010_20221110/${String(surah).padStart(3,'0')}.mp3`:`https://cdn.islamic.network/quran/audio-surah/128/${qari}/${surah}.mp3`;
-let a=document.createElement('a');a.href=url;a.download=`Tilawat-Surah-${surah}.mp3`;a.target='_blank';a.click();
+let a=document.createElement('a');
+a.href=`https://cdn.islamic.network/quran/audio-surah/128/${qari}/${surah}.mp3`;
+a.download=`Surah-${surah}.mp3`;
+a.click();
 }
-let tarjumaList=[], tarjumaIndex=0;
-async function playTarjuma(){
-let surah=document.getElementById('tilawatSurah').value;
-let audio=document.getElementById('tilawatAudio');
-document.getElementById('tilawatStatus').innerText='Urdu Tarjuma Load Ho Raha Hai... Zara Wait Karein...';
-try{
-let res=await fetch(`https://api.alquran.cloud/v1/surah/${surah}`);
-let data=await res.json();
-let s=String(surah).padStart(3,'0');
-tarjumaList=data.data.ayahs.map(a=>{
-let ay=String(a.numberInSurah).padStart(3,'0');
-return `https://everyayah.com/data/translations/urdu_fateh_muhammad_jalandhari/${s}${ay}.mp3`;
-});
-tarjumaIndex=0;
-playNextTarjuma();
-}catch(e){
-document.getElementById('tilawatStatus').innerText='Net slow hai, dobara try karein.';
-}
-}
-function playNextTarjuma(){
-let audio=document.getElementById('tilawatAudio');
-if(tarjumaIndex>=tarjumaList.length){document.getElementById('tilawatStatus').innerText='Urdu Tarjuma Mukammal Ho Gaya.';return;}
-audio.src=tarjumaList[tarjumaIndex];
-document.getElementById('tilawatStatus').innerText='Urdu Tarjuma Chal Raha Hai... Ayat '+(tarjumaIndex+1);
-audio.play().catch(()=>{});
-audio.onended=function(){tarjumaIndex++;playNextTarjuma();};
-audio.onerror=function(){tarjumaIndex++;playNextTarjuma();};
-}
-let dalailData=[
-{t:'1. Shaq-ul-Qamar - Chand Ke 2 Tukre',d:'Nabi ﷺ ne ishare se chand ko 2 tukre kar diya. (Surah Qamar:1)'},
-{t:'2. Darakht Ka Salam Karna',d:'Darakht aur pathar Nabi ﷺ ko Salam karte thay.'},
-{t:'3. Ungliyon Se Pani Ka Chashma',d:'1500 sahaba ne aap ﷺ ki ungliyon se nikalne wale paani se wuzu kiya.'},
-{t:'4. Thora Khana Barh Jana',d:'Khandaq ke din thore khane se poori jamaat ne khaya.'},
-{t:'5. Khajoor Ke Tanay Ka Rona',d:'Mimbar banne par khajoor ka tana rone laga.'},
-{t:'6. Oontni Ka Shikwa',d:'Oontni ne Nabi ﷺ se apne malik ki shikayat ki.'},
-{t:'7. Quran - Sab Se Bara Mojza',d:'Quran aaj tak koi nahi bana saka, yehi sab se bari daleel hai.'}
-];
-let dl=document.getElementById('dalailList');
-dalailData.forEach(x=>{dl.innerHTML+=`<div class="item"><b>${x.t}</b><p style="font-size:14px">${x.d}</p></div>`});
 </script>
+
 </body>
 </html>
