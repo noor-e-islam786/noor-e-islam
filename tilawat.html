@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tilawat-e-Quran - Mukammal Quran</title>
+<title>Tilawat-e-Quran - Mukammal Surah</title>
 <style>
 body{margin:0;font-family:Arial;background:#eef2ff;padding:15px;text-align:center}
 a{color:#1a0a6b;text-decoration:none;font-weight:bold}
@@ -15,150 +15,33 @@ button{padding:14px;border:none;border-radius:12px;font-size:17px;font-weight:bo
 .row{display:flex;justify-content:space-between;gap:10px}
 audio{width:100%;margin:10px 0;background:white;border-radius:20px}
 #tilawatStatus{text-align:center;margin-top:12px;font-size:16px}
-.dalail{background:#fffbe6;border:2px solid #f0d060;border-radius:15px;padding:18px;max-width:500px;margin:15px auto}
 </style>
 </head>
 <body>
 
 <a href="index.html">⬅️ Wapas Home Par Jayein</a>
-
-<h1>🎧 Tilawat-e-Quran - Mukammal Quran</h1>
-<p>1 Se 114 Tak - 10 Qari - 101% Working API</p>
+<h1>🎧 Tilawat-e-Quran - Mukammal Surah</h1>
+<p>1 Se 114 Tak - Ek Hi File - Bina Ruke</p>
 
 <div class="card">
 <h2 style="margin:0">1. Qari Chuno (10 Qari):</h2>
 <select id="tilawatQari">
-<option value="ar.alafasy">1. Mishary Alafasy</option>
-<option value="ar.abdulbasitmurattal">2. Abdul Basit - Murattal</option>
-<option value="ar.husary">3. Mahmoud Khalil Al-Husary</option>
-<option value="ar.minshawi">4. Mohamed Siddiq El-Minshawi</option>
-<option value="ar.aymanswoaid">5. Ayman Swoaid</option>
-<option value="ar.mahermuaiqly">6. Maher Al Muaiqly</option>
-<option value="ar.abdullahawadaljuhany">7. Abdullah Awad Al-Juhany</option>
-<option value="ar.azizalili">8. Aziz Alili</option>
-<option value="ar.hanirifai">9. Hani Ar-Rifai</option>
-<option value="ar.hudhaify">10. Ali Al-Hudhaify</option>
+<option value="ar.alafasy">Mishary Alafasy</option>
+<option value="ar.abdulbasitmurattal">Abdul Basit</option>
+<option value="ar.husary">Mahmoud Khalil Al-Husary</option>
+<option value="ar.minshawi">Mohamed Siddiq El-Minshawi</option>
+<option value="ar.aymanswoaid">Ayman Swoaid</option>
+<option value="ar.azizalili">Aziz Alili</option>
+<option value="ar.mahermuaiqly">Maher Al Muaiqly</option>
+<option value="ar.parhizgar">Parhizgar</option>
+<option value="ar.hanirifai">Hani Ar-Rifai</option>
+<option value="ar.hudhaify">Ali Al-Hudhaify</option>
 </select>
 
 <h2 style="margin:0">2. Surah Chuno (114 Mukammal):</h2>
-<select id="tilawatSurah">
-<option value="1">1 - Al-Fatiha</option>
-<option value="2">2 - Al-Baqarah</option>
-<option value="3">3 - Aal-e-Imran</option>
-<option value="4">4 - An-Nisa</option>
-<option value="5">5 - Al-Ma'idah</option>
-<option value="6">6 - Al-An'am</option>
-<option value="7">7 - Al-A'raf</option>
-<option value="8">8 - Al-Anfal</option>
-<option value="9">9 - At-Tawbah</option>
-<option value="10">10 - Yunus</option>
-<option value="11">11 - Hud</option>
-<option value="12">12 - Yusuf</option>
-<option value="13">13 - Ar-Ra'd</option>
-<option value="14">14 - Ibrahim</option>
-<option value="15">15 - Al-Hijr</option>
-<option value="16">16 - An-Nahl</option>
-<option value="17">17 - Bani Isra'il</option>
-<option value="18">18 - Al-Kahf</option>
-<option value="19">19 - Maryam</option>
-<option value="20">20 - Taha</option>
-<option value="21">21 - Al-Anbiya</option>
-<option value="22">22 - Al-Hajj</option>
-<option value="23">23 - Al-Mu'minun</option>
-<option value="24">24 - An-Nur</option>
-<option value="25">25 - Al-Furqan</option>
-<option value="26">26 - Ash-Shu'ara</option>
-<option value="27">27 - An-Naml</option>
-<option value="28">28 - Al-Qasas</option>
-<option value="29">29 - Al-Ankabut</option>
-<option value="30">30 - Ar-Rum</option>
-<option value="31">31 - Luqman</option>
-<option value="32">32 - As-Sajdah</option>
-<option value="33">33 - Al-Ahzab</option>
-<option value="34">34 - Saba</option>
-<option value="35">35 - Fatir</option>
-<option value="36">36 - Ya-Sin</option>
-<option value="37">37 - As-Saffat</option>
-<option value="38">38 - Sad</option>
-<option value="39">39 - Az-Zumar</option>
-<option value="40">40 - Ghafir</option>
-<option value="41">41 - Fussilat</option>
-<option value="42">42 - Ash-Shura</option>
-<option value="43">43 - Az-Zukhruf</option>
-<option value="44">44 - Ad-Dukhan</option>
-<option value="45">45 - Al-Jathiyah</option>
-<option value="46">46 - Al-Ahqaf</option>
-<option value="47">47 - Muhammad</option>
-<option value="48">48 - Al-Fath</option>
-<option value="49">49 - Al-Hujurat</option>
-<option value="50">50 - Qaf</option>
-<option value="51">51 - Adh-Dhariyat</option>
-<option value="52">52 - At-Tur</option>
-<option value="53">53 - An-Najm</option>
-<option value="54">54 - Al-Qamar</option>
-<option value="55">55 - Ar-Rahman</option>
-<option value="56">56 - Al-Waqi'ah</option>
-<option value="57">57 - Al-Hadid</option>
-<option value="58">58 - Al-Mujadila</option>
-<option value="59">59 - Al-Hashr</option>
-<option value="60">60 - Al-Mumtahanah</option>
-<option value="61">61 - As-Saff</option>
-<option value="62">62 - Al-Jumu'ah</option>
-<option value="63">63 - Al-Munafiqun</option>
-<option value="64">64 - At-Taghabun</option>
-<option value="65">65 - At-Talaq</option>
-<option value="66">66 - At-Tahrim</option>
-<option value="67">67 - Al-Mulk</option>
-<option value="68">68 - Al-Qalam</option>
-<option value="69">69 - Al-Haqqah</option>
-<option value="70">70 - Al-Ma'arij</option>
-<option value="71">71 - Nuh</option>
-<option value="72">72 - Al-Jinn</option>
-<option value="73">73 - Al-Muzzammil</option>
-<option value="74">74 - Al-Muddaththir</option>
-<option value="75">75 - Al-Qiyamah</option>
-<option value="76">76 - Al-Insan</option>
-<option value="77">77 - Al-Mursalat</option>
-<option value="78">78 - An-Naba</option>
-<option value="79">79 - An-Nazi'at</option>
-<option value="80">80 - Abasa</option>
-<option value="81">81 - At-Takwir</option>
-<option value="82">82 - Al-Infitar</option>
-<option value="83">83 - Al-Mutaffifin</option>
-<option value="84">84 - Al-Inshiqaq</option>
-<option value="85">85 - Al-Buruj</option>
-<option value="86">86 - At-Tariq</option>
-<option value="87">87 - Al-A'la</option>
-<option value="88">88 - Al-Ghashiyah</option>
-<option value="89">89 - Al-Fajr</option>
-<option value="90">90 - Al-Balad</option>
-<option value="91">91 - Ash-Shams</option>
-<option value="92">92 - Al-Layl</option>
-<option value="93">93 - Ad-Duha</option>
-<option value="94">94 - Ash-Sharh</option>
-<option value="95">95 - At-Tin</option>
-<option value="96">96 - Al-Alaq</option>
-<option value="97">97 - Al-Qadr</option>
-<option value="98">98 - Al-Bayyinah</option>
-<option value="99">99 - Az-Zalzalah</option>
-<option value="100">100 - Al-Adiyat</option>
-<option value="101">101 - Al-Qari'ah</option>
-<option value="102">102 - At-Takathur</option>
-<option value="103">103 - Al-Asr</option>
-<option value="104">104 - Al-Humazah</option>
-<option value="105">105 - Al-Fil</option>
-<option value="106">106 - Quraysh</option>
-<option value="107">107 - Al-Ma'un</option>
-<option value="108">108 - Al-Kawthar</option>
-<option value="109">109 - Al-Kafirun</option>
-<option value="110">110 - An-Nasr</option>
-<option value="111">111 - Al-Masad</option>
-<option value="112">112 - Al-Ikhlas</option>
-<option value="113">113 - Al-Falaq</option>
-<option value="114">114 - An-Nas</option>
-</select>
+<select id="tilawatSurah"></select>
 
-<audio id="tilawatAudio" controls></audio>
+<audio id="tilawatAudio" controls preload="auto"></audio>
 
 <div class="row">
 <button class="green" onclick="playTilawat()">▶️ Play Tilawat</button>
@@ -168,35 +51,20 @@ audio{width:100%;margin:10px 0;background:white;border-radius:20px}
 <div id="tilawatStatus">Surah chuno aur Play dabao.</div>
 </div>
 
-<div class="dalail">
-<h2>📚 Dala'il al-Nubuwwah - Imam Baihaqi (R.A)</h2>
-<p>Yahan se Dala'il al-Nubuwwah ki kitab parhein.</p>
-</div>
-
 <script>
-let tilawatList=[], tilawatIndex=0;
-async function playTilawat(){
+let surahNames=["Al-Fatiha","Al-Baqarah","Aal-e-Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Bani Isra'il","Al-Kahf","Maryam","Taha","Al-Anbiya","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Ash-Shu'ara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir","Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadila","Al-Hashr","Al-Mumtahanah","As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad","Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-Adiyat","Al-Qari'ah","At-Takathur","Al-Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr","Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"];
+let sel=document.getElementById('tilawatSurah');
+surahNames.forEach((n,i)=>{let o=document.createElement('option');o.value=i+1;o.text=(i+1)+' - '+n;sel.appendChild(o);});
+
+function playTilawat(){
 let qari=document.getElementById('tilawatQari').value;
 let surah=document.getElementById('tilawatSurah').value;
-document.getElementById('tilawatStatus').innerText='Tilawat Load Ho Rahi Hai... Zara Wait Karein...';
-try{
-let res=await fetch(`https://api.alquran.cloud/v1/surah/${surah}/${qari}`);
-let data=await res.json();
-tilawatList=data.data.ayahs.map(a=>a.audio);
-tilawatIndex=0;
-playNextTilawat();
-}catch(e){
-document.getElementById('tilawatStatus').innerText='Net slow hai, dobara Play dabao.';
-}
-}
-function playNextTilawat(){
 let audio=document.getElementById('tilawatAudio');
-if(tilawatIndex>=tilawatList.length){document.getElementById('tilawatStatus').innerText='Surah Mukammal Ho Gayi. JazakAllah!';return;}
-audio.src=tilawatList[tilawatIndex];
-document.getElementById('tilawatStatus').innerText='Tilawat Chal Rahi Hai... Ayat '+(tilawatIndex+1)+' / '+tilawatList.length;
+document.getElementById('tilawatStatus').innerText='Tilawat Load Ho Rahi Hai... Zara Wait Karein...';
+audio.src=`https://cdn.islamic.network/quran/audio-surah/128/${qari}/${surah}.mp3`;
 audio.play().catch(()=>{});
-audio.onended=function(){tilawatIndex++;playNextTilawat();};
-audio.onerror=function(){tilawatIndex++;playNextTilawat();};
+audio.onplaying=function(){document.getElementById('tilawatStatus').innerText='Tilawat Chal Rahi Hai - Mukammal Surah...';};
+audio.onerror=function(){document.getElementById('tilawatStatus').innerText='Net slow hai, dobara Play dabao.';};
 }
 function downloadTilawat(){
 let qari=document.getElementById('tilawatQari').value;
@@ -207,6 +75,5 @@ a.download=`Surah-${surah}.mp3`;
 a.click();
 }
 </script>
-
 </body>
 </html>
