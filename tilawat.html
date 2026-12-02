@@ -187,27 +187,29 @@ let surah=document.getElementById('tilawatSurah').value;
 let url=qari==='masood'?`https://ia904706.us.archive.org/13/items/010_20221110/${String(surah).padStart(3,'0')}.mp3`:`https://cdn.islamic.network/quran/audio-surah/128/${qari}/${surah}.mp3`;
 let a=document.createElement('a');a.href=url;a.download=`Tilawat-Surah-${surah}.mp3`;a.target='_blank';a.click();
 }
-function playTarjuma(){
+let tarjumaList=[], tarjumaIndex=0, tarjumaPlaying=false;
+async function playTarjuma(){
 let surah=document.getElementById('tilawatSurah').value;
 let audio=document.getElementById('tilawatAudio');
-let s=String(surah).padStart(3,'0');
-let urls=[
-`https://server8.mp3quran.net/ur/${s}.mp3`,
-`https://server12.mp3quran.net/ur/${s}.mp3`,
-`https://cdn.islamic.network/quran/audio-surah/128/ur.khan/${surah}.mp3`
-];
-let i=0;
-audio.src=urls[i];
 document.getElementById('tilawatStatus').innerText='Urdu Tarjuma Load Ho Raha Hai... Zara Wait Karein...';
+try{
+let res=await fetch(`https://api.alquran.cloud/v1/surah/${surah}/ur.khan`);
+let data=await res.json();
+tarjumaList=data.data.ayahs.map(a=>`https://cdn.islamic.network/quran/audio/128/ur.khan/${a.number}.mp3`);
+tarjumaIndex=0; tarjumaPlaying=true;
+playNextTarjuma();
+}catch(e){
+document.getElementById('tilawatStatus').innerText='Tarjuma load nahi hua, net check karke dobara try karein.';
+}
+}
+function playNextTarjuma(){
+let audio=document.getElementById('tilawatAudio');
+if(tarjumaIndex>=tarjumaList.length){document.getElementById('tilawatStatus').innerText='Urdu Tarjuma Mukammal Ho Gaya.';return;}
+audio.src=tarjumaList[tarjumaIndex];
+document.getElementById('tilawatStatus').innerText='Urdu Tarjuma Chal Raha Hai... Ayat '+(tarjumaIndex+1);
 audio.play().catch(()=>{});
-audio.onerror=function(){
-i++;
-if(i<urls.length){audio.src=urls[i];audio.play().catch(()=>{});}
-else{document.getElementById('tilawatStatus').innerText='Tarjuma load nahi hua, dobara try karein.';}
-};
-audio.onplaying=function(){
-document.getElementById('tilawatStatus').innerText='Urdu Tarjuma Chal Raha Hai...';
-};
+audio.onended=function(){tarjumaIndex++;playNextTarjuma();};
+audio.onerror=function(){tarjumaIndex++;playNextTarjuma();};
 }
 let dalailData=[
 {t:'1. Shaq-ul-Qamar - Chand Ke 2 Tukre',d:'Nabi ﷺ ne ishare se chand ko 2 tukre kar diya. (Surah Qamar:1)'},
