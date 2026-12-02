@@ -190,9 +190,24 @@ let a=document.createElement('a');a.href=url;a.download=`Tilawat-Surah-${surah}.
 function playTarjuma(){
 let surah=document.getElementById('tilawatSurah').value;
 let audio=document.getElementById('tilawatAudio');
-audio.src=`https://server8.mp3quran.net/tr/${String(surah).padStart(3,'0')}.mp3`;
-audio.play();
+let s=String(surah).padStart(3,'0');
+let urls=[
+`https://server8.mp3quran.net/ur/${s}.mp3`,
+`https://server12.mp3quran.net/ur/${s}.mp3`,
+`https://cdn.islamic.network/quran/audio-surah/128/ur.khan/${surah}.mp3`
+];
+let i=0;
+audio.src=urls[i];
+document.getElementById('tilawatStatus').innerText='Urdu Tarjuma Load Ho Raha Hai... Zara Wait Karein...';
+audio.play().catch(()=>{});
+audio.onerror=function(){
+i++;
+if(i<urls.length){audio.src=urls[i];audio.play().catch(()=>{});}
+else{document.getElementById('tilawatStatus').innerText='Tarjuma load nahi hua, dobara try karein.';}
+};
+audio.onplaying=function(){
 document.getElementById('tilawatStatus').innerText='Urdu Tarjuma Chal Raha Hai...';
+};
 }
 let dalailData=[
 {t:'1. Shaq-ul-Qamar - Chand Ke 2 Tukre',d:'Nabi ﷺ ne ishare se chand ko 2 tukre kar diya. (Surah Qamar:1)'},
