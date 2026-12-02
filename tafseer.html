@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tafheem-ul-Quran - Maududi</title>
+<style>
+body{font-family:Arial;background:#f5f5e8;margin:0;padding:15px}
+h1{text-align:center;color:#0b5e3b}
+select,button{width:100%;padding:14px;font-size:17px;margin:8px 0;border-radius:10px;border:1px solid #ccc}
+button{background:#0b5e3b;color:white;font-weight:bold;border:none}
+.card{background:white;padding:15px;border-radius:12px;margin:12px 0;box-shadow:0 2px 8px #0001}
+.arabic{font-size:26px;text-align:right;direction:rtl;line-height:2}
+.urdu{font-size:18px;text-align:right;direction:rtl;color:#333;margin-top:10px}
+.tafseer{font-size:16px;text-align:right;direction:rtl;background:#fffbe6;padding:12px;border-radius:10px;margin-top:10px;border-right:4px solid #d4af37}
+small{color:#888}
+</style>
+</head>
+<body>
+<h1>📖 Tafheem-ul-Quran</h1>
+<p style="text-align:center">Maulana Maududi - API se Live</p>
+
+<select id="surahSelect"><option>Surah Load Ho Rahi Hai...</option></select>
+<button onclick="loadSurah()">Tafseer Dekhein</button>
+<div id="result"><p style="text-align:center">Surah select karke button dabayen</p></div>
+
+<script>
+async function loadSurahs(){
+  let res = await fetch('https://api.alquran.cloud/v1/surah');
+  let data = await res.json();
+  let sel = document.getElementById('surahSelect');
+  sel.innerHTML = '';
+  data.data.forEach(s=>{
+    sel.innerHTML += `<option value="${s.number}">${s.number} - ${s.englishName} - ${s.name}</option>`;
+  });
+}
+async function loadSurah(){
+  let n = document.getElementById('surahSelect').value;
+  document.getElementById('result').innerHTML = '<p style="text-align:center">Loading... Sabar karein</p>';
+  // 3 Editions ek sath: Arabic + Urdu Tarjuma + Maududi Tafseer
+  let url = `https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,ur.jalandhry,ur.maududi`;
+  let res = await fetch(url);
+  let data = await res.json();
+  let arabic = data.data[0].ayahs;
+  let urdu = data.data[1].ayahs;
+  let tafseer = data.data[2].ayahs;
+  let html = `<h2 style="text-align:center">${data.data[0].englishName}</h2>`;
+  arabic.forEach((a,i)=>{
+    html += `<div class="card">
+      <small>Ayat ${a.numberInSurah}</small>
+      <div class="arabic">${a.text}</div>
+      <div class="urdu"><b>Tarjuma:</b> ${urdu[i].text}</div>
+      <div class="tafseer"><b>📖 Tafseer - Maududi:</b><br>${tafseer[i].text}</div>
+    </div>`;
+  });
+  document.getElementById('result').innerHTML = html;
+}
+loadSurahs();
+</script>
+</body>
+</html>
