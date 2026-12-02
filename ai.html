@@ -5,48 +5,57 @@
 body{font-family:Arial;background:#eef2ee;margin:0;padding:10px}
 h1{text-align:center;color:#0b5e3b}
 #chat{background:white;height:420px;overflow:auto;padding:12px;border-radius:12px}
-.msg{padding:10px;border-radius:10px;margin:8px 0;max-width:85%}
+.msg{padding:10px;border-radius:10px;margin:8px 0;max-width:85%;white-space:pre-wrap}
 .user{background:#dcf8c6;margin-left:auto;text-align:right}
 .ai{background:#f1f1f1}
 input{width:78%;padding:14px;border-radius:10px;border:1px solid #ccc}
-button{width:20%;padding:14px;background:#0b5e3b;color:white;border:none;border-radius:10px;font-weight:bold}
+button{padding:14px;background:#0b5e3b;color:white;border:none;border-radius:10px;font-weight:bold}
 #keyBox{background:#fff3cd;padding:12px;border-radius:10px;margin:10px 0}
 </style></head>
 <body>
 <h1>🤖 Noor AI</h1>
+<button onclick="changeKey()" style="background:#666;">🔑 Key Badlein / Dobara Daalein</button>
 <div id="keyBox">
-<b>Ek dafa Key daalein (Sirf aap ko nazar aayegi):</b><br><br>
-<input id="keyInput" placeholder="Apni Gemini Key yahan paste karein" style="width:70%">
-<button onclick="saveKey()">Save</button>
+<b>Apni NAYI Key daalein:</b><br><br>
+<input id="keyInput" placeholder="Yahan Key paste karein" style="width:68%">
+<button onclick="saveKey()">Save</button><br>
+<small>Key yahan se lo: aistudio.google.com/app/apikey</small>
 </div>
 <div id="chat"><div class="msg ai">Assalam-o-Alaikum! Key save karke sawal poochein.</div></div>
 <br><input id="q" placeholder="Apna sawal likhein..."><button onclick="ask()">Bhejein</button>
 <script>
 function saveKey(){
   let k = document.getElementById('keyInput').value.trim();
+  if(!k){alert('Pehle Key paste karo!');return;}
   localStorage.setItem('mykey', k);
-  alert('Key Save Ho Gayi! Ab sawal poochein.');
+  alert('Key Save Ho Gayi!');
   document.getElementById('keyBox').style.display='none';
+}
+function changeKey(){
+  localStorage.removeItem('mykey');
+  document.getElementById('keyBox').style.display='block';
+  alert('Ab nayi Key daalo!');
 }
 if(localStorage.getItem('mykey')) document.getElementById('keyBox').style.display='none';
 
 async function ask(){
  let q = document.getElementById('q').value;
  let KEY = localStorage.getItem('mykey');
- if(!KEY){ alert('Pehle upar Key daalein!'); return; }
+ if(!KEY){ alert('Pehle Key daalein!'); document.getElementById('keyBox').style.display='block'; return; }
  if(!q) return;
  let chat = document.getElementById('chat');
  chat.innerHTML += `<div class="msg user">${q}</div>`;
  document.getElementById('q').value='';
  chat.innerHTML += `<div class="msg ai">Soch raha hoon...</div>`;
  try{
-   let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${KEY}`,{
+   let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${KEY}`,{
      method:'POST',headers:{'Content-Type':'application/json'},
      body:JSON.stringify({contents:[{parts:[{text:"Tum ek Islamic scholar ho, aasan Roman Urdu me jawab do: "+q}]}]})
    });
    let d = await res.json();
+   if(d.error){ chat.lastChild.innerHTML = "Error: " + d.error.message + " - Key ghalat hai, Key Badlein dabao."; return; }
    chat.lastChild.innerHTML = d.candidates[0].content.parts[0].text;
- }catch(e){ chat.lastChild.innerHTML = "Masla aa gaya, Key check karein."; }
+ }catch(e){ chat.lastChild.innerHTML = "Net ka masla: " + e; }
  chat.scrollTop = chat.scrollHeight;
 }
 </script>
