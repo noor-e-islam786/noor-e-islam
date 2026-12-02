@@ -49,8 +49,8 @@ async function ask(){
  chat.innerHTML += `<div class="msg ai">Soch raha hoon...</div>`;
  chat.scrollTop = chat.scrollHeight;
 
- // 3 MODEL - AUTO TRY
- let models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"];
+ // NAYE MODEL - AUTO TRY - 3.5 SAB SE PEHLE
+ let models = ["gemini-3.5-flash-lite", "gemini-3-flash", "gemini-2.5-flash", "gemini-2.0-flash"];
  let success = false;
  let lastError = "";
 
@@ -64,17 +64,16 @@ async function ask(){
      if(d.candidates && d.candidates[0]){
        chat.lastChild.innerHTML = d.candidates[0].content.parts[0].text;
        success = true;
-       break; // Mil gaya! Aage try nahi karna
+       break;
      } else {
        lastError = d.error ? d.error.message : "Model nahi chala";
-       // Agla model try karo
        chat.lastChild.innerHTML = `Model ${model} nahi chala, doosra try kar raha hoon...`;
      }
    }catch(e){ lastError = e.toString(); }
  }
 
  if(!success){
-   chat.lastChild.innerHTML = "Sab model fail ho gaye. Error: " + lastError + "\n\nKey Badlein dabake nayi Key daalein.";
+   chat.lastChild.innerHTML = "Sab model fail ho gaye. Error: " + lastError;
  }
  chat.scrollTop = chat.scrollHeight;
 }
