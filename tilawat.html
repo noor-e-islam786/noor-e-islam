@@ -187,19 +187,23 @@ let surah=document.getElementById('tilawatSurah').value;
 let url=qari==='masood'?`https://ia904706.us.archive.org/13/items/010_20221110/${String(surah).padStart(3,'0')}.mp3`:`https://cdn.islamic.network/quran/audio-surah/128/${qari}/${surah}.mp3`;
 let a=document.createElement('a');a.href=url;a.download=`Tilawat-Surah-${surah}.mp3`;a.target='_blank';a.click();
 }
-let tarjumaList=[], tarjumaIndex=0, tarjumaPlaying=false;
+let tarjumaList=[], tarjumaIndex=0;
 async function playTarjuma(){
 let surah=document.getElementById('tilawatSurah').value;
 let audio=document.getElementById('tilawatAudio');
 document.getElementById('tilawatStatus').innerText='Urdu Tarjuma Load Ho Raha Hai... Zara Wait Karein...';
 try{
-let res=await fetch(`https://api.alquran.cloud/v1/surah/${surah}/ur.khan`);
+let res=await fetch(`https://api.alquran.cloud/v1/surah/${surah}`);
 let data=await res.json();
-tarjumaList=data.data.ayahs.map(a=>`https://cdn.islamic.network/quran/audio/128/ur.khan/${a.number}.mp3`);
-tarjumaIndex=0; tarjumaPlaying=true;
+let s=String(surah).padStart(3,'0');
+tarjumaList=data.data.ayahs.map(a=>{
+let ay=String(a.numberInSurah).padStart(3,'0');
+return `https://everyayah.com/data/translations/urdu_fateh_muhammad_jalandhari/${s}${ay}.mp3`;
+});
+tarjumaIndex=0;
 playNextTarjuma();
 }catch(e){
-document.getElementById('tilawatStatus').innerText='Tarjuma load nahi hua, net check karke dobara try karein.';
+document.getElementById('tilawatStatus').innerText='Net slow hai, dobara try karein.';
 }
 }
 function playNextTarjuma(){
