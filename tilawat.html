@@ -190,7 +190,7 @@ let a=document.createElement('a');a.href=url;a.download=`Tilawat-Surah-${surah}.
 function playTarjuma(){
 let surah=document.getElementById('tilawatSurah').value;
 let audio=document.getElementById('tilawatAudio');
-audio.src=`https://cdn.islamic.network/quran/audio-surah/128/ur.khan/${surah}.mp3`;
+audio.src=`https://server8.mp3quran.net/tr/${String(surah).padStart(3,'0')}.mp3`;
 audio.play();
 document.getElementById('tilawatStatus').innerText='Urdu Tarjuma Chal Raha Hai...';
 }
