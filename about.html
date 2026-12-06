@@ -1,0 +1,5 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Noor-e-Islam | About</title><style>html,body{margin:0;height:100%;font-family:Arial,sans-serif;background:#f0fdf4}iframe{display:block;width:100%;height:100%;height:100dvh;border:0}</style></head>
+<body><iframe id="appFrame" title="Noor-e-Islam About" src="index.html"></iframe><script>
+(() => {const frame=document.getElementById('appFrame');let timer;function showFeature(){try{const doc=frame.contentDocument;if(!doc)return;const main=doc.getElementById('mainContent');if(!main||getComputedStyle(main).display==='none')return;const host=main.querySelector('.max-w-4xl'),feature=doc.getElementById('about');if(!host||!feature)return;Array.from(host.children).forEach(child=>child.style.display=child===feature?'block':'none');feature.classList.add('active');feature.style.margin='0 auto';feature.style.maxWidth='760px';if(timer)clearInterval(timer)}catch(_){}}frame.addEventListener('load',()=>{showFeature();timer=setInterval(showFeature,400)})})();
+</script></body></html>
