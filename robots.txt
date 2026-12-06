@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://noor-e-islam786.github.io/noor-e-islam/sitemap.xml

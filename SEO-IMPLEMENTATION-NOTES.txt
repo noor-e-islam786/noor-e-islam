@@ -1,0 +1,20 @@
+NOOR-E-ISLAM — SEO UPDATE NOTES
+
+Files updated:
+- Fixed malformed duplicate title markup in index.html (the sitemap XML had accidentally been placed inside a title tag).
+- Added unique title, meta description, canonical, robots and social-sharing metadata to HTML pages.
+- Added robots.txt and expanded sitemap.xml.
+- Thin iframe wrapper pages are set to noindex,follow for now. They load index.html inside an iframe and do not expose their feature content as independent crawlable HTML.
+- Sitemap includes the homepage and the three standalone pages that contain actual public page content: Asma-ul-Husna, Tafheem-ul-Quran, and Tilawat.
+
+IMPORTANT LIMITATION / NEXT REQUIRED DEVELOPMENT:
+The main application homepage currently places a full-screen login gate over the site and sets #mainContent to display:none until login. Most feature pages are iframe wrappers around index.html and their feature content is also hidden until login. Search engines may therefore not be able to crawl/index the actual Quran, Hadith, Dua and other feature content. Metadata alone cannot solve this. For meaningful rankings, the next development step is to create publicly accessible, server-rendered/static HTML content pages (without requiring login) for each topic, while keeping login for personal/account features. Do not remove authentication blindly; first separate public reading pages from account-only/admin features.
+
+Google Search Console:
+1. Deploy/commit these files to the existing GitHub Pages repository.
+2. In Search Console, verify the exact property https://noor-e-islam786.github.io/noor-e-islam/
+3. Submit sitemap.xml.
+4. Use URL Inspection on the homepage and the three public pages and request indexing.
+5. Recheck Page indexing reports after Google recrawls.
+
+No ranking or indexing position is guaranteed. Google chooses what to index and rank. Keep page content accurate, original, useful, and accessible without login.
