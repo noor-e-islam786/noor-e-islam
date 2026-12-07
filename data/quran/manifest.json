@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "dataset": "Quran Arabic Uthmani",
+  "edition": "Tanzil Uthmani v1.1",
+  "file": "arabic-uthmani-v1.1.txt",
+  "format": "UTF-8 plain text; one ayah per line; original source notice retained in file",
+  "surahs": 114,
+  "ayahs": 6236,
+  "validatedAyahLines": 6236,
+  "validation": "Non-empty lines excluding original notice/comment lines beginning with #; no Quran text transformations applied.",
+  "source": "Tanzil Project",
+  "sourceUrl": "https://tanzil.net/download/",
+  "license": "Creative Commons Attribution 3.0; verbatim copies only; text must not be changed.",
+  "licenseUrl": "https://tanzil.net/docs/Text_License",
+  "attribution": "Tanzil Quran Text (Uthmani, Version 1.1). Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. Source: https://tanzil.net/",
+  "sha256": "ac0724796cbbda0f4801470fbbd11d0f3c5802067bae0493466d0128b0c667af",
+  "mirrorTransport": "https://github.com/iptvchecker/content-tanzil",
+  "warning": "The SHA-256 is from the mirror's manifest; verify against the publisher's latest official download before future updates. Never alter the text."
+}
