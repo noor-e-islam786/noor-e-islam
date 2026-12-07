@@ -65,5 +65,28 @@
     "Musnad Ahmad",
     "Sunan al-Darimi"
   ],
-  "notice": "Urdu translations are included where the upstream source supplies them. Translator attribution is unknown in upstream metadata; verify against printed editions. Not a substitute for scholarly verification."
+  "notice": "Urdu translations are included where the upstream source supplies them. Translator attribution is unknown in upstream metadata; verify against printed editions. Not a substitute for scholarly verification. Additional candidate collections are tracked in pending_review; they are not counted as locally installed.",
+  "pending_review": [
+    {
+      "id": "darimi",
+      "name_ar": "سنن الدارمي",
+      "name_en": "Sunan al-Darimi",
+      "status": "source-found-not-imported",
+      "source": "AhmedBaset/hadith-json v1.2.0",
+      "source_url": "https://github.com/AhmedBaset/hadith-json/tree/v1.2.0/db/by_book/the_9_books",
+      "available_language": "Arabic only in inspected source; English fields empty; no Urdu edition supplied",
+      "records_reported": 3406,
+      "reason": "The dataset repository does not clearly state a separate content redistribution license for the scraped text. Do not copy into the local bundle until rights are confirmed."
+    },
+    {
+      "id": "ahmad",
+      "name_ar": "مسند أحمد",
+      "name_en": "Musnad Ahmad",
+      "status": "source-found-not-imported",
+      "source": "AhmedBaset/hadith-json v1.2.0",
+      "source_url": "https://github.com/AhmedBaset/hadith-json",
+      "available_language": "Arabic and English fields; no Urdu edition in inspected source",
+      "reason": "Content redistribution rights and edition provenance need confirmation; source reports missing chapters 8–30."
+    }
+  ]
 }
