@@ -57,7 +57,12 @@
 <p>Yeh kitab ke asli reading pages hain. Inhein HadeethEnc ki topic-based riwayaat se alag rakha gaya hai.</p>
 <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px" id="books"></div>
 </section>
-<section style="margin:16px 0;padding:16px;background:#f7faf8;border-radius:14px">
+<section style="margin:16px 0;padding:18px;background:#fff;border:1px solid #cfe5d6;border-radius:14px">
+<h2>مزید 17 حدیث مجموعوں کا ماخذی کیٹلاگ</h2>
+<p>یہ 17 مجموعے ایک منظم اوپن ڈیٹا ماخذ میں دستیاب ہیں۔ یہ فہرست مقامی اردو ڈیٹابیس ہونے کا دعویٰ نہیں کرتی: ماخذ میں عربی متن اور انگریزی ترجمہ ہے، اردو ترجمہ فراہم نہیں۔ انگریزی تراجم کی دوبارہ اشاعت کے حقوق الگ سے دیکھنا ضروری ہے۔ فی الحال یہ بیرونی حوالہ/کیٹلاگ ہے، مقامی طور پر انسٹال شدہ متن نہیں۔</p>
+<div id="openHadithCatalog" class="grid"></div>
+<p class="muted">ماخذ کے مطابق structured data CC0 1.0 ہے؛ انگریزی تراجم Sunnah.com سے لیے گئے ہیں اور ان کے redistribution terms الگ ہیں۔ ماخذ خودکار extraction کی وجہ سے مکمل صحت یا اکتمال کی ضمانت نہیں دیتا۔ مطبوعہ محقق نسخے سے تصدیق کریں۔</p>
+<a href="https://github.com/Jaguar16/open-hadith-data" target="_blank" rel="noopener">Open Hadith Data — source, license and releases ↗</a></section><section style="margin:16px 0;padding:16px;background:#f7faf8;border-radius:14px">
 <h3>Source aur ehtiyat</h3><p>Live Urdu/Arabic text, sharh aur grading HadeethEnc API se aati hai. Attribution ke liye HadeethEnc.com ka link diya gaya hai. Kisi riwayat ka grade wahi dikhaya jata hai jo source API return kare. Internet connection zaroori hai.</p>
 <a href="https://hadeethenc.com/ur/home" target="_blank" rel="noopener">HadeethEnc official website ↗</a>
 </section>
@@ -177,7 +182,17 @@ async function runBookSearch(){
 $('bookSearchBtn').addEventListener('click',runBookSearch);
 $('bookQuery').addEventListener('keydown',e=>{if(e.key==='Enter')runBookSearch();});
 
-loadCategories();\nloadLocalManifest();
+
+const openCollections=[["صحیح البخاری","Sahih al-Bukhari",7252,"bukhari"],["صحیح مسلم","Sahih Muslim",3087,"muslim"],["سنن النسائی","Sunan an-Nasa’i",5754,"nasai"],["سنن ابی داؤد","Sunan Abi Dawud",5274,"abudawud"],["جامع ترمذی","Jami at-Tirmidhi",3954,"tirmidhi"],["سنن ابن ماجہ","Sunan Ibn Majah",4339,"ibnmajah"],["موطا امام مالک","Muwatta Malik",1846,"malik"],["مسند احمد","Musnad Ahmad",1374,"ahmad"],["سنن الدارمی","Sunan al-Darimi",3406,"darimi"],["الادب المفرد","Al-Adab al-Mufrad",1322,"adab"],["ریاض الصالحین","Riyad as-Salihin",1896,"riyad"],["بلوغ المرام","Bulugh al-Maram",1557,"bulugh"],["شمائل ترمذی","Ash-Shama’il",402,"shamail"],["مشکاۃ المصابیح","Mishkat al-Masabih",5306,"mishkat"],["اربعین نووی","40 Hadith an-Nawawi",42,"nawawi40"],["احادیث قدسیہ","40 Hadith Qudsi",40,"qudsi40"],["اربعین شاہ ولی اللہ","40 Hadith Shah Waliullah",40,"shahwaliullah"]];
+const openBox=$('openHadithCatalog');
+if(openBox) openCollections.forEach(([ar,en,count,id])=>{
+ const card=document.createElement('article');card.className='panel';
+ const h=document.createElement('h3');h.textContent=ar;card.append(h);
+ const p=document.createElement('p');p.textContent=en+' · ماخذ کے مطابق '+count.toLocaleString()+' records';card.append(p);
+ const b=document.createElement('span');b.textContent=['bukhari','muslim','abudawud','tirmidhi','nasai','ibnmajah','malik'].includes(id)?'عربی/اردو مقامی ڈیٹابیس بھی موجود':'بیرونی ماخذ — مقامی متن نصب نہیں';b.style.cssText='display:inline-block;padding:4px 9px;border-radius:8px;background:#e7f5ec;color:#075c3d';card.append(b);
+ const a=document.createElement('a');a.href='https://github.com/Jaguar16/open-hadith-data';a.target='_blank';a.rel='noopener';a.textContent='ماخذ اور ڈاؤن لوڈ ↗';a.style.display='block';a.style.marginTop='8px';card.append(a);openBox.append(card);
+});
+\nloadCategories();\nloadLocalManifest();
 </script>
 </body>
 </html>
