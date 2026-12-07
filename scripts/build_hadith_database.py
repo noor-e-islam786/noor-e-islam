@@ -28,6 +28,11 @@ def main():
     outdir = OUT / "collections"
     outdir.mkdir(parents=True, exist_ok=True)
     manifest=[]
+    try:
+        previous=json.loads((OUT/"manifest.json").read_text(encoding="utf-8"))
+        pending_review=previous.get("pending_review", [])
+    except (OSError, json.JSONDecodeError):
+        pending_review=[]
     for book_id, name_ar in BOOKS.items():
         ar=fetch("ara-"+book_id)
         ur=fetch("urd-"+book_id)
@@ -63,7 +68,7 @@ def main():
     (OUT/"manifest.json").write_text(json.dumps({
         "source":"fawazahmed0/hadith-api (edition data, branch 1)",
         "license":"Upstream repository declares Unlicense/public-domain dedication; translation provenance and translator names are not fully documented.",
-        "collections":manifest,"total_records":total,"total_urdu_records":urdu,
+        "collections":manifest,"total_records":total,"total_urdu_records":urdu,"pending_review":pending_review,
         "not_available":["Musnad Ahmad","Sunan al-Darimi"],
         "notice":"Urdu translations are included where the upstream source supplies them. Translator attribution is unknown in upstream metadata; verify against printed editions. Not a substitute for scholarly verification."
     },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
