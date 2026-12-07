@@ -170,7 +170,7 @@ function normalizeHadithNumber(s){
   const a='٠١٢٣٤٥٦٧٨٩',u='۰۱۲۳۴۵۶۷۸۹';
   if(a.includes(ch)) return String(a.indexOf(ch));
   return String(u.indexOf(ch));
- }).replace(/[^0-9]/g,'').replace(/^0+(?=\\d)/,'');
+ }).replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'');
 }
 
 async function runBookSearch(){
