@@ -48,6 +48,19 @@ small{color:#888}
 </header>
 <p style="text-align:center"><a href="library.html">📚 Islamic Library</a> · <a href="quran.html">Quran Reader</a> · <a href="./">Home</a></p>
 <div class="card"><h2>Ahm wazahat</h2><p>Is safhe par har tafseer ko us ke asal naam aur musannif ke sath pehchana gaya hai. Jahan mustanad online publisher ka link verify hua hai, woh diya gaya hai. Jahan edition ya ijazat verify nahi hui, wahan matn ko ghair tasdeeq shuda tor par publish nahi kiya gaya. Yeh page ab ghalat API ko Tafheem-ul-Quran keh kar nahi dikhata.</p></div>
+<div class="card" style="background:#eef8f1">
+<h2>🔎 Tafseer lafz / ayat reference search</h2>
+<p>Search selected tafseer ke naam ke sath external web search kholegi. Jahan publisher ka verified reading source maujood hai us domain ko preference di gayi hai. Copyright ya permission ke baghair tafseer ka matn yahan copy nahi hota.</p>
+<label for="tafseerQuery">Lafz, jumla ya Surah/Ayat reference</label>
+<input id="tafseerQuery" type="search" placeholder="مثلاً صبر، سورۃ البقرہ 2:255">
+<label for="tafseerScope">Tafseer select karein</label>
+<select id="tafseerScope">
+<option value="all">Tamam listed tafaseer</option>
+<option value="Tafsir Ibn Kathir">Tafsir Ibn Kathir</option><option value="Tafheem-ul-Quran">Tafheem-ul-Quran</option><option value="Maariful Quran">Maariful Quran</option><option value="Tafsir Usmani">Tafsir Usmani</option><option value="Tadabbur-e-Quran">Tadabbur-e-Quran</option><option value="Bayan-ul-Quran">Bayan-ul-Quran</option><option value="Tafsir-e-Naeemi">Tafsir-e-Naeemi</option><option value="Tafsir al-Jalalayn">Tafsir al-Jalalayn</option><option value="Ahsan-ul-Bayan">Ahsan-ul-Bayan</option><option value="Hafiz Muhammad Saeed">Hafiz Muhammad Saeed — Taleem-ul-Quran</option>
+</select>
+<button id="tafseerSearchBtn" type="button">Tafseer mein search karein</button>
+<p id="tafseerSearchStatus" role="status" aria-live="polite"></p><div id="tafseerSearchResults"></div>
+</div>
 <div class="card"><h2>Requested Tafaseer</h2><div id="tafseer-list" class="grid"></div></div>
 <div class="card"><h2>Hafiz Muhammad Saeed (MML) — tasdeeq shuda dastiyab kaam</h2>
 <p>Dar-ul-Andlus ke publisher catalogue mein neeche diye gaye Quran-related titles Hafiz Muhammad Saeed ke naam se listed hain. Jahan publisher ne surah coverage di hai, woh yahan wazeh likhi gayi hai. Ye publisher catalogue links hain; kitab ka mukammal matn website par copy nahi kiya gaya.</p>
@@ -79,6 +92,34 @@ const works=[
 ["Ahsan-ul-Bayan","Hafiz Salahuddin Yusuf","Exact digital edition and publisher rights pending.",null]
 ];
 document.getElementById('tafseer-list').innerHTML=works.map(w=>'<article class="card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p><p>'+w[2]+'</p>'+(w[3]?'<a href="'+w[3]+'" target="_blank" rel="noopener">Publisher / reading source ↗</a>':'<span>Full text: verification pending</span>')+'</article>').join('');
+const tafseerSearchSources={
+ 'Tafsir Ibn Kathir':'',
+ 'Tafheem-ul-Quran':'lib.tafheemulquran.uk',
+ 'Maariful Quran':'onlineshariah.com',
+ 'Tafsir Usmani':'',
+ 'Tadabbur-e-Quran':'',
+ 'Bayan-ul-Quran':'tanzeem.org',
+ 'Tafsir-e-Naeemi':'',
+ 'Tafsir al-Jalalayn':'',
+ 'Ahsan-ul-Bayan':'',
+ 'Hafiz Muhammad Saeed':'darulandlus.pk'
+};
+document.getElementById('tafseerSearchBtn').addEventListener('click',()=>{
+ const term=document.getElementById('tafseerQuery').value.trim(),scope=document.getElementById('tafseerScope').value;
+ const results=document.getElementById('tafseerSearchResults'),status=document.getElementById('tafseerSearchStatus');
+ results.replaceChildren();
+ if(!term){status.textContent='Pehle lafz ya ayat reference likhein.';return;}
+ const chosen=scope==='all'?Object.keys(tafseerSearchSources):[scope];
+ chosen.forEach(name=>{
+  const domain=tafseerSearchSources[name],q=(domain?'site:'+domain+' ':'')+'"'+name+'" '+term;
+  const card=document.createElement('p');const a=document.createElement('a');
+  a.href='https://www.google.com/search?q='+encodeURIComponent(q);a.target='_blank';a.rel='noopener';a.textContent=name+' — external search ↗';
+  card.append(a);results.append(card);
+ });
+ status.textContent=chosen.length+' external searches tayyar. Search results source websites ki indexing aur online availability par depend karte hain; yeh local full-text tafseer database nahi.';
+});
+document.getElementById('tafseerQuery').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('tafseerSearchBtn').click();});
+
 </script>
 </body>
 </html>
