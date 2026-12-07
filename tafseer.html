@@ -41,46 +41,30 @@ small{color:#888}
 </script>
 </head>
 <body>
-<h1>📖 Tafheem-ul-Quran</h1>
-<p style="text-align:center"><a href="library.html">📚 Islamic Library Catalogue</a> · <a href="quran.html">Quran Reader</a> · <a href="./">Home</a></p>
-<p style="text-align:center">Maulana Maududi - API se Live</p>
-
-<select id="surahSelect"><option>Surah Load Ho Rahi Hai...</option></select>
-<button onclick="loadSurah()">Tafseer Dekhein</button>
-<div id="result"><p style="text-align:center">Surah select karke button dabayen</p></div>
-
+<main style="max-width:980px;margin:auto;padding:16px">
+<header style="background:#0b5e3b;color:white;padding:24px;border-radius:16px;text-align:center">
+<h1>📖 Tafseer Library — Noor-e-Islam</h1>
+<p>Mustanad tafaseer ke mutala ke liye publisher/source ke links</p>
+</header>
+<p style="text-align:center"><a href="library.html">📚 Islamic Library</a> · <a href="quran.html">Quran Reader</a> · <a href="./">Home</a></p>
+<div class="card"><h2>Ahm wazahat</h2><p>Is safhe par har tafseer ko us ke asal naam aur musannif ke sath pehchana gaya hai. Jahan mustanad online publisher ka link verify hua hai, woh diya gaya hai. Jahan edition ya ijazat verify nahi hui, wahan matn ko ghair tasdeeq shuda tor par publish nahi kiya gaya. Yeh page ab ghalat API ko Tafheem-ul-Quran keh kar nahi dikhata.</p></div>
+<div class="card"><h2>Requested Tafaseer</h2><div id="tafseer-list" class="grid"></div></div>
+<div class="card"><h2>Hafiz Muhammad Saeed (MML)</h2><p>Is naam se aapki requested tafseer ka exact title, publisher aur 114 surahon ki mukammal coverage abhi mustanad source se verify nahi hui. Is liye kisi doosre mufassir ka matn is naam se nahi dikhaya ja raha.</p></div>
+<footer style="text-align:center;color:#64748b;padding:20px">Noor-e-Islam · Tafseer is scholarly explanation; Quran Arabic text is read separately in the Quran Reader.</footer>
+</main>
 <script>
-async function loadSurahs(){
-  let res = await fetch('https://api.alquran.cloud/v1/surah');
-  let data = await res.json();
-  let sel = document.getElementById('surahSelect');
-  sel.innerHTML = '';
-  data.data.forEach(s=>{
-    sel.innerHTML += `<option value="${s.number}">${s.number} - ${s.englishName} - ${s.name}</option>`;
-  });
-}
-async function loadSurah(){
-  let n = document.getElementById('surahSelect').value;
-  document.getElementById('result').innerHTML = '<p style="text-align:center">Loading... Sabar karein</p>';
-  // 3 Editions ek sath: Arabic + Urdu Tarjuma + Maududi Tafseer
-  let url = `https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,ur.jalandhry,ur.maududi`;
-  let res = await fetch(url);
-  let data = await res.json();
-  let arabic = data.data[0].ayahs;
-  let urdu = data.data[1].ayahs;
-  let tafseer = data.data[2].ayahs;
-  let html = `<h2 style="text-align:center">${data.data[0].englishName}</h2>`;
-  arabic.forEach((a,i)=>{
-    html += `<div class="card">
-      <small>Ayat ${a.numberInSurah}</small>
-      <div class="arabic">${a.text}</div>
-      <div class="urdu"><b>Tarjuma:</b> ${urdu[i].text}</div>
-      <div class="tafseer"><b>📖 Tafseer - Maududi:</b><br>${tafseer[i].text}</div>
-    </div>`;
-  });
-  document.getElementById('result').innerHTML = html;
-}
-loadSurahs();
+const works=[
+["Tafsir Ibn Kathir","Hafiz Ibn Kathir","Urdu edition and publisher rights are being verified.",null],
+["Tafheem-ul-Quran","Maulana Abul A'la Maududi","Online reference library; read the work in its identified edition.","https://lib.tafheemulquran.uk/"],
+["Maariful Quran","Mufti Muhammad Shafi","Maktaba Maariful Quran book catalogue.","https://onlineshariah.com/public/"],
+["Tafsir Usmani","Maulana Shabbir Ahmad Usmani","Exact digital edition and reuse permission pending.",null],
+["Tadabbur-e-Quran","Amin Ahsan Islahi","Exact digital edition and reuse permission pending.",null],
+["Bayan-ul-Quran","Dr. Israr Ahmad","Official Tanzeem-e-Islami reading and download resources.","https://tanzeem.org/bayan-ul-quran-by-dr-israr-ahmad/"],
+["Tafsir-e-Naeemi","Mufti Ahmad Yar Khan Naeemi","Exact digital edition and reuse permission pending.",null],
+["Tafsir al-Jalalayn","Jalal al-Din al-Mahalli and Jalal al-Din al-Suyuti","Urdu edition and publisher rights pending.",null],
+["Ahsan-ul-Bayan","Hafiz Salahuddin Yusuf","Exact digital edition and publisher rights pending.",null]
+];
+document.getElementById('tafseer-list').innerHTML=works.map(w=>'<article class="card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p><p>'+w[2]+'</p>'+(w[3]?'<a href="'+w[3]+'" target="_blank" rel="noopener">Publisher / reading source ↗</a>:'<span>Full text: verification pending</span>')+'</article>').join('');
 </script>
 </body>
 </html>
