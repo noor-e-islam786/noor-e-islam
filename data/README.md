@@ -1,6 +1,6 @@
 # Noor-e-Islam Offline Library Data
 
-This directory is the local-data foundation for the Quran, Hadith and Tafsir library.
+This directory contains the local-data foundation for the Quran, Hadith and Tafsir library. The Arabic Uthmani Quran (Tanzil v1.1) is now installed at `quran/arabic-uthmani-v1.1.txt`; 6,236 non-empty ayah lines across 114 surahs were validated. Its original notice is retained and the text is not modified.
 
 ## Safety and accuracy rules
 - Never invent Quran text, translation wording, Hadith numbering, narrator chains, or grading.
@@ -10,10 +10,10 @@ This directory is the local-data foundation for the Quran, Hadith and Tafsir lib
 - Keep the Arabic Quran text verbatim and retain the source's required attribution notice.
 - Hadith grading is source-specific; record the grader and reference rather than presenting disputed grades as universal.
 - Keep large books in separate JSON files, not one enormous HTML page.
-- Readers must work from local files and show a clear message if a dataset is not yet installed; no silent API fallback.
+- The Quran Arabic reader now works from the local file and does not call a Quran text API. Other readers must work from local files and show a clear message if a dataset is not yet installed; no silent API fallback.
 
 ## Planned structure
-- `quran/arabic-uthmani.json` — complete Arabic Quran, 114 surahs / 6,236 ayat.
+- `quran/arabic-uthmani-v1.1.txt` — installed verbatim Tanzil Uthmani text, 114 surahs / 6,236 ayat; see `quran/manifest.json` for attribution and provenance.
 - `quran/translations/<edition>.json` — one file per Urdu translation.
 - `hadith/<collection>.json` — one file per Hadith collection, preserving source numbering and available sanad/grading metadata.
 - `tafsir/<work>.json` — one file per tafsir and verified edition.
@@ -25,4 +25,4 @@ This directory is the local-data foundation for the Quran, Hadith and Tafsir lib
 - Translation and tafsir texts require individual rights checks; availability online does not automatically grant redistribution rights.
 - Hadith text, numbering, sanad and grading must be tied to an identifiable printed/digital edition.
 
-No dataset is marked complete until its full record count and source attribution have been checked.
+Arabic Uthmani Quran: installed and count-checked (6,236 ayah lines / 114 surahs). No translation, Hadith collection or tafsir is marked complete until its full record count, edition, metadata and redistribution rights have been checked.
