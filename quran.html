@@ -49,7 +49,7 @@ async function init(){
   surahs=j.data;$('surah').replaceChildren(...surahs.map(s=>{const o=node('option','',s.number+' — '+s.englishName+' ('+s.name+')');o.value=s.number;return o;}));
   $('status').textContent='114 Surah tayyar hain. Apni pasand ki Surah select karein.';
   const params=new URLSearchParams(location.search);const n=Number(params.get('surah'));if(n>=1&&n<=114)$('surah').value=String(n);
-  if(n>=1&&n<=114)loadSurah();
+  if(n>=1&&n<=114)loadSurah();else loadSurah();
  }catch(e){$('status').textContent='Surah list load nahi ho saki. Internet connection check karke refresh karein.';}
 }
 async function loadSurah(){
