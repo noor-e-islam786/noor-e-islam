@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "1.0",
+  "status": "catalog-foundation-only",
+  "note": "This is a plan/catalog, not a claim that book texts have been installed.",
+  "quran": {
+    "arabic": {
+      "name": "Quran Arabic Uthmani",
+      "surahs": 114,
+      "ayahs": 6236,
+      "status": "source-and-license-identified; import pending",
+      "source": "Tanzil Project",
+      "url": "https://tanzil.net",
+      "license": "CC BY 3.0; verbatim only; preserve notice and source link"
+    },
+    "urduTranslations": [
+      {
+        "name": "Kanz-ul-Iman",
+        "translator": "Imam Ahmad Raza Khan",
+        "status": "permission/license verification pending"
+      },
+      {
+        "name": "Fateh Muhammad Jalandhari",
+        "translator": "Fateh Muhammad Jalandhari",
+        "status": "permission/terms verification pending"
+      },
+      {
+        "name": "Tafheem-ul-Quran",
+        "translator": "Abul A'la Maududi",
+        "status": "permission/license verification pending"
+      },
+      {
+        "name": "Aasan Tarjuma-e-Quran",
+        "translator": "Mufti Muhammad Taqi Usmani",
+        "status": "permission/license verification pending"
+      },
+      {
+        "name": "Bayan-ul-Quran",
+        "translator": "Dr. Israr Ahmad",
+        "status": "permission/license verification pending"
+      },
+      {
+        "name": "Urdu Translation",
+        "translator": "Muhammad Junagarhi",
+        "status": "permission/terms verification pending"
+      }
+    ]
+  },
+  "hadithCollections": [
+    {
+      "name": "Sahih al-Bukhari",
+      "status": "source, edition, redistribution rights and metadata verification pending",
+      "requiredFields": [
+        "hadithNumber",
+        "arabicText",
+        "urduTranslation",
+        "primaryNarrator",
+        "sanadIfAvailable",
+        "grading",
+        "grader",
+        "book",
+        "chapter",
+        "edition",
+        "source"
+      ]
+    },
+    {
+      "name": "Sahih Muslim",
+      "status": "source, edition, redistribution rights and metadata verification pending",
+      "requiredFields": [
+        "hadithNumber",
+        "arabicText",
+        "urduTranslation",
+        "primaryNarrator",
+        "sanadIfAvailable",
+        "grading",
+        "grader",
+        "book",
+        "chapter",
+        "edition",
+        "source"
+      ]
+    },
+    {
+      "name": "Sunan Abi Dawud",
+      "status": "source, edition, redistribution rights and metadata verification pending",
+      "requiredFields": [
+        "hadithNumber",
+        "arabicText",
+        "urduTranslation",
+        "primaryNarrator",
+        "sanadIfAvailable",
+        "grading",
+        "grader",
+        "book",
+        "chapter",
+        "edition",
+        "source"
+      ]
+    },
+    {
+      "name": "Jami` at-Tirmidhi",
+      "status": "source, edition, redistribution rights and metadata verification pending",
+      "requiredFields": [
+        "hadithNumber",
+        "arabicText",
+        "urduTranslation",
+        "primaryNarrator",
+        "sanadIfAvailable",
+        "grading",
+        "grader",
+        "book",
+        "chapter",
+        "edition",
+        "source"
+      ]
+    },
+    {
+      "name": "Sunan an-Nasa'i",
+      "status": "source, edition, redistribution rights and metadata verification pending",
+      "requiredFields": [
+        "hadithNumber",
+        "arabicText",
+        "urduTranslation",
+        "primaryNarrator",
+        "sanadIfAvailable",
+        "grading",
+        "grader",
+        "book",
+        "chapter",
+        "edition",
+        "source"
+      ]
+    },
+    {
+      "name": "Sunan Ibn Majah",
+      "status": "source, edition, redistribution rights and metadata verification pending",
+      "requiredFields": [
+        "hadithNumber",
+        "arabicText",
+        "urduTranslation",
+        "primaryNarrator",
+        "sanadIfAvailable",
+        "grading",
+        "grader",
+        "book",
+        "chapter",
+        "edition",
+        "source"
+      ]
+    },
+    {
+      "name": "Muwatta Imam Malik",
+      "status": "source, edition, redistribution rights and metadata verification pending",
+      "requiredFields": [
+        "hadithNumber",
+        "arabicText",
+        "urduTranslation",
+        "primaryNarrator",
+        "sanadIfAvailable",
+        "grading",
+        "grader",
+        "book",
+        "chapter",
+        "edition",
+        "source"
+      ]
+    },
+    {
+      "name": "Musnad Ahmad",
+      "status": "source, edition, redistribution rights and metadata verification pending",
+      "requiredFields": [
+        "hadithNumber",
+        "arabicText",
+        "urduTranslation",
+        "primaryNarrator",
+        "sanadIfAvailable",
+        "grading",
+        "grader",
+        "book",
+        "chapter",
+        "edition",
+        "source"
+      ]
+    },
+    {
+      "name": "Riyad as-Salihin",
+      "status": "source, edition, redistribution rights and metadata verification pending",
+      "requiredFields": [
+        "hadithNumber",
+        "arabicText",
+        "urduTranslation",
+        "primaryNarrator",
+        "sanadIfAvailable",
+        "grading",
+        "grader",
+        "book",
+        "chapter",
+        "edition",
+        "source"
+      ]
+    }
+  ],
+  "tafsirWorks": [
+    {
+      "name": "Tafsir Ibn Kathir",
+      "status": "edition and redistribution rights verification pending"
+    },
+    {
+      "name": "Tafheem-ul-Quran",
+      "status": "edition and redistribution rights verification pending"
+    },
+    {
+      "name": "Maariful Quran",
+      "status": "edition and redistribution rights verification pending"
+    },
+    {
+      "name": "Tafsir Usmani",
+      "status": "edition and redistribution rights verification pending"
+    },
+    {
+      "name": "Tadabbur-e-Quran",
+      "status": "edition and redistribution rights verification pending"
+    },
+    {
+      "name": "Bayan-ul-Quran",
+      "status": "edition and redistribution rights verification pending"
+    },
+    {
+      "name": "Tafsir-e-Naeemi",
+      "status": "edition and redistribution rights verification pending"
+    },
+    {
+      "name": "Tafsir al-Jalalayn",
+      "status": "edition and redistribution rights verification pending"
+    },
+    {
+      "name": "Ahsan-ul-Bayan",
+      "status": "edition and redistribution rights verification pending"
+    }
+  ],
+  "additionalTafsir": {
+    "name": "Tafsir works attributed to Hafiz Muhammad Saeed (MML)",
+    "status": "exact work and available scope not yet verified; do not represent as complete Quran tafsir"
+  }
+}
