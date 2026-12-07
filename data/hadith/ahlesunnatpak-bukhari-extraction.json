@@ -1,0 +1,73 @@
+{
+  "source": "AhleSunnatPak",
+  "source_url": "https://www.ahlesunnatpak.com/",
+  "permission_basis": "Site owner reports explicit republication permission from the site's engineer/administrator in the project conversation; retain written confirmation with project records.",
+  "status": "page_level_text_extracted_needs_hadith_alignment_and_quality_review",
+  "volumes": [
+    {
+      "volume": 1,
+      "title": "Sahih al-Bukhari Urdu Jild 1",
+      "source_pdf": "https://www.ahlesunnatpak.com/uploads/books/Saheh%20Al-Bukhari/urdu/Sahi-Bukhari-Jilad-1.pdf",
+      "pdf_bytes": 15946686,
+      "pages": 733,
+      "embedded_text_characters": 69913,
+      "pages_with_text": 731,
+      "pages_needing_ocr": 2
+    },
+    {
+      "volume": 2,
+      "title": "Sahih al-Bukhari Urdu Jild 2",
+      "source_pdf": "https://www.ahlesunnatpak.com/uploads/books/Saheh%20Al-Bukhari/urdu/Sahi-Bukhari-Jilad-2.pdf",
+      "pdf_bytes": 16519483,
+      "pages": 748,
+      "embedded_text_characters": 71338,
+      "pages_with_text": 746,
+      "pages_needing_ocr": 2
+    },
+    {
+      "volume": 3,
+      "title": "Sahih al-Bukhari Urdu Jild 3",
+      "source_pdf": "https://www.ahlesunnatpak.com/uploads/books/Saheh%20Al-Bukhari/urdu/Sahi-Bukhari-Jilad-3.pdf",
+      "pdf_bytes": 17570871,
+      "pages": 772,
+      "embedded_text_characters": 73618,
+      "pages_with_text": 770,
+      "pages_needing_ocr": 2
+    },
+    {
+      "volume": 4,
+      "title": "Sahih al-Bukhari Urdu Jild 4",
+      "source_pdf": "https://www.ahlesunnatpak.com/uploads/books/Saheh%20Al-Bukhari/urdu/Sahi-Bukhari-Jilad-4.pdf",
+      "pdf_bytes": 20183786,
+      "pages": 903,
+      "embedded_text_characters": 86063,
+      "pages_with_text": 901,
+      "pages_needing_ocr": 2
+    },
+    {
+      "volume": 5,
+      "title": "Sahih al-Bukhari Urdu Jild 5",
+      "source_pdf": "https://www.ahlesunnatpak.com/uploads/books/Saheh%20Al-Bukhari/urdu/Sahi-Bukhari-Jilad-5.pdf",
+      "pdf_bytes": 16490802,
+      "pages": 786,
+      "embedded_text_characters": 563,
+      "pages_with_text": 1,
+      "pages_needing_ocr": 785
+    },
+    {
+      "volume": 6,
+      "title": "Sahih al-Bukhari Urdu Jild 6",
+      "source_pdf": "https://www.ahlesunnatpak.com/uploads/books/Saheh%20Al-Bukhari/urdu/Sahi-Bukhari-Jilad-6.pdf",
+      "pdf_bytes": 18155624,
+      "pages": 853,
+      "embedded_text_characters": 81313,
+      "pages_with_text": 851,
+      "pages_needing_ocr": 2
+    }
+  ],
+  "total_pages": 4795,
+  "total_pages_with_text": 4000,
+  "total_pages_needing_ocr": 795,
+  "output": "ahlesunnatpak-bukhari-pages.jsonl",
+  "warning": "Page-level extraction is not yet a hadith-by-hadith aligned edition. Do not merge into canonical hadith records until numbering, boundaries, OCR and translation accuracy are reviewed."
+}
