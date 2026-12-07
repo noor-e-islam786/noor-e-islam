@@ -192,7 +192,9 @@ if(openBox) openCollections.forEach(([ar,en,count,id])=>{
  const b=document.createElement('span');b.textContent=['bukhari','muslim','abudawud','tirmidhi','nasai','ibnmajah','malik'].includes(id)?'عربی/اردو مقامی ڈیٹابیس بھی موجود':'بیرونی ماخذ — مقامی متن نصب نہیں';b.style.cssText='display:inline-block;padding:4px 9px;border-radius:8px;background:#e7f5ec;color:#075c3d';card.append(b);
  const a=document.createElement('a');a.href='https://github.com/Jaguar16/open-hadith-data';a.target='_blank';a.rel='noopener';a.textContent='ماخذ اور ڈاؤن لوڈ ↗';a.style.display='block';a.style.marginTop='8px';card.append(a);openBox.append(card);
 });
-\nloadCategories();\nloadLocalManifest();
+
+loadCategories();
+loadLocalManifest();
 </script>
 </body>
 </html>
