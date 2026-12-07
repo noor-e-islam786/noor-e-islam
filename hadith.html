@@ -185,7 +185,8 @@ async function runBookSearch(){
  for(const item of chosen){
   try{
    const data=await getLocalCollection(item);
-   const numericNeedle=normalizeHadithNumber(term);\n   const matches=/^[0-9٠-٩۰-۹]+$/.test(term)?data.records.filter(h=>normalizeHadithNumber(h.number)===numericNeedle):data.records.filter(h=>[h.text_ar,h.text_ur,h.matn_ar,h.isnad_ar,h.narrator,h.reference,h.number,h.grade_ar].some(v=>normHadith(v).includes(needle)));
+   const numericNeedle=normalizeHadithNumber(term);
+   const matches=/^[0-9٠-٩۰-۹]+$/.test(term)?data.records.filter(h=>normalizeHadithNumber(h.number)===numericNeedle):data.records.filter(h=>[h.text_ar,h.text_ur,h.matn_ar,h.isnad_ar,h.narrator,h.reference,h.number,h.grade_ar].some(v=>normHadith(v).includes(needle)));
    if(!matches.length) continue;
    const heading=document.createElement('h3');heading.textContent=(item.name_ar||item.name_en)+' — '+matches.length+' نتائج';$('bookSearchResults').append(heading);
    for(const h of matches.slice(0,Math.max(0,max-found))){
@@ -229,7 +230,7 @@ async function loadAhleSunnatPages(){
  if(!aspPagesPromise) aspPagesPromise=fetch('data/hadith/ahlesunnatpak-bukhari-pages.jsonl',{cache:'no-cache'}).then(async r=>{
   if(!r.ok) throw new Error('PDF extraction file not published yet ('+r.status+')');
   const raw=await r.text();
-  return raw.split(/\\r?\\n/).filter(Boolean).map(line=>JSON.parse(line));
+  return raw.split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line));
  });
  return aspPagesPromise;
 }
