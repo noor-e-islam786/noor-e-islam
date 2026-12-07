@@ -40,6 +40,13 @@
 <p id="status" class="status" role="status">Surah list load ho rahi hai...</p>
 </section>
 
+<section class="panel" id="quran-search">
+<h2>🔎 Quran mein lafz se talash</h2>
+<p>Arabic aur installed Urdu tarjumoñ mein poore Quran ki local search. Search result ayat reference ke sath khulega.</p>
+<div class="controls"><div><label for="qsearch">Lafz / jumla</label><input id="qsearch" type="search" placeholder="مثلاً صبر، نماز، رحمت یا کوئی عربی لفظ"></div><div style="display:flex;align-items:end"><button class="btn" id="qsearchBtn" style="width:100%">Quran mein talash karein</button></div></div>
+<p id="qsearchStatus" class="status" role="status" aria-live="polite"></p><div id="qsearchResults"></div>
+</section>
+
 <section class="panel" id="surah-index">
 <h2>All 114 Surahs — Arabic Uthmani Text</h2>
 <p>Browse all 114 Surahs. Available Urdu editions: Kanz-ul-Iman, Fateh Muhammad Jalandhry, Tafheem-ul-Quran (Maududi) and Muhammad Junagarhi. Select a translation from the reader.</p>
@@ -245,6 +252,50 @@ async function loadSurah(){
  $('status').textContent=(localTranslation?'Arabic aur selected Urdu tarjuma load ho gaya. ':edition==='ur.jalandhry'&&jalandhryVerses?'Arabic aur Jalandhry tarjuma load ho gaya. ':'Sirf Arabic local data se load hua. ')+(ayah?'Ayat '+ayah+'.':'');
  history.replaceState(null,'','?surah='+n+(ayah?'&ayah='+ayah:''));
 }
+const SEARCH_FILES=[
+ {id:'Arabic',label:'Arabic Uthmani',file:'data/quran/arabic-uthmani-v1.1.txt',kind:'triples'},
+ {id:'Kanz-ul-Iman',label:'Kanz-ul-Iman',file:'data/quran/translations/ur.kanzuliman.txt',kind:'triples'},
+ {id:'Tafheem-ul-Quran',label:'Tafheem-ul-Quran (Maududi)',file:'data/quran/translations/ur.maududi.txt',kind:'triples'},
+ {id:'Muhammad Junagarhi',label:'Muhammad Junagarhi',file:'data/quran/translations/ur.junagarhi.txt',kind:'triples'},
+ {id:'Fateh Muhammad Jalandhry',label:'Fateh Muhammad Jalandhry',file:'data/quran/translations/urd-jalandhry.json',kind:'json'}
+];
+let searchCorpus=null;
+function normSearch(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ئ/g,'ي').replace(/ؤ/g,'و').replace(/[\s\u200c\u200d]+/g,' ').trim();}
+async function getSearchCorpus(){
+ if(searchCorpus)return searchCorpus;
+ const corpus=[];
+ for(const source of SEARCH_FILES){
+  const response=await fetch(source.file);if(!response.ok)throw new Error(source.label+' file load nahi hui');
+  if(source.kind==='json'){
+   const data=await response.json();
+   if(!data.verses||data.verses.length!==6236)throw new Error(source.label+' records verify nahi huay');
+   data.verses.forEach(v=>corpus.push({source:source.label,sura:Number(v.sura),ayah:Number(v.aya),text:String(v.text||'')}));
+  }else{
+   const rows=(await response.text()).split(/\r?\n/).filter(line=>line&&!line.startsWith('#'));
+   if(rows.length!==6236)throw new Error(source.label+' ke 6,236 records verify nahi huay');
+   rows.forEach(line=>{const p=line.split('|');if(p.length>=3)corpus.push({source:source.label,sura:Number(p[0]),ayah:Number(p[1]),text:p.slice(2).join('|')});});
+  }
+ }
+ searchCorpus=corpus;return corpus;
+}
+async function searchQuran(){
+ const raw=$('qsearch').value.trim(),query=normSearch(raw);
+ if(query.length<2){$('qsearchStatus').textContent='Kam az kam 2 huruf likhein.';return;}
+ $('qsearchResults').replaceChildren();$('qsearchStatus').textContent='Arabic aur 4 Urdu tarjumoñ mein search ho rahi hai…';
+ try{
+  const corpus=await getSearchCorpus(),matches=corpus.filter(v=>normSearch(v.text).includes(query)).slice(0,100);
+  $('qsearchStatus').textContent=matches.length+' matches (pehle 100 dikhaye ja rahe hain).';
+  if(!matches.length){$('qsearchResults').append(node('p','ref','Is lafz ka match installed matn mein nahi mila.'));return;}
+  matches.forEach(v=>{
+   const card=node('article','verse');card.append(node('div','ref',v.source+' · '+SURAH_NAMES[v.sura-1]+' '+v.sura+':'+v.ayah));
+   card.append(node('div',v.source==='Arabic Uthmani'?'arabic':'translation',v.text));
+   const a=node('a','btn','Is ayat ko Quran reader mein kholein');a.href='quran.html?surah='+v.sura+'&ayah='+v.ayah;card.append(a);
+   $('qsearchResults').append(card);
+  });
+ }catch(e){$('qsearchStatus').textContent='Search data load nahi hui: '+e.message;}
+}
+$('qsearchBtn').addEventListener('click',searchQuran);
+$('qsearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchQuran();});
 $('load').addEventListener('click',loadSurah);
 $('surah').addEventListener('change',()=>$('ayah').value='');
 init();
