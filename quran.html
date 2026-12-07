@@ -241,8 +241,8 @@ async function loadSurah(){
   $('result').append(card);
  });
  if(localTranslation)$('result').append(node('p','ref','Tarjuma: '+(edition==='ur.kanzuliman'?'Imam Ahmad Raza Khan — Kanz-ul-Iman':'Maulana Abul A\'la Maududi — Tafheem-ul-Quran')+' · Tanzil Project · non-commercial use · text unchanged.'));
- if(edition==='ur.jalandhry'&&jalandhryVerses)$('result').append(node('p','ref','Tarjuma: Fateh Muhammad Jalandhry · Tanzil Project · local copy · text unchanged.'));\n if(edition==='ur.junagarhi'&&localTranslation)$('result').append(node('p','ref','Tarjuma: Muhammad Junagarhi · Tanzil Project · non-commercial use · text unchanged.'));
- if(translation)$('result').append(node('p','ref','Tarjuma: Muhammad Junagarhi · QuranEnc.com · Version 1.1.3 · Text and footnotes unchanged.'));
+ if(edition==='ur.jalandhry'&&jalandhryVerses)$('result').append(node('p','ref','Tarjuma: Fateh Muhammad Jalandhry · Tanzil Project · local copy · text unchanged.'));
+ if(edition==='ur.junagarhi'&&localTranslation)$('result').append(node('p','ref','Tarjuma: Muhammad Junagarhi · Tanzil Project · non-commercial use · text unchanged.'));
  $('status').textContent=(localTranslation?'Arabic aur selected Urdu tarjuma load ho gaya. ':edition==='ur.jalandhry'&&jalandhryVerses?'Arabic aur Jalandhry tarjuma load ho gaya. ':'Sirf Arabic local data se load hua. ')+(ayah?'Ayat '+ayah+'.':'');
  history.replaceState(null,'','?surah='+n+(ayah?'&ayah='+ayah:''));
 }
