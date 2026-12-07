@@ -9,8 +9,8 @@
       "url": "https://tanzil.net/",
       "license": "Creative Commons Attribution 3.0; verbatim copies only; text must not be changed",
       "requiredAttribution": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. Source: https://tanzil.net/ . This text may not be modified. See https://tanzil.net/docs/Text_License",
-      "status": "terms-verified; exact official download and record-count validation still required",
-      "notes": "Do not alter the Arabic text. Preserve the complete copyright notice in the data file and link to Tanzil."
+      "status": "installed-locally; 6,236 non-empty ayah lines validated; Tanzil Uthmani v1.1; embedded notice retained; mirror SHA-256 ac0724796cbbda0f4801470fbbd11d0f3c5802067bae0493466d0128b0c667af",
+      "notes": "Verbatim file stored at data/quran/arabic-uthmani-v1.1.txt. Do not modify it. SHA-256 from source mirror manifest: ac0724796cbbda0f4801470fbbd11d0f3c5802067bae0493466d0128b0c667af. Tanzil remains the underlying publisher; the mirror is only a transport copy."
     },
     {
       "id": "hadeethenc-urdu",
