@@ -1,14 +1,7 @@
-name: Sync local Hadith database
+name: Import Hadith data after source permission is confirmed
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "20 2 1 * *"
-  push:
-    paths:
-      - "scripts/build_hadith_database.py"
-      - "scripts/import_ahlesunnatpak_bukhari_pdfs.py"
-      - ".github/workflows/sync-hadith-database.yml"
 
 permissions:
   contents: write
@@ -29,7 +22,7 @@ jobs:
           tesseract --list-langs
       - name: Build Arabic and Urdu local editions
         run: python3 scripts/build_hadith_database.py data/hadith
-      - name: OCR all six authorized AhleSunnatPak Urdu Bukhari volumes and detect hadith number candidates
+      - name: OCR only source-authorized AhleSunnatPak Urdu Bukhari volumes and detect hadith number candidates
         run: python3 scripts/import_ahlesunnatpak_bukhari_pdfs.py data/hadith
       - name: Validate database integrity
         run: python3 scripts/validate_hadith_database.py data/hadith
