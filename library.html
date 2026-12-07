@@ -50,7 +50,7 @@ const tafsirs=[
 ["Tafsir-e-Naeemi","Exact edition and publisher verification pending."],
 ["Tafsir al-Jalalayn","Exact Urdu edition and redistribution permission pending."],
 ["Ahsan-ul-Bayan","Exact edition and publisher verification pending."],
-["Hafiz Muhammad Saeed (MML)","Exact title, full Quran coverage and publisher/source still unverified."]
+["Hafiz Muhammad Saeed (MML)","Verified Dar-ul-Andlus works: Taleem-ul-Quran 6-volume set (listed coverage through Surah Taha), Tafseer Surah Yusuf and Tafseer Surah at-Taubah; not a verified complete 114-surah tafsir.","https://www.darulandlus.pk/products/taleem-ul-quran-6-volume-set-arabic-text-with-urdu-translation-tafseer"]
 ];
 function cards(id,items,extra){document.getElementById(id).innerHTML=items.map(v=>'<article class="item"><h3>'+v[0]+'</h3><p class="muted">'+(v[1]||extra)+'</p><span class="badge">'+(v[3]==="installed"?"Installed locally · 6,236 ayat":(v[2]?(id==="translations"?"Official source linked · local copy pending":"Online collection linked · local copy pending"):"Full text: verification pending"))+'</span>'+(v[2]?'<p><a href="'+v[2]+'" target="_blank" rel="noopener">Online reference kholein ↗</a></p>':'')+'</article>').join('');}
 cards("translations",translations.map(x=>[x[0],x[1],x[2],x[3]]),"Redistribution permission and exact edition not confirmed.");
