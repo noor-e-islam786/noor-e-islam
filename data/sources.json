@@ -43,6 +43,23 @@
       "license": "Must be checked per work, publisher and edition",
       "status": "redistribution rights not confirmed",
       "notes": "Ibn Kathir, Tafheem-ul-Quran, Maariful Quran, Tafsir Usmani, Tadabbur-e-Quran, Bayan-ul-Quran, Tafsir-e-Naeemi, Jalalayn, Ahsan-ul-Bayan and Hafiz Muhammad Saeed (MML) must be verified individually."
+    },
+    {
+      "id": "quranenc-urdu-junagarhi",
+      "title": "QuranEnc — Muhammad Junagarhi Urdu translation",
+      "url": "https://quranenc.com/ur/browse/urdu_junagarhi",
+      "license": "Publisher permits downloading and republication subject to conditions: exact unchanged content, QuranEnc.com source credit, edition/version, transcript information retained, updates followed, no inappropriate advertising",
+      "status": "online-reader-enabled; QuranEnc v1.1.3; local offline bundle not yet installed",
+      "requiredAttribution": "Muhammad Junagarhi Urdu translation, QuranEnc.com, version 1.1.3. Preserve source transcript and footnotes unchanged.",
+      "notes": "The Quran reader requests a surah from the official QuranEnc API and caches the unmodified response in browser localStorage. If online fetch fails, Arabic remains available locally and the official publisher page is linked."
+    },
+    {
+      "id": "tanzil-urdu-translations",
+      "title": "Tanzil Project Urdu translations",
+      "url": "https://tanzil.net/trans/",
+      "license": "Non-commercial use only; preserve exact text and credit translator and Tanzil; do not modify",
+      "status": "official catalogue linked; no offline translation copies imported",
+      "notes": "Catalogue includes editions such as Kanz-ul-Iman, Fateh Muhammad Jalandhry and Abul A'la Maududi. Each edition remains subject to Tanzil's non-commercial terms and attribution."
     }
   ]
 }
