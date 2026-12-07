@@ -52,6 +52,15 @@
 <button id="bookSearchBtn" type="button">مقامی ڈیٹابیس میں تلاش کریں</button>
 <p id="bookSearchStatus" role="status" aria-live="polite">ڈیٹابیس کا اشاریہ لوڈ ہو رہا ہے…</p><div id="bookSearchResults"></div>
 </section>
+<section style="padding:18px;background:#fff8e8;border:1px solid #ead8a8;border-radius:14px;margin:16px 0">
+<h2>اہلِ سنت پاک — صحیح بخاری اردو PDF متن</h2>
+<p>یہ الگ اصل ماخذ کا صفحہ وار متن ہے۔ تلاش میں جلد اور صفحہ کا حوالہ ملے گا؛ اسے ابھی حدیث نمبر کے ساتھ مکمل طور پر align یا علمی طور پر verify شدہ نہ سمجھیں۔</p>
+<label for="aspQuery">اردو عبارت تلاش کریں</label>
+<input id="aspQuery" type="search" placeholder="مثلاً ایمان، نماز، نیت" style="display:block;width:100%;padding:12px;margin:8px 0">
+<button id="aspSearchBtn" type="button">PDF متن میں تلاش</button>
+<p id="aspStatus" role="status" aria-live="polite">مقامی PDF extraction فائل کی دستیابی چیک ہو رہی ہے…</p>
+<div id="aspResults"></div>
+</section>
 <section style="padding:18px;border:1px solid #ddd;border-radius:14px">
 <h2>نو مشہور حدیث مجموعوں کے اصل مطالعہ روابط</h2>
 <p>یہ نو کتابوں کے اصل مطالعے کے بیرونی روابط ہیں۔ ان میں سے سات مجموعوں کا مقامی عربی و دستیاب اردو ڈیٹابیس اوپر تلاش کیا جا سکتا ہے؛ مسند احمد اور سنن دارمی فی الحال صرف بیرونی مطالعے کے روابط ہیں۔</p>
@@ -193,6 +202,34 @@ if(openBox) openCollections.forEach(([ar,en,count,id])=>{
  const a=document.createElement('a');a.href='https://github.com/Jaguar16/open-hadith-data';a.target='_blank';a.rel='noopener';a.textContent='ماخذ اور ڈاؤن لوڈ ↗';a.style.display='block';a.style.marginTop='8px';card.append(a);openBox.append(card);
 });
 
+let aspPagesPromise=null;
+async function loadAhleSunnatPages(){
+ if(!aspPagesPromise) aspPagesPromise=fetch('data/hadith/ahlesunnatpak-bukhari-pages.jsonl',{cache:'no-cache'}).then(async r=>{
+  if(!r.ok) throw new Error('PDF extraction file not published yet ('+r.status+')');
+  const raw=await r.text();
+  return raw.split(/\\r?\\n/).filter(Boolean).map(line=>JSON.parse(line));
+ });
+ return aspPagesPromise;
+}
+async function searchAhleSunnatPages(){
+ const q=$('aspQuery').value.trim();
+ if(!q){$('aspStatus').textContent='تلاش کے لیے اردو لفظ لکھیں۔';return;}
+ $('aspStatus').textContent='اہلِ سنت پاک کے PDF متن میں تلاش جاری ہے…';
+ $('aspResults').replaceChildren();
+ try{
+  const pages=await loadAhleSunnatPages(),needle=normHadith(q);
+  const hits=pages.filter(x=>normHadith(x.text).includes(needle)).slice(0,30);
+  hits.forEach(x=>{
+   const card=document.createElement('article');card.style.cssText='padding:12px;margin:10px 0;background:white;border:1px solid #e7d9b5;border-radius:10px';
+   const meta=document.createElement('strong');meta.textContent='جلد '+x.volume+' · صفحہ '+x.page;card.append(meta);
+   const p=document.createElement('p');p.dir='rtl';p.lang='ur';p.style.cssText='text-align:right;line-height:2;font-size:1.05rem';p.textContent=x.text;card.append(p);
+   $('aspResults').append(card);
+  });
+  $('aspStatus').textContent=hits.length?hits.length+' صفحاتی نتائج دکھائے گئے۔':'اس عبارت کا کوئی نتیجہ نہیں ملا۔';
+ }catch(e){$('aspStatus').textContent='PDF متن ابھی ویب سائٹ پر دستیاب نہیں: '+e.message+'۔ امپورٹ workflow مکمل ہونے کے بعد یہاں تلاش ممکن ہوگی۔';}
+}
+$('aspSearchBtn').addEventListener('click',searchAhleSunnatPages);
+$('aspQuery').addEventListener('keydown',e=>{if(e.key==='Enter')searchAhleSunnatPages();});
 loadCategories();
 loadLocalManifest();
 </script>
