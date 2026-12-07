@@ -2,8 +2,15 @@
   "source": "AhleSunnatPak",
   "source_url": "https://www.ahlesunnatpak.com/",
   "checked_on": "2026-12-08",
-  "notice": "Catalogue links only. No third-party PDF text is copied or redistributed. Verify publisher permissions, edition, translator, numbering and OCR accuracy before local full-text ingestion.",
+  "permission_note": "The site administrator's republication permission is reported by the site owner in this project conversation; written confirmation and exact scope should be retained with the project records.",
+  "ingestion_status": "PDF source URLs catalogued; PDF download and text extraction not yet completed or verified.",
+  "notice": "Do not mark a volume as locally imported until the original PDF is downloaded, its edition/translator identified, text extracted, OCR manually validated, and hadith numbering matched to the Arabic source.",
   "online_searchable_pages": [
+    {
+      "id": "bukhari",
+      "title": "Sahih al-Bukhari",
+      "url": "https://ahlesunnatpak.com/hadith/bukhari"
+    },
     {
       "id": "muslim",
       "title": "Sahih Muslim",
@@ -37,6 +44,10 @@
   ],
   "pdf_catalogues": [
     {
+      "title": "Sahih al-Bukhari Urdu PDF catalogue",
+      "url": "https://www.ahlesunnatpak.com/research-paper/download-pdf/bukhari"
+    },
+    {
       "title": "General Hadith books PDF catalogue",
       "url": "https://ahlesunnatpak.com/research-paper/download-pdf/others"
     },
@@ -47,6 +58,56 @@
     {
       "title": "Jami Tirmidhi PDF volumes",
       "url": "https://ahlesunnatpak.com/research-paper/download-pdf/tirmazi"
+    }
+  ],
+  "volumes": [
+    {
+      "collection": "bukhari",
+      "language": "ur",
+      "volume": 1,
+      "title": "Sahih al-Bukhari Urdu Jild 1",
+      "url": "https://www.ahlesunnatpak.com/uploads/books/Saheh%20Al-Bukhari/urdu/Sahi-Bukhari-Jilad-1.pdf",
+      "status": "source_link_catalogued_not_imported"
+    },
+    {
+      "collection": "bukhari",
+      "language": "ur",
+      "volume": 2,
+      "title": "Sahih al-Bukhari Urdu Jild 2",
+      "url": "https://www.ahlesunnatpak.com/uploads/books/Saheh%20Al-Bukhari/urdu/Sahi-Bukhari-Jilad-2.pdf",
+      "status": "source_link_catalogued_not_imported"
+    },
+    {
+      "collection": "bukhari",
+      "language": "ur",
+      "volume": 3,
+      "title": "Sahih al-Bukhari Urdu Jild 3",
+      "url": "https://www.ahlesunnatpak.com/uploads/books/Saheh%20Al-Bukhari/urdu/Sahi-Bukhari-Jilad-3.pdf",
+      "status": "source_link_catalogued_not_imported"
+    },
+    {
+      "collection": "bukhari",
+      "language": "ur",
+      "volume": 4,
+      "title": "Sahih al-Bukhari Urdu Jild 4",
+      "url": "https://www.ahlesunnatpak.com/uploads/books/Saheh%20Al-Bukhari/urdu/Sahi-Bukhari-Jilad-4.pdf",
+      "status": "source_link_catalogued_not_imported"
+    },
+    {
+      "collection": "bukhari",
+      "language": "ur",
+      "volume": 5,
+      "title": "Sahih al-Bukhari Urdu Jild 5",
+      "url": "https://www.ahlesunnatpak.com/uploads/books/Saheh%20Al-Bukhari/urdu/Sahi-Bukhari-Jilad-5.pdf",
+      "status": "source_link_catalogued_not_imported"
+    },
+    {
+      "collection": "bukhari",
+      "language": "ur",
+      "volume": 6,
+      "title": "Sahih al-Bukhari Urdu Jild 6",
+      "url": "https://www.ahlesunnatpak.com/uploads/books/Saheh%20Al-Bukhari/urdu/Sahi-Bukhari-Jilad-6.pdf",
+      "status": "source_link_catalogued_not_imported"
     }
   ],
   "additional_titles": [
