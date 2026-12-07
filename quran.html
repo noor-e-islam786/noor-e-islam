@@ -175,8 +175,7 @@ async function init(){
   const response=await fetch('data/quran/arabic-uthmani-v1.1.txt');
   if(!response.ok)throw new Error('Local Quran data unavailable');
   const raw=await response.text();
-  quranLines=raw.split(/\r?
-/).filter(line=>line && !line.startsWith('#'));
+  quranLines=raw.split(/\r?\n/).filter(line=>line && !line.startsWith('#'));
   if(quranLines.length!==6236)throw new Error('Quran data integrity check failed');
   $('surah').replaceChildren(...SURAH_NAMES.map((name,i)=>{const o=node('option','',(i+1)+' — '+name+' ('+AYAH_COUNTS[i]+' ayat)');o.value=i+1;return o;}));
   $('status').textContent='Arabic Quran mukammal local file se tayyar hai — 114 Surah, 6,236 ayat.';
