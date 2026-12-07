@@ -1,16 +1,17 @@
 {
   "schemaVersion": "1.0",
-  "status": "catalog-foundation-only",
-  "note": "This is a plan/catalog, not a claim that book texts have been installed.",
+  "status": "arabic-quran-installed; requested-translation-hadith-tafsir-texts-pending-permission-and-source-verification",
+  "note": "Arabic Uthmani Quran text is now installed locally as Tanzil v1.1 and validated at 6,236 ayah lines across 114 surahs. The requested Urdu translations, nine classical Hadith collections and Tafsir works remain pending because edition-specific redistribution rights and source/metadata verification are not yet complete.",
   "quran": {
     "arabic": {
       "name": "Quran Arabic Uthmani",
       "surahs": 114,
       "ayahs": 6236,
-      "status": "source-and-license-identified; import pending",
+      "status": "installed-locally; 114-surahs; 6236-ayah-lines-validated; verbatim Tanzil Uthmani v1.1; original embedded notice retained",
       "source": "Tanzil Project",
       "url": "https://tanzil.net",
-      "license": "CC BY 3.0; verbatim only; preserve notice and source link"
+      "license": "CC BY 3.0; verbatim only; preserve notice and source link",
+      "file": "quran/arabic-uthmani-v1.1.txt"
     },
     "urduTranslations": [
       {
