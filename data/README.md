@@ -18,6 +18,7 @@ This directory is the local-data foundation for the Quran, Hadith and Tafsir lib
 - `hadith/<collection>.json` — one file per Hadith collection, preserving source numbering and available sanad/grading metadata.
 - `tafsir/<work>.json` — one file per tafsir and verified edition.
 - `sources.json` — source and license register.
+- `../library.html` — public catalogue showing requested editions and whether their texts are actually installed.
 
 ## Initial sources
 - Tanzil Project Quran text: https://tanzil.net — must be copied verbatim with its copyright/license notice and source link.
