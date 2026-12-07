@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "status": "arabic-quran-installed; requested-translation-hadith-tafsir-texts-pending-permission-and-source-verification",
-  "note": "Arabic Uthmani Quran text is now installed locally as Tanzil v1.1 and validated at 6,236 ayah lines across 114 surahs. The requested Urdu translations, nine classical Hadith collections and Tafsir works remain pending because edition-specific redistribution rights and source/metadata verification are not yet complete.",
+  "status": "arabic-quran-and-four-urdu-translations-installed; remaining-requested-translations-hadith-tafsir-pending",
+  "note": "Arabic Uthmani Quran and four Urdu translations (Kanz-ul-Iman, Fateh Muhammad Jalandhry, Tafheem-ul-Quran/Maududi, Muhammad Junagarhi) are installed and structurally validated at 6,236 ayahs each. Aasan Tarjuma-e-Quran and Bayan-ul-Quran are source-linked but not locally bundled pending rights/edition confirmation. Nine Hadith collections and requested tafsir works are source-linked/catalogued; complete local text and hadith metadata remain pending.",
   "quran": {
     "arabic": {
       "name": "Quran Arabic Uthmani",
@@ -53,7 +53,8 @@
         "url": "https://tanzil.net/trans/",
         "file": "quran/translations/ur.junagarhi.txt"
       }
-    ]
+    ],
+    "status": "Arabic Uthmani + four Urdu editions installed; remaining requested editions source-linked or pending rights review"
   },
   "hadithCollections": [
     {
