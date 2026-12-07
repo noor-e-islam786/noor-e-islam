@@ -47,7 +47,7 @@
 <label for="bookScope">Kitab</label>
 <select id="bookScope" style="padding:10px;margin:8px 0;width:100%">
 <option value="all">Tamam 9 kutub</option>
-<option value="bukhari">Sahih al-Bukhari</option><option value="muslim">Sahih Muslim</option><option value="abudawud">Sunan Abi Dawud</option><option value="tirmidhi">Jami at-Tirmidhi</option><option value="nasai">Sunan an-Nasa'i</option><option value="ibnmajah">Sunan Ibn Majah</option><option value="malik">Muwatta Imam Malik</option><option value="ahmad">Musnad Ahmad</option><option value="riyadussalihin">Riyad as-Salihin</option>
+<option value="bukhari">Sahih al-Bukhari</option><option value="muslim">Sahih Muslim</option><option value="abudawud">Sunan Abi Dawud</option><option value="tirmidhi">Jami at-Tirmidhi</option><option value="nasai">Sunan an-Nasa'i</option><option value="ibnmajah">Sunan Ibn Majah</option><option value="malik">Muwatta Imam Malik</option><option value="ahmad">Musnad Ahmad</option><option value="darimi">Sunan al-Darimi</option>
 </select>
 <button id="bookSearchBtn" type="button">Kitab mein search karein</button>
 <p id="bookSearchStatus" role="status" aria-live="polite"></p><div id="bookSearchResults" class="grid"></div>
@@ -120,10 +120,10 @@ $('load').addEventListener('click',()=>{page=1;loadList();});
 $('prev').addEventListener('click',()=>{if(page>1){page--;loadList();}});
 $('next').addEventListener('click',()=>{if(page<lastPage){page++;loadList();}});
 const books=[
-['Sahih al-Bukhari','https://sunnah.com/bukhari'],['Sahih Muslim','https://sunnah.com/muslim'],['Sunan Abi Dawud','https://sunnah.com/abudawud'],['Jami at-Tirmidhi','https://sunnah.com/tirmidhi'],["Sunan an-Nasa'i",'https://sunnah.com/nasai'],['Sunan Ibn Majah','https://sunnah.com/ibnmajah'],['Muwatta Imam Malik','https://sunnah.com/malik'],['Musnad Ahmad','https://sunnah.com/ahmad'],['Riyad as-Salihin','https://sunnah.com/riyadussalihin']];
+['Sahih al-Bukhari','https://sunnah.com/bukhari'],['Sahih Muslim','https://sunnah.com/muslim'],['Sunan Abi Dawud','https://sunnah.com/abudawud'],['Jami at-Tirmidhi','https://sunnah.com/tirmidhi'],["Sunan an-Nasa'i",'https://sunnah.com/nasai'],['Sunan Ibn Majah','https://sunnah.com/ibnmajah'],['Muwatta Imam Malik','https://sunnah.com/malik'],['Musnad Ahmad','https://sunnah.com/ahmad'],['Sunan al-Darimi','https://sunnah.com/darimi']];
 books.forEach(([name,url])=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=name+' ↗';a.style.cssText='display:block;padding:12px;border:1px solid #ddd;border-radius:10px';$('books').append(a);});
 const bookIndex=[
- ['Sahih al-Bukhari','bukhari'],['Sahih Muslim','muslim'],['Sunan Abi Dawud','abudawud'],['Jami at-Tirmidhi','tirmidhi'],["Sunan an-Nasa'i",'nasai'],['Sunan Ibn Majah','ibnmajah'],['Muwatta Imam Malik','malik'],['Musnad Ahmad','ahmad'],['Riyad as-Salihin','riyadussalihin']
+ ['Sahih al-Bukhari','bukhari'],['Sahih Muslim','muslim'],['Sunan Abi Dawud','abudawud'],['Jami at-Tirmidhi','tirmidhi'],["Sunan an-Nasa'i",'nasai'],['Sunan Ibn Majah','ibnmajah'],['Muwatta Imam Malik','malik'],['Musnad Ahmad','ahmad'],['Sunan al-Darimi','darimi']
 ];
 function runBookSearch(){
  const term=$('bookQuery').value.trim(),scope=$('bookScope').value;
