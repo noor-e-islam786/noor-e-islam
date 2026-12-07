@@ -1,6 +1,6 @@
 # Noor-e-Islam Offline Library Data
 
-This directory contains the local-data foundation for the Quran, Hadith and Tafsir library. The Arabic Uthmani Quran (Tanzil v1.1) is now installed at `quran/arabic-uthmani-v1.1.txt`; 6,236 non-empty ayah lines across 114 surahs were validated. Its original notice is retained and the text is not modified.
+This directory contains the local-data foundation for the Quran, Hadith and Tafsir library. The Arabic Uthmani Quran (Tanzil v1.1) is installed at `quran/arabic-uthmani-v1.1.txt`; 6,236 non-empty ayah lines across 114 surahs were validated. Fateh Muhammad Jalandhry's Urdu translation is installed at `quran/translations/urd-jalandhry.json` with 6,236 verse records and Tanzil non-commercial attribution. Its original notice is retained and the text is not modified.
 
 ## Safety and accuracy rules
 - Never invent Quran text, translation wording, Hadith numbering, narrator chains, or grading.
@@ -25,4 +25,4 @@ This directory contains the local-data foundation for the Quran, Hadith and Tafs
 - Translation and tafsir texts require individual rights checks; availability online does not automatically grant redistribution rights.
 - Hadith text, numbering, sanad and grading must be tied to an identifiable printed/digital edition.
 
-Arabic Uthmani Quran: installed and count-checked (6,236 ayah lines / 114 surahs). No translation, Hadith collection or tafsir is marked complete until its full record count, edition, metadata and redistribution rights have been checked.
+Arabic Uthmani Quran: installed and count-checked (6,236 ayah lines / 114 surahs). Jalandhry Urdu translation: installed and count-checked (6,236 verse records), for non-commercial use with Tanzil attribution. Other requested translations, Hadith collections and tafsir are not marked complete until their full record count, edition, metadata and redistribution rights have been checked.
