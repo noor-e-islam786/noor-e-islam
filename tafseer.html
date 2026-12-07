@@ -64,7 +64,7 @@ const works=[
 ["Tafsir al-Jalalayn","Jalal al-Din al-Mahalli and Jalal al-Din al-Suyuti","Urdu edition and publisher rights pending.",null],
 ["Ahsan-ul-Bayan","Hafiz Salahuddin Yusuf","Exact digital edition and publisher rights pending.",null]
 ];
-document.getElementById('tafseer-list').innerHTML=works.map(w=>'<article class="card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p><p>'+w[2]+'</p>'+(w[3]?'<a href="'+w[3]+'" target="_blank" rel="noopener">Publisher / reading source ↗</a>:'<span>Full text: verification pending</span>')+'</article>').join('');
+document.getElementById('tafseer-list').innerHTML=works.map(w=>'<article class="card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p><p>'+w[2]+'</p>'+(w[3]?'<a href="'+w[3]+'" target="_blank" rel="noopener">Publisher / reading source ↗</a>':'<span>Full text: verification pending</span>')+'</article>').join('');
 </script>
 </body>
 </html>
