@@ -23,7 +23,7 @@
 <script>
 const translations=[
 ["Kanz-ul-Iman","Imam Ahmad Raza Khan — Tanzil Urdu translation catalogue","https://tanzil.net/trans/"],
-["Fateh Muhammad Jalandhari","Fateh Muhammad Jalandhari — Tanzil Urdu translation catalogue","https://tanzil.net/trans/"],
+["Fateh Muhammad Jalandhari","Fateh Muhammad Jalandhari — Tanzil Urdu translation, 6,236 ayat installed locally; non-commercial use and attribution apply","https://tanzil.net/trans/","installed"],
 ["Tafheem-ul-Quran","Maulana Abul A'la Maududi — Tanzil Urdu translation catalogue","https://tanzil.net/trans/"],
 ["Aasan Tarjuma-e-Quran","Mufti Muhammad Taqi Usmani — Jamiat Ulama-i-Hind source","https://jamiat.org.in/masters/Aasan_Tarjuma_Quran/"],
 ["Bayan-ul-Quran","Dr. Israr Ahmad — official Tanzeem-e-Islami books and audio","https://tanzeem.org/bayan-ul-quran-by-dr-israr-ahmad/"],
@@ -52,8 +52,8 @@ const tafsirs=[
 ["Ahsan-ul-Bayan","Exact edition and publisher verification pending."],
 ["Hafiz Muhammad Saeed (MML)","Exact title, full Quran coverage and publisher/source still unverified."]
 ];
-function cards(id,items,extra){document.getElementById(id).innerHTML=items.map(v=>'<article class="item"><h3>'+v[0]+'</h3><p class="muted">'+(v[1]||extra)+'</p><span class="badge">'+(v[2]?(id==="translations"?"Official source linked · local copy pending":"Online collection linked · local copy pending"):"Full text: verification pending")+'</span>'+(v[2]?'<p><a href="'+v[2]+'" target="_blank" rel="noopener">Online reference kholein ↗</a></p>':'')+'</article>').join('');}
-cards("translations",translations.map(x=>[x[0],x[1],x[2]]),"Redistribution permission and exact edition not confirmed.");
+function cards(id,items,extra){document.getElementById(id).innerHTML=items.map(v=>'<article class="item"><h3>'+v[0]+'</h3><p class="muted">'+(v[1]||extra)+'</p><span class="badge">'+(v[3]==="installed"?"Installed locally · 6,236 ayat":(v[2]?(id==="translations"?"Official source linked · local copy pending":"Online collection linked · local copy pending"):"Full text: verification pending"))+'</span>'+(v[2]?'<p><a href="'+v[2]+'" target="_blank" rel="noopener">Online reference kholein ↗</a></p>':'')+'</article>').join('');}
+cards("translations",translations.map(x=>[x[0],x[1],x[2],x[3]]),"Redistribution permission and exact edition not confirmed.");
 cards("hadith",collections.map(x=>[x[0],"Arabic/Urdu edition, numbering, narrator and grading source pending.",x[1]]),"");
 cards("tafsir",tafsirs.map(x=>Array.isArray(x)?x:[x,"Exact edition, publisher and redistribution permission pending."]),"");
 </script></body></html>
