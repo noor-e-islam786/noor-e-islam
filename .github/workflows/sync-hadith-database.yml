@@ -21,6 +21,8 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build Arabic and Urdu local editions
         run: python3 scripts/build_hadith_database.py data/hadith
+      - name: Validate database integrity
+        run: python3 scripts/validate_hadith_database.py data/hadith
       - name: Commit database updates
         run: |
           if [ -n "$(git status --porcelain data/hadith)" ]; then
