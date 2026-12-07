@@ -60,6 +60,15 @@
       "license": "Non-commercial use only; preserve exact text and credit translator and Tanzil; do not modify",
       "status": "official catalogue linked; no offline translation copies imported",
       "notes": "Catalogue includes editions such as Kanz-ul-Iman, Fateh Muhammad Jalandhry and Abul A'la Maududi. Each edition remains subject to Tanzil's non-commercial terms and attribution."
+    },
+    {
+      "id": "tanzil-urdu-jalandhry",
+      "title": "Fateh Muhammad Jalandhry Urdu Quran translation",
+      "url": "https://tanzil.net/trans/",
+      "license": "Tanzil Urdu translation terms: non-commercial use only; do not modify; credit translator and Tanzil",
+      "status": "installed-locally; 6,236 verse records structurally validated",
+      "requiredAttribution": "Fateh Muhammad Jalandhry Urdu translation. Source: Tanzil Project (https://tanzil.net). Used unchanged for non-commercial educational reading.",
+      "notes": "JSON edition metadata identifies author Fateh Muhammad Jalandhry, source Tanzil, 6,236 ayah records. Text is stored at data/quran/translations/urd-jalandhry.json. Preserve text exactly and use only in a non-commercial site; remove or replace if the site's use becomes commercial."
     }
   ]
 }
