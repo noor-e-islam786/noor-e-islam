@@ -24,10 +24,20 @@
 const translations=[
 ["Kanz-ul-Iman","Imam Ahmad Raza Khan"],["Fateh Muhammad Jalandhari","Fateh Muhammad Jalandhari"],["Tafheem-ul-Quran","Maulana Abul A'la Maududi"],["Aasan Tarjuma-e-Quran","Mufti Muhammad Taqi Usmani"],["Bayan-ul-Quran","Dr. Israr Ahmad"],["Urdu Tarjuma","Muhammad Junagarhi"]
 ];
-const collections=["Sahih al-Bukhari","Sahih Muslim","Sunan Abi Dawud","Jami at-Tirmidhi","Sunan an-Nasa'i","Sunan Ibn Majah","Muwatta Imam Malik","Musnad Ahmad","Riyad as-Salihin"];
+const collections=[
+["Sahih al-Bukhari","https://sunnah.com/bukhari"],
+["Sahih Muslim","https://sunnah.com/muslim"],
+["Sunan Abi Dawud","https://sunnah.com/abudawud"],
+["Jami at-Tirmidhi","https://sunnah.com/tirmidhi"],
+["Sunan an-Nasa'i","https://sunnah.com/nasai"],
+["Sunan Ibn Majah","https://sunnah.com/ibnmajah"],
+["Muwatta Imam Malik","https://sunnah.com/malik"],
+["Musnad Ahmad","https://sunnah.com/ahmad"],
+["Riyad as-Salihin","https://sunnah.com/riyadussalihin"]
+];
 const tafsirs=["Tafsir Ibn Kathir","Tafheem-ul-Quran","Maariful Quran","Tafsir Usmani","Tadabbur-e-Quran","Bayan-ul-Quran","Tafsir-e-Naeemi","Tafsir al-Jalalayn","Ahsan-ul-Bayan","Hafiz Muhammad Saeed (MML) — work/coverage verification pending"];
-function cards(id,items,extra){document.getElementById(id).innerHTML=items.map((v)=>'<article class="item"><h3>'+v[0]+'</h3><p class="muted">'+(v[1]||extra)+'</p><span class="badge">Full text: verification pending</span></article>').join('');}
+function cards(id,items,extra){document.getElementById(id).innerHTML=items.map(v=>'<article class="item"><h3>'+v[0]+'</h3><p class="muted">'+(v[1]||extra)+'</p><span class="badge">Full text: verification pending</span>'+(v[2]?'<p><a href="'+v[2]+'" target="_blank" rel="noopener">Online reference kholein ↗</a></p>':'')+'</article>').join('');}
 cards("translations",translations,"Redistribution permission and exact edition not confirmed.");
-cards("hadith",collections.map(x=>[x,"Arabic/Urdu edition, numbering, narrator and grading source pending."]),"");
+cards("hadith",collections.map(x=>[x[0],"Arabic/Urdu edition, numbering, narrator and grading source pending.",x[1]]),"");
 cards("tafsir",tafsirs.map(x=>[x,"Exact edition, publisher and redistribution permission pending."]),"");
 </script></body></html>
