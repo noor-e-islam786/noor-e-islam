@@ -1,0 +1,68 @@
+{
+  "source": "AhleSunnatPak",
+  "source_url": "https://www.ahlesunnatpak.com/",
+  "checked_on": "2026-12-08",
+  "notice": "Catalogue links only. No third-party PDF text is copied or redistributed. Verify publisher permissions, edition, translator, numbering and OCR accuracy before local full-text ingestion.",
+  "online_searchable_pages": [
+    {
+      "id": "muslim",
+      "title": "Sahih Muslim",
+      "url": "https://ahlesunnatpak.com/hadith/muslim"
+    },
+    {
+      "id": "tirmidhi",
+      "title": "Jami Tirmidhi",
+      "url": "https://ahlesunnatpak.com/hadith/tirmazi"
+    },
+    {
+      "id": "abudawud",
+      "title": "Sunan Abu Dawood",
+      "url": "https://www.ahlesunnatpak.com/hadith/abu_dawood"
+    },
+    {
+      "id": "ibnmajah",
+      "title": "Sunan Ibn Majah",
+      "url": "https://ahlesunnatpak.com/hadith/ibn_e_maja"
+    },
+    {
+      "id": "mishkat",
+      "title": "Mishkat al-Masabih",
+      "url": "https://ahlesunnatpak.com/hadith/mishkat"
+    },
+    {
+      "id": "silsila-sahiha",
+      "title": "Al-Silsila al-Sahiha",
+      "url": "https://ahlesunnatpak.com/hadith/sahiha"
+    }
+  ],
+  "pdf_catalogues": [
+    {
+      "title": "General Hadith books PDF catalogue",
+      "url": "https://ahlesunnatpak.com/research-paper/download-pdf/others"
+    },
+    {
+      "title": "Sahih Muslim PDF volumes",
+      "url": "https://ahlesunnatpak.com/research-paper/download-pdf/muslim"
+    },
+    {
+      "title": "Jami Tirmidhi PDF volumes",
+      "url": "https://ahlesunnatpak.com/research-paper/download-pdf/tirmazi"
+    }
+  ],
+  "additional_titles": [
+    "Shama'il Tirmidhi",
+    "Adab al-Mufrad",
+    "Muwatta Imam Malik",
+    "Sunan al-Darimi",
+    "Dalail al-Nubuwwah",
+    "al-Lu'lu' wal-Marjan",
+    "Sunan al-Kubra al-Bayhaqi",
+    "Sunan al-Daraqutni",
+    "Shu'ab al-Iman",
+    "al-Mu'jam al-Awsat",
+    "Musnad Imam al-Shafi'i",
+    "Anwar al-Sahifa",
+    "Mawdu'at al-Kabir",
+    "Nahj al-Balagha"
+  ]
+}
