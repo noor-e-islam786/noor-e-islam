@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "lastReviewed": "2026-12-07",
+  "policy": "Only redistribute texts when the named source's published terms clearly permit it. Preserve wording, version, attribution and required notices exactly. Online availability alone is not permission.",
+  "sources": [
+    {
+      "id": "tanzil-quran-arabic",
+      "title": "Tanzil Project — Quran Arabic Uthmani",
+      "url": "https://tanzil.net/",
+      "license": "Creative Commons Attribution 3.0; verbatim copies only; text must not be changed",
+      "requiredAttribution": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. Source: https://tanzil.net/ . This text may not be modified. See https://tanzil.net/docs/Text_License",
+      "status": "terms-verified; exact official download and record-count validation still required",
+      "notes": "Do not alter the Arabic text. Preserve the complete copyright notice in the data file and link to Tanzil."
+    },
+    {
+      "id": "hadeethenc-urdu",
+      "title": "HadeethEnc — Urdu translated Hadith encyclopedia",
+      "url": "https://hadeethenc.com/ur/home",
+      "license": "Publisher terms allow republication subject to conditions; no modification, addition or deletion; cite HadeethEnc.com; include and preserve version; keep updated; no inappropriate ads",
+      "status": "terms-verified; official Urdu data package not yet imported",
+      "notes": "This is a selected encyclopedia, not the complete text of the nine requested classical Hadith collections. Do not relabel its own record IDs as Bukhari/Muslim/etc. numbers."
+    },
+    {
+      "id": "urdu-quran-translations",
+      "title": "Requested Urdu Quran translations",
+      "url": "https://tanzil.net/trans/",
+      "license": "Must be checked per translation edition and publisher",
+      "status": "redistribution rights not confirmed",
+      "notes": "Kanz-ul-Iman, Fateh Muhammad Jalandhari, Tafheem-ul-Quran, Aasan Tarjuma-e-Quran, Bayan-ul-Quran and Muhammad Junagarhi must not be bundled until edition-specific redistribution permission is established."
+    },
+    {
+      "id": "classical-hadith-collections",
+      "title": "Nine requested classical Hadith collections",
+      "url": "https://sunnah.com/",
+      "license": "Edition-specific Arabic and Urdu text rights must be confirmed",
+      "status": "redistribution rights and edition mapping not confirmed",
+      "notes": "Do not copy from third-party API mirrors merely because the repository software has an open-source license. Preserve source numbering, narrator, sanad and grader only when present in the chosen edition."
+    },
+    {
+      "id": "requested-tafsir",
+      "title": "Requested Quran tafsir works",
+      "url": "https://quranenc.com/",
+      "license": "Must be checked per work, publisher and edition",
+      "status": "redistribution rights not confirmed",
+      "notes": "Ibn Kathir, Tafheem-ul-Quran, Maariful Quran, Tafsir Usmani, Tadabbur-e-Quran, Bayan-ul-Quran, Tafsir-e-Naeemi, Jalalayn, Ahsan-ul-Bayan and Hafiz Muhammad Saeed (MML) must be verified individually."
+    }
+  ]
+}
