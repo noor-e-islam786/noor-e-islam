@@ -132,7 +132,7 @@ async function loadLocalManifest(){
   const r=await fetch('data/hadith/manifest.json',{cache:'no-cache'});
   if(!r.ok) throw new Error('manifest '+r.status);
   localManifest=await r.json();
-  $('bookSearchStatus').textContent='مقامی ڈیٹابیس: '+localManifest.total_records.toLocaleString()+' عربی روایات، '+localManifest.collections.length+' مجموعے۔';
+  $('bookSearchStatus').textContent='مقامی ڈیٹابیس: '+localManifest.total_records.toLocaleString()+' روایات؛ '+(localManifest.total_urdu_records||0).toLocaleString()+' اردو تراجم، '+localManifest.collections.length+' مجموعے۔';
  }catch(e){
   $('bookSearchStatus').textContent='مقامی ڈیٹابیس ابھی تیار نہیں۔ GitHub Actions میں “Sync open Arabic Hadith database” workflow چلنا ضروری ہے۔';
  }
@@ -156,13 +156,14 @@ async function runBookSearch(){
  for(const item of chosen){
   try{
    const data=await getLocalCollection(item);
-   const matches=data.records.filter(h=>[h.text_ar,h.matn_ar,h.isnad_ar,h.narrator,h.reference,h.number,h.grade_ar].some(v=>normHadith(v).includes(needle)));
+   const matches=data.records.filter(h=>[h.text_ar,h.text_ur,h.matn_ar,h.isnad_ar,h.narrator,h.reference,h.number,h.grade_ar].some(v=>normHadith(v).includes(needle)));
    if(!matches.length) continue;
    const heading=document.createElement('h3');heading.textContent=(item.name_ar||item.name_en)+' — '+matches.length+' نتائج';$('bookSearchResults').append(heading);
    for(const h of matches.slice(0,Math.max(0,max-found))){
     const card=document.createElement('article');card.style.cssText='padding:14px;margin:10px 0;background:white;border:1px solid #d7e6dc;border-radius:10px';
     const meta=document.createElement('p');meta.textContent='حدیث نمبر: '+(h.number||'—')+' · '+(h.reference||'');card.append(meta);
     const ar=document.createElement('p');ar.dir='rtl';ar.style.cssText='font-size:1.25rem;line-height:2.2;text-align:right';ar.textContent=h.text_ar;card.append(ar);
+    if(h.text_ur){const urLabel=document.createElement('strong');urLabel.textContent='اردو ترجمہ (مترجم کا نام ماخذ میں درج نہیں):';card.append(urLabel);const ur=document.createElement('p');ur.dir='rtl';ur.lang='ur';ur.style.cssText='font-size:1.05rem;line-height:2;text-align:right';ur.textContent=h.text_ur;card.append(ur);}
     if(h.narrator){const n=document.createElement('p');n.textContent='راوی: '+h.narrator;card.append(n);}
     if(h.grade_ar){const g=document.createElement('p');g.textContent='درجہ (ماخذ کے مطابق): '+h.grade_ar;card.append(g);}
     if(h.source_url){const a=document.createElement('a');a.href=h.source_url;a.target='_blank';a.rel='noopener';a.textContent='اصل ماخذ ↗';card.append(a);}
