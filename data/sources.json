@@ -1,109 +1,22 @@
 {
   "schemaVersion": "1.0",
-  "lastReviewed": "2026-12-07",
-  "policy": "Only redistribute texts when the named source's published terms clearly permit it. Preserve wording, version, attribution and required notices exactly. Online availability alone is not permission.",
+  "policy": "Retain only complete local Quran files with source attribution and applicable license notices. Do not redistribute texts beyond their terms.",
   "sources": [
     {
       "id": "tanzil-quran-arabic",
       "title": "Tanzil Project — Quran Arabic Uthmani",
       "url": "https://tanzil.net/",
       "license": "Creative Commons Attribution 3.0; verbatim copies only; text must not be changed",
-      "requiredAttribution": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. Source: https://tanzil.net/ . This text may not be modified. See https://tanzil.net/docs/Text_License",
-      "status": "installed-locally; 6,236 non-empty ayah lines validated; Tanzil Uthmani v1.1; embedded notice retained; mirror SHA-256 ac0724796cbbda0f4801470fbbd11d0f3c5802067bae0493466d0128b0c667af",
-      "notes": "Verbatim file stored at data/quran/arabic-uthmani-v1.1.txt. Do not modify it. SHA-256 from source mirror manifest: ac0724796cbbda0f4801470fbbd11d0f3c5802067bae0493466d0128b0c667af. Tanzil remains the underlying publisher; the mirror is only a transport copy."
-    },
-    {
-      "id": "hadeethenc-urdu",
-      "title": "HadeethEnc — Urdu translated Hadith encyclopedia",
-      "url": "https://hadeethenc.com/ur/home",
-      "license": "Publisher terms allow republication subject to conditions; no modification, addition or deletion; cite HadeethEnc.com; include and preserve version; keep updated; no inappropriate ads",
-      "status": "terms-verified; live topic API browser implemented; classical nine-book corpus not included",
-      "notes": "This is a selected encyclopedia, not the complete text of the nine requested classical Hadith collections. Do not relabel its own record IDs as Bukhari/Muslim/etc. numbers."
-    },
-    {
-      "id": "urdu-quran-translations",
-      "title": "Requested Urdu Quran translations",
-      "url": "https://tanzil.net/trans/",
-      "license": "Must be checked per translation edition and publisher",
-      "status": "redistribution rights not confirmed",
-      "notes": "Kanz-ul-Iman, Fateh Muhammad Jalandhari, Tafheem-ul-Quran, Aasan Tarjuma-e-Quran, Bayan-ul-Quran and Muhammad Junagarhi must not be bundled until edition-specific redistribution permission is established."
-    },
-    {
-      "id": "classical-hadith-collections",
-      "title": "Nine requested classical Hadith collections",
-      "url": "https://sunnah.com/",
-      "license": "Edition-specific Arabic and Urdu text rights must be confirmed",
-      "status": "nine-collection external search interface implemented; edition-specific redistribution rights and local corpus not confirmed",
-      "notes": "Do not copy from third-party API mirrors merely because the repository software has an open-source license. Preserve source numbering, narrator, sanad and grader only when present in the chosen edition. The site now generates separate external search links for each of the nine named collections; search results are hosted externally and depend on search-engine indexing. This is not a bundled full-text database."
-    },
-    {
-      "id": "requested-tafsir",
-      "title": "Requested Quran tafsir works",
-      "url": "https://quranenc.com/",
-      "license": "Must be checked per work, publisher and edition",
-      "status": "catalogue and cross-source external search implemented; full-text redistribution rights remain unconfirmed",
-      "notes": "Ibn Kathir, Tafheem-ul-Quran, Maariful Quran, Tafsir Usmani, Tadabbur-e-Quran, Bayan-ul-Quran, Tafsir-e-Naeemi, Jalalayn, Ahsan-ul-Bayan and Hafiz Muhammad Saeed (MML) must be verified individually. The site offers keyword/ayah-reference external searches by tafsir title; no unlicensed tafsir text is copied or represented as a local corpus."
-    },
-    {
-      "id": "quranenc-urdu-junagarhi",
-      "title": "QuranEnc — Muhammad Junagarhi Urdu translation",
-      "url": "https://quranenc.com/ur/browse/urdu_junagarhi",
-      "license": "Publisher permits downloading and republication subject to conditions: exact unchanged content, QuranEnc.com source credit, edition/version, transcript information retained, updates followed, no inappropriate advertising",
-      "status": "official QuranEnc publisher page linked; local Tanzil Urdu edition installed separately",
-      "requiredAttribution": "Muhammad Junagarhi Urdu translation, QuranEnc.com, version 1.1.3. Preserve source transcript and footnotes unchanged.",
-      "notes": "The live reader now uses the local Tanzil Urdu Junagarhi file at data/quran/translations/ur.junagarhi.txt. QuranEnc remains an official online source with its own revised v1.1.3 edition and separate republication conditions; it is not the local file currently displayed."
+      "status": "installed locally; 6,236 ayah lines and 114 surahs structurally validated",
+      "requiredAttribution": "Tanzil Quran Text (Uthmani, Version 1.1). Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. Source: https://tanzil.net/"
     },
     {
       "id": "tanzil-urdu-translations",
-      "title": "Tanzil Project Urdu translations",
+      "title": "Tanzil Urdu Quran translations",
       "url": "https://tanzil.net/trans/",
-      "license": "Non-commercial use only; preserve exact text and credit translator and Tanzil; do not modify",
-      "status": "official catalogue linked; no offline translation copies imported",
-      "notes": "Catalogue includes editions such as Kanz-ul-Iman, Fateh Muhammad Jalandhry and Abul A'la Maududi. Each edition remains subject to Tanzil's non-commercial terms and attribution."
-    },
-    {
-      "id": "tanzil-urdu-jalandhry",
-      "title": "Fateh Muhammad Jalandhry Urdu Quran translation",
-      "url": "https://tanzil.net/trans/",
-      "license": "Tanzil Urdu translation terms: non-commercial use only; do not modify; credit translator and Tanzil",
-      "status": "installed-locally; 6,236 verse records structurally validated",
-      "requiredAttribution": "Fateh Muhammad Jalandhry Urdu translation. Source: Tanzil Project (https://tanzil.net). Used unchanged for non-commercial educational reading.",
-      "notes": "JSON edition metadata identifies author Fateh Muhammad Jalandhry, source Tanzil, 6,236 ayah records. Text is stored at data/quran/translations/urd-jalandhry.json. Preserve text exactly and use only in a non-commercial site; remove or replace if the site's use becomes commercial."
-    },
-    {
-      "id": "tanzil-urdu-kanzuliman",
-      "title": "Kanz-ul-Iman — Imam Ahmad Raza Khan",
-      "url": "https://tanzil.net/trans/",
-      "license": "Tanzil Urdu translation terms: non-commercial use only; do not modify; credit translator and Tanzil",
-      "status": "installed-locally; 6,236 verse records structurally validated",
-      "requiredAttribution": "Imam Ahmad Raza Khan Urdu translation. Source: Tanzil Project (https://tanzil.net). Used unchanged for non-commercial educational reading.",
-      "notes": "Raw verse text stored unchanged at data/quran/translations/ur.kanzuliman.txt. Non-commercial educational use only; preserve attribution and remove if site use becomes commercial."
-    },
-    {
-      "id": "tanzil-urdu-maududi",
-      "title": "Tafheem-ul-Quran — Abul A'la Maududi",
-      "url": "https://tanzil.net/trans/",
-      "license": "Tanzil Urdu translation terms: non-commercial use only; do not modify; credit translator and Tanzil",
-      "status": "installed-locally; 6,236 verse records structurally validated",
-      "requiredAttribution": "Abul A'la Maududi Urdu translation. Source: Tanzil Project (https://tanzil.net). Used unchanged for non-commercial educational reading.",
-      "notes": "Raw verse text stored unchanged at data/quran/translations/ur.maududi.txt. Non-commercial educational use only; preserve attribution and remove if site use becomes commercial."
-    },
-    {
-      "id": "tanzil-urdu-junagarhi",
-      "title": "Muhammad Junagarhi Urdu Quran translation",
-      "url": "https://tanzil.net/trans/",
-      "license": "Tanzil Urdu translation terms: non-commercial use only; do not modify; credit translator and Tanzil",
-      "status": "installed-locally; 6,236 verse records structurally validated",
-      "requiredAttribution": "Muhammad Junagarhi Urdu translation. Source: Tanzil Project (https://tanzil.net). Used unchanged for non-commercial educational reading.",
-      "notes": "Raw verse text stored unchanged at data/quran/translations/ur.junagarhi.txt. Non-commercial educational use only; preserve attribution and remove if site use becomes commercial."
-    },
-    {
-      "id": "darul-andlus-hafiz-muhammad-saeed",
-      "title": "Dar-ul-Andlus publisher catalogue — Hafiz Muhammad Saeed",
-      "url": "https://www.darulandlus.pk/collections/hafiz-muhammad-saeed",
-      "license": "Publisher listing verifies bibliographic details only; digital reproduction permission not established",
-      "status": "publisher catalogue records checked; online links listed; full texts not copied",
-      "notes": "Dar-ul-Andlus catalogue confirms Taleem-ul-Quran six-volume set with volume coverage: 1 Al-Fatihah–Al-Baqarah; 2 Aal-e-Imran–An-Nisa; 3 Al-Ma'idah–Al-An'am; 4 Al-A'raf–At-Taubah; 5 Yunus–Al-Hijr; 6 An-Nahl–Ta-Ha. Also Tafseer Surah Yousaf (330 pages) and Asaan Bamuhavra Tajuma Quran (a separate translation, not tafsir). Full digital text not copied; redistribution permission not established."
+      "license": "Non-commercial use only; preserve exact text and attribution; verify each edition's terms",
+      "status": "four local translation files retained; each has 6,236 verse records structurally counted",
+      "notes": "Structural counts do not certify word-for-word accuracy. Preserve source text unchanged and retain attribution."
     }
   ]
-}
+}\n
