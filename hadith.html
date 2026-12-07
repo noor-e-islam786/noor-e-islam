@@ -25,34 +25,23 @@
 </head>
 <body>
 <main class="wrap">
-<section class="hero">
-<h1>Hadith in Urdu – Sihah Sitta ka Mutala</h1>
-<p>Noor-e-Islam par Hadith ka mutala Urdu, Arabic aur English zabanon mein karein. Apni zaroorat ke mutabiq kitab, Hadith number, alfaaz ya hawalay se riwayat talash karne ke liye neeche Hadith reader kholein.</p>
-<a class="open" href="#hadith-reader">Hadith Reader Kholein</a>
-</section>
-<section class="panel">
-<h2>Nau mashhoor Hadith collections</h2>
-<ul>
-<li>Sahih al-Bukhari</li><li>Sahih Muslim</li><li>Sunan Abi Dawood</li><li>Jami at-Tirmidhi</li><li>Sunan an-Nasa'i</li><li>Sunan Ibn Majah</li><li>Muwatta Imam Malik</li><li>Musnad Ahmad</li><li>Riyaz-us-Saliheen</li>
-</ul>
-<p class="muted">Yeh nau kutub catalogue mein shamil hain; iska matlab yeh nahi ke tamam nau ke mukammal matn is reader mein installed hain. Hadith ki numbering aur tarjuma mukhtalif nuskho ya editions mein farq ho sakte hain. Deeni masail mein amal se pehle mustanad alim se tasdeeq karein.</p>
-</section>
-<section class="panel">
-<h2>Hadith kaise talash karein?</h2>
-<p>Reader mein Urdu, Arabic ya English select karein. Phir kitab ke zariye, Hadith number, kisi lafz, ya hawalay ke zariye search karein. Riwayat parhne ke baad us ka kitab aur number zaroor note karein.</p>
-</section>
-<section class="panel">
-<h2>Noor-e-Islam ke mazeed mutala ke safhay</h2>
-<nav class="links"><a href="library.html">Islamic Library</a><a href="quran.html">Quran Urdu Tarjuma</a><a href="tafseer.html">Tafseer-ul-Quran</a><a href="dua.html">Masnoon Duain</a><a href="tilawat.html">Quran Tilawat</a><a href="asma.html">Asma-ul-Husna</a><a href="index.html">Home</a></nav>
-</section>
-<section class="panel" id="hadith-reader">
-<h2>Online Hadith Reader</h2>
-<p>Interactive Hadith reader neeche load hota hai. Agar reader kholne ke liye sign in zaroori ho to app mein apne account se login karein.</p>
-<iframe id="appFrame" title="Noor-e-Islam Hadith Reader" src="index.html"></iframe>
-</section>
+<section class="hero"><h1>📚 Hadith Library — Noor-e-Islam</h1><p>Nau requested Hadith collections ke verified online reading sources</p><nav class="links"><a href="./">Home</a><a href="quran.html">Quran</a><a href="library.html">Islamic Library</a><a href="tafseer.html">Tafseer</a></nav></section>
+<section class="panel"><h2>Hadith collections</h2><p class="muted">Neeche collection ke source pages diye gaye hain. Arabic/English text, numbering aur grading publisher ki edition ke mutabiq dekhein. Urdu tarjuma har collection mein available hona zaroori nahi. Hum kisi sanad, narrator ya grade ko source se verify kiye baghair khud se add nahi karte.</p><div id="books" class="grid"></div></section>
+<section class="panel"><h2>Hadith metadata ke bare mein</h2><p>Hadith number kitab aur edition ke mutabiq farq ho sakta hai. Grade sirf usi muhaqqiq ke naam ke sath dikhana chahiye jis ne grade diya ho. Sanad ko original source se hi lena chahiye. Is page par abhi unverified sanad ya grades publish nahi kiye ja rahe.</p><p><a href="https://hadeethenc.com/ur/home" target="_blank" rel="noopener">HadeethEnc — Urdu hadith, explanations and source references ↗</a></p></section>
 </main>
 <script>
-(() => {const frame=document.getElementById('appFrame');let timer;function showFeature(){try{const doc=frame.contentDocument;if(!doc)return;const main=doc.getElementById('mainContent');if(!main||getComputedStyle(main).display==='none')return;const host=main.querySelector('.max-w-4xl'),feature=doc.getElementById('hadith');if(!host||!feature)return;Array.from(host.children).forEach(child=>child.style.display=child===feature?'block':'none');feature.classList.add('active');feature.style.margin='0 auto';feature.style.maxWidth='760px';if(timer)clearInterval(timer)}catch(_){}}frame.addEventListener('load',()=>{showFeature();timer=setInterval(showFeature,400)})})();
+const books=[
+["Sahih al-Bukhari","https://sunnah.com/bukhari"],
+["Sahih Muslim","https://sunnah.com/muslim"],
+["Sunan Abi Dawud","https://sunnah.com/abudawud"],
+["Jami at-Tirmidhi","https://sunnah.com/tirmidhi"],
+["Sunan an-Nasa'i","https://sunnah.com/nasai"],
+["Sunan Ibn Majah","https://sunnah.com/ibnmajah"],
+["Muwatta Imam Malik","https://sunnah.com/malik"],
+["Musnad Ahmad","https://sunnah.com/ahmad"],
+["Riyad as-Salihin","https://sunnah.com/riyadussalihin"]
+];
+document.getElementById('books').innerHTML=books.map(b=>'<article class="panel"><h3>'+b[0]+'</h3><a class="open" href="'+b[1]+'" target="_blank" rel="noopener">Original collection kholein ↗</a><p class="muted">Publisher: Sunnah.com. Check exact edition and grading notes on source.</p></article>').join('');
 </script>
 </body>
 </html>
