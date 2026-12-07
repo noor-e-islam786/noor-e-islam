@@ -1,20 +1,41 @@
-NOOR-E-ISLAM — SEO UPDATE NOTES
+NOOR-E-ISLAM — SEO AND PUBLIC ACCESS AUDIT
+Audit date: 2026-12-08
 
-Files updated:
-- Fixed malformed duplicate title markup in index.html (the sitemap XML had accidentally been placed inside a title tag).
-- Added unique title, meta description, canonical, robots and social-sharing metadata to HTML pages.
-- Added robots.txt and expanded sitemap.xml.
-- Thin iframe wrapper pages are set to noindex,follow for now. They load index.html inside an iframe and do not expose their feature content as independent crawlable HTML.
-- Sitemap includes the homepage and the three standalone pages that contain actual public page content: Asma-ul-Husna, Tafheem-ul-Quran, and Tilawat.
+CURRENT REPOSITORY STATUS
+- Homepage is publicly readable; current index.html contains no login/password gate.
+- Standalone public reading pages include Quran, Hadith, Tafseer, Islamic Library and Tilawat, alongside supporting topic pages.
+- Primary public pages have page-specific titles, descriptions and canonical URLs.
+- robots.txt allows crawling and points to sitemap.xml.
+- sitemap.xml lists the public HTML pages; the Google verification file is intentionally excluded.
+- Latest known GitHub Pages deployment for commit faeb4f0f79face231bd87ce967776f28a5b5844d completed successfully.
+- Hadith reader supports Arabic/Urdu phrase search and exact collection-number lookup against seven local collections.
+- AhleSunnatPak Bukhari PDF extraction is searchable by phrase and volume/page reference; it is not fully aligned to hadith numbers or scholarly-verified.
+- Quran reader includes Arabic Uthmani text and four local Urdu editions. Complete verse-by-verse correctness still requires automated and human sample checks.
 
-IMPORTANT LIMITATION / NEXT REQUIRED DEVELOPMENT:
-The main application homepage currently places a full-screen login gate over the site and sets #mainContent to display:none until login. Most feature pages are iframe wrappers around index.html and their feature content is also hidden until login. Search engines may therefore not be able to crawl/index the actual Quran, Hadith, Dua and other feature content. Metadata alone cannot solve this. For meaningful rankings, the next development step is to create publicly accessible, server-rendered/static HTML content pages (without requiring login) for each topic, while keeping login for personal/account features. Do not remove authentication blindly; first separate public reading pages from account-only/admin features.
+LOCAL CONTENT INVENTORY
+- Hadith manifest: Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasai, Ibn Majah and Muwatta Malik — 36,185 records, 33,467 with Urdu text. Upstream translator attribution is incomplete; retain this disclosure.
+- Musnad Ahmad and Sunan al-Darimi are catalogue/external references only, not locally installed collections.
+- Four Urdu Quran editions are present: Kanz-ul-Iman, Fateh Muhammad Jalandhry, Tafheem-ul-Quran / Maududi and Muhammad Junagarhi.
+- Hafiz Muhammad Saeed (MML) Taleem-ul-Quran is listed in the publisher catalogue; full text is not locally installed.
 
-Google Search Console:
-1. Deploy/commit these files to the existing GitHub Pages repository.
-2. In Search Console, verify the exact property https://noor-e-islam786.github.io/noor-e-islam/
-3. Submit sitemap.xml.
-4. Use URL Inspection on the homepage and the three public pages and request indexing.
-5. Recheck Page indexing reports after Google recrawls.
+COPYRIGHT AND ACCURACY
+- Do not copy/host copyrighted tafsir or Hadith translations until edition-specific redistribution permission is confirmed. A download button alone is not permission.
+- Preserve original Hadith numbering, source edition, narrator and grading metadata. Never invent missing values.
+- Tanzil Quran text/editions retain their source attribution and applicable non-commercial conditions.
+- PDF extracted text must be proofread against the source scan before presenting it as a verified hadith record.
 
-No ranking or indexing position is guaranteed. Google chooses what to index and rank. Keep page content accurate, original, useful, and accessible without login.
+GOOGLE SEARCH CONSOLE — OWNER ACTION REQUIRED
+1. Open the verified property https://noor-e-islam786.github.io/noor-e-islam/
+2. Submit https://noor-e-islam786.github.io/noor-e-islam/sitemap.xml
+3. Inspect the homepage, Quran, Hadith, Tafseer and Library URLs.
+4. Review Page Indexing and Sitemaps reports after Google recrawls.
+The site owner must complete authenticated Search Console actions. Sitemap submission/indexing must not be claimed unless confirmed in Search Console.
+
+REMAINING QA
+- Browser-test all search modes on mobile and desktop, including Arabic-Indic and Persian-Indic Hadith digits.
+- Validate every local Quran translation has exactly 6,236 verse records and correct surah/ayah references.
+- Verify representative Hadith numbers against the selected source edition in all seven local collections.
+- Complete mobile navigation, broken-link, browser-console and service-worker cache tests.
+- Obtain written reuse permission or use openly licensed/public-domain editions for remaining requested texts.
+
+Google chooses what it indexes and how pages rank. No indexing date or ranking position is guaranteed.
