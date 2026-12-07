@@ -17,7 +17,9 @@
       {
         "name": "Kanz-ul-Iman",
         "translator": "Imam Ahmad Raza Khan",
-        "status": "permission/license verification pending"
+        "status": "installed locally; 6,236 verse records validated; Tanzil source; non-commercial use only; attribution required",
+        "file": "quran/translations/ur.kanzuliman.txt",
+        "source": "Tanzil Project"
       },
       {
         "name": "Fateh Muhammad Jalandhari",
@@ -29,7 +31,9 @@
       {
         "name": "Tafheem-ul-Quran",
         "translator": "Abul A'la Maududi",
-        "status": "permission/license verification pending"
+        "status": "installed locally; 6,236 verse records validated; Tanzil source; non-commercial use only; attribution required",
+        "file": "quran/translations/ur.maududi.txt",
+        "source": "Tanzil Project"
       },
       {
         "name": "Aasan Tarjuma-e-Quran",
