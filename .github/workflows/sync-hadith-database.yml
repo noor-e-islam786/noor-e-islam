@@ -1,0 +1,37 @@
+name: Sync open Arabic Hadith database
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 2 1 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download pinned open dataset
+        run: |
+          curl -L --fail --retry 3 \
+            https://github.com/Jaguar16/open-hadith-data/releases/download/v1.1.0/collections-json.zip \
+            -o /tmp/collections-json.zip
+          mkdir -p /tmp/hadith-source
+          unzip -q /tmp/collections-json.zip -d /tmp/hadith-source
+      - name: Build Arabic-only local collection files
+        run: python3 scripts/build_hadith_database.py /tmp/hadith-source data/hadith
+      - name: Commit database updates
+        run: |
+          if [ -n "$(git status --porcelain data/hadith)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/hadith
+            git commit -m "Add/update local Arabic hadith database"
+            git push
+          else
+            echo "Hadith database is already up to date."
+          fi
