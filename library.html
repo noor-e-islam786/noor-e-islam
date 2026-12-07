@@ -22,7 +22,12 @@
 </main>
 <script>
 const translations=[
-["Kanz-ul-Iman","Imam Ahmad Raza Khan"],["Fateh Muhammad Jalandhari","Fateh Muhammad Jalandhari"],["Tafheem-ul-Quran","Maulana Abul A'la Maududi"],["Aasan Tarjuma-e-Quran","Mufti Muhammad Taqi Usmani"],["Bayan-ul-Quran","Dr. Israr Ahmad"],["Urdu Tarjuma","Muhammad Junagarhi"]
+["Kanz-ul-Iman","Imam Ahmad Raza Khan — Tanzil Urdu translation catalogue","https://tanzil.net/trans/"],
+["Fateh Muhammad Jalandhari","Fateh Muhammad Jalandhari — Tanzil Urdu translation catalogue","https://tanzil.net/trans/"],
+["Tafheem-ul-Quran","Maulana Abul A'la Maududi — Tanzil Urdu translation catalogue","https://tanzil.net/trans/"],
+["Aasan Tarjuma-e-Quran","Mufti Muhammad Taqi Usmani — Jamiat Ulama-i-Hind source","https://jamiat.org.in/masters/Aasan_Tarjuma_Quran/"],
+["Bayan-ul-Quran","Dr. Israr Ahmad — official Tanzeem-e-Islami books and audio","https://tanzeem.org/bayan-ul-quran-by-dr-israr-ahmad/"],
+["Muhammad Junagarhi","QuranEnc.com, version 1.1.3; republishing requires unchanged text, source/version credit and no inappropriate ads","https://quranenc.com/ur/browse/urdu_junagarhi"]
 ];
 const collections=[
 ["Sahih al-Bukhari","https://sunnah.com/bukhari"],
@@ -35,9 +40,20 @@ const collections=[
 ["Musnad Ahmad","https://sunnah.com/ahmad"],
 ["Riyad as-Salihin","https://sunnah.com/riyadussalihin"]
 ];
-const tafsirs=["Tafsir Ibn Kathir","Tafheem-ul-Quran","Maariful Quran","Tafsir Usmani","Tadabbur-e-Quran","Bayan-ul-Quran","Tafsir-e-Naeemi","Tafsir al-Jalalayn","Ahsan-ul-Bayan","Hafiz Muhammad Saeed (MML) — work/coverage verification pending"];
+const tafsirs=[
+["Tafsir Ibn Kathir","Urdu edition / publisher and reuse rights pending; no local text copied."],
+["Tafheem-ul-Quran","Maulana Abul A'la Maududi — online reference library","https://lib.tafheemulquran.uk/"],
+["Maariful Quran","Mufti Muhammad Shafi — Maktaba Maariful Quran catalogue","https://onlineshariah.com/public/"],
+["Tafsir Usmani","Exact Urdu edition and redistribution permission pending."],
+["Tadabbur-e-Quran","Exact edition and publisher verification pending."],
+["Bayan-ul-Quran","Dr. Israr Ahmad — official Tanzeem-e-Islami reading/download page","https://tanzeem.org/bayan-ul-quran-by-dr-israr-ahmad/"],
+["Tafsir-e-Naeemi","Exact edition and publisher verification pending."],
+["Tafsir al-Jalalayn","Exact Urdu edition and redistribution permission pending."],
+["Ahsan-ul-Bayan","Exact edition and publisher verification pending."],
+["Hafiz Muhammad Saeed (MML)","Exact title, full Quran coverage and publisher/source still unverified."]
+];
 function cards(id,items,extra){document.getElementById(id).innerHTML=items.map(v=>'<article class="item"><h3>'+v[0]+'</h3><p class="muted">'+(v[1]||extra)+'</p><span class="badge">Full text: verification pending</span>'+(v[2]?'<p><a href="'+v[2]+'" target="_blank" rel="noopener">Online reference kholein ↗</a></p>':'')+'</article>').join('');}
-cards("translations",translations,"Redistribution permission and exact edition not confirmed.");
+cards("translations",translations.map(x=>[x[0],x[1],x[2]]),"Redistribution permission and exact edition not confirmed.");
 cards("hadith",collections.map(x=>[x[0],"Arabic/Urdu edition, numbering, narrator and grading source pending.",x[1]]),"");
-cards("tafsir",tafsirs.map(x=>[x,"Exact edition, publisher and redistribution permission pending."]),"");
+cards("tafsir",tafsirs.map(x=>Array.isArray(x)?x:[x,"Exact edition, publisher and redistribution permission pending."]),"");
 </script></body></html>
