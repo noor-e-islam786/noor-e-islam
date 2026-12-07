@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "status": "arabic-quran-and-four-urdu-translations-installed; remaining-requested-translations-hadith-tafsir-pending",
-  "note": "Arabic Uthmani Quran and four Urdu translations (Kanz-ul-Iman, Fateh Muhammad Jalandhry, Tafheem-ul-Quran/Maududi, Muhammad Junagarhi) are installed and structurally validated at 6,236 ayahs each. Aasan Tarjuma-e-Quran and Bayan-ul-Quran are source-linked but not locally bundled pending rights/edition confirmation. Nine Hadith collections and requested tafsir works are source-linked/catalogued; complete local text and hadith metadata remain pending.",
+  "note": "Arabic Uthmani Quran and four Urdu translations (Kanz-ul-Iman, Fateh Muhammad Jalandhry, Tafheem-ul-Quran/Maududi, Muhammad Junagarhi) are installed and structurally validated at 6,236 ayahs each. Aasan Tarjuma-e-Quran and Bayan-ul-Quran are source-linked but not locally bundled pending rights/edition confirmation. Nine Hadith collections and requested tafsir works are source-linked/catalogued; complete local text and hadith metadata remain pending. Hafiz Muhammad Saeed (MML): publisher-catalogued Taleem-ul-Quran 6-volume set (Al-Fatihah–Ta-Ha), separately listed volumes 1, 3, 4, 5, 6, Tafseer Surah Yusuf, Tafseer Surah At-Taubah, and the separate Asaan Bamuhavra Tajuma Quran translation are catalogued with source links; no full copyrighted text bundled.",
   "quran": {
     "arabic": {
       "name": "Quran Arabic Uthmani",
@@ -250,7 +250,63 @@
     }
   ],
   "additionalTafsir": {
-    "name": "Tafsir works attributed to Hafiz Muhammad Saeed (MML)",
-    "status": "exact work and available scope not yet verified; do not represent as complete Quran tafsir"
+    "name": "Hafiz Muhammad Saeed (MML) — publisher-catalogued Quran works",
+    "author": "Professor Hafiz Muhammad Saeed",
+    "publisher": "Dar-ul-Andlus",
+    "status": "publisher catalogue records verified; digital redistribution permission not established; no full copyrighted text bundled",
+    "works": [
+      {
+        "title": "Taleem-ul-Quran 6-volume set",
+        "type": "translation-and-tafsir",
+        "coverage": "Surah Al-Fatihah through Surah Ta-Ha",
+        "url": "https://www.darulandlus.pk/products/taleem-ul-quran-6-volume-set-arabic-text-with-urdu-translation-tafseer"
+      },
+      {
+        "title": "Taleem-ul-Quran Volume 1",
+        "type": "tafsir",
+        "url": "https://www.darulandlus.pk/products/taleem-ul-quran-volume-1"
+      },
+      {
+        "title": "Taleem-ul-Quran Volume 3",
+        "type": "tafsir",
+        "coverage": "Surah Al-Ma'idah and Surah Al-An'am",
+        "url": "https://www.darulandlus.pk/products/taleem-ul-quran-volume-3"
+      },
+      {
+        "title": "Taleem-ul-Quran Volume 4",
+        "type": "tafsir",
+        "coverage": "Surah Al-A'raf through Surah At-Taubah",
+        "url": "https://www.darulandlus.pk/products/taleem-ul-quran-volume-4"
+      },
+      {
+        "title": "Taleem-ul-Quran Volume 5",
+        "type": "tafsir",
+        "coverage": "Surah Yunus through Surah Al-Hijr",
+        "url": "https://www.darulandlus.pk/products/taleem-ul-quran-volume-5"
+      },
+      {
+        "title": "Taleem-ul-Quran Volume 6",
+        "type": "tafsir",
+        "coverage": "Surah An-Nahl through Surah Ta-Ha",
+        "url": "https://www.darulandlus.pk/products/taleem-ul-quran-volume-6"
+      },
+      {
+        "title": "Tafseer Surah Yusuf",
+        "type": "tafsir",
+        "language": "Urdu",
+        "pages": 330,
+        "url": "https://www.darulandlus.pk/products/tafseer-surah-yousaf"
+      },
+      {
+        "title": "Tafseer Surah At-Taubah",
+        "type": "tafsir",
+        "url": "https://www.hdhmak.com/library/?library_publisher=%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D8%A7%D9%86%D8%AF%D9%84%D8%B3%D8%8C+%D9%84%D8%A7%D9%87%D9%88%D8%B1&library_topic=%D8%AA%D9%81%D8%B3%D9%8A%D8%B1+%D9%82%D8%B1%D8%A2%D9%86%D9%90+%D9%83%D8%B1%D9%8A%D9%85"
+      },
+      {
+        "title": "Asaan Bamuhavra Tajuma Quran",
+        "type": "translation-not-tafsir",
+        "url": "https://www.darulandlus.pk/products/asaan-bamuhavra-tajuma-quran-h-m-saeed"
+      }
+    ]
   }
 }
