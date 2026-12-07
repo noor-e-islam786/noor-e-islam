@@ -49,6 +49,13 @@
 <option value="all">تمام دستیاب مجموعے</option>
 <option value="bukhari">صحیح البخاری</option><option value="muslim">صحیح مسلم</option><option value="abudawud">سنن ابی داؤد</option><option value="tirmidhi">جامع الترمذی</option><option value="nasai">سنن النسائی</option><option value="ibnmajah">سنن ابن ماجہ</option><option value="malik">موطا امام مالک</option>
 </select>
+<div style="margin:12px 0;padding:14px;background:#fff;border:1px solid #b9ddc8;border-radius:12px">
+<strong>براہِ راست حدیث نمبر سے تلاش</strong>
+<p style="margin:4px 0 8px">کتاب منتخب کریں، حدیث نمبر لکھیں، اور اسی نمبر کی روایت حاصل کریں۔ اردو اور عربی ہندسے دونوں قابلِ قبول ہیں۔</p>
+<label for="exactHadithNumber">حدیث نمبر</label>
+<input id="exactHadithNumber" type="text" inputmode="numeric" placeholder="مثلاً 1 یا ١" style="display:block;width:100%;padding:12px;margin:6px 0">
+<button id="exactHadithLookup" type="button">حدیث نمبر سے نکالیں</button>
+</div>
 <button id="bookSearchBtn" type="button">مقامی ڈیٹابیس میں تلاش کریں</button>
 <p id="bookSearchStatus" role="status" aria-live="polite">ڈیٹابیس کا اشاریہ لوڈ ہو رہا ہے…</p><div id="bookSearchResults"></div>
 </section>
@@ -158,6 +165,14 @@ async function getLocalCollection(item){
  const data=await r.json();localCache.set(item.id,data);return data;
 }
 function normHadith(s){return String(s??'').normalize('NFKC').replace(/[ًٌٍَُِّْـٰٖٓٗ]/g,'').toLowerCase().trim();}
+function normalizeHadithNumber(s){
+ return String(s??'').replace(/[٠-٩۰-۹]/g,ch=>{
+  const a='٠١٢٣٤٥٦٧٨٩',u='۰۱۲۳۴۵۶۷۸۹';
+  if(a.includes(ch)) return String(a.indexOf(ch));
+  return String(u.indexOf(ch));
+ }).replace(/[^0-9]/g,'').replace(/^0+(?=\\d)/,'');
+}
+
 async function runBookSearch(){
  const term=$('bookQuery').value.trim(),scope=$('bookScope').value;
  if(!term){$('bookSearchStatus').textContent='تلاش کے لیے لفظ یا حدیث نمبر لکھیں۔';return;}
@@ -170,7 +185,7 @@ async function runBookSearch(){
  for(const item of chosen){
   try{
    const data=await getLocalCollection(item);
-   const matches=data.records.filter(h=>[h.text_ar,h.text_ur,h.matn_ar,h.isnad_ar,h.narrator,h.reference,h.number,h.grade_ar].some(v=>normHadith(v).includes(needle)));
+   const numericNeedle=normalizeHadithNumber(term);\n   const matches=/^[0-9٠-٩۰-۹]+$/.test(term)?data.records.filter(h=>normalizeHadithNumber(h.number)===numericNeedle):data.records.filter(h=>[h.text_ar,h.text_ur,h.matn_ar,h.isnad_ar,h.narrator,h.reference,h.number,h.grade_ar].some(v=>normHadith(v).includes(needle)));
    if(!matches.length) continue;
    const heading=document.createElement('h3');heading.textContent=(item.name_ar||item.name_en)+' — '+matches.length+' نتائج';$('bookSearchResults').append(heading);
    for(const h of matches.slice(0,Math.max(0,max-found))){
@@ -188,6 +203,13 @@ async function runBookSearch(){
  }
  $('bookSearchStatus').textContent=found?found+' نتائج دکھائے گئے۔ زیادہ نتائج کے لیے تلاش کو مخصوص کتاب تک محدود کریں۔':'اس مقامی عربی ڈیٹابیس میں کوئی نتیجہ نہیں ملا۔';
 }
+$('exactHadithLookup').addEventListener('click',()=>{
+ const n=$('exactHadithNumber').value.trim();
+ if(!n){$('bookSearchStatus').textContent='براہِ کرم حدیث نمبر لکھیں۔';return;}
+ $('bookQuery').value=n;
+ runBookSearch();
+});
+$('exactHadithNumber').addEventListener('keydown',e=>{if(e.key==='Enter')$('exactHadithLookup').click();});
 $('bookSearchBtn').addEventListener('click',runBookSearch);
 $('bookQuery').addEventListener('keydown',e=>{if(e.key==='Enter')runBookSearch();});
 
