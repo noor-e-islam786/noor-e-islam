@@ -40,17 +40,17 @@
 <div style="display:flex;gap:12px;align-items:center;margin-top:12px"><button id="prev" disabled>پچھلا صفحہ</button><span id="pages"></span><button id="next" disabled>اگلا صفحہ</button></div>
 </section>
 <section style="padding:18px;background:#eef8f1;border:1px solid #cde8d6;border-radius:14px;margin:16px 0">
-<h2>🔎 Nau Hadith Kutub mein search</h2>
-<p>Yahan se aap apne lafz, riwayat number ya jumlay ko Sunnah.com par har kitab mein alag ya tamam kutub mein dhoondh sakte hain. Search external index par khulti hai; yeh abhi local downloaded mukammal database nahi hai.</p>
-<label for="bookQuery">Lafz, jumla ya Hadith number</label>
-<input id="bookQuery" type="search" placeholder="مثلاً إنما الأعمال، 1، نماز">
-<label for="bookScope">Kitab</label>
+<h2>🔎 مقامی حدیث ڈیٹابیس — عربی متن</h2>
+<p>اس حصے میں منتخب حدیث مجموعوں کا عربی متن اسی ویب سائٹ کے ڈیٹا فولڈر سے تلاش ہوگا۔ پہلی بار مطلوبہ مجموعے لوڈ ہونے میں وقت لگ سکتا ہے۔ اردو ترجمہ اس ڈیٹاسیٹ میں شامل نہیں؛ انگریزی ترجمے کے حقوق الگ ہونے کی وجہ سے شامل نہیں کیے گئے۔</p>
+<label for="bookQuery">عربی لفظ، راوی، حوالہ یا حدیث نمبر</label>
+<input id="bookQuery" type="search" placeholder="مثلاً الصلاة، 1" style="display:block;width:100%;padding:12px;margin:8px 0">
+<label for="bookScope">حدیث کی کتاب</label>
 <select id="bookScope" style="padding:10px;margin:8px 0;width:100%">
-<option value="all">Tamam 9 kutub</option>
-<option value="bukhari">Sahih al-Bukhari</option><option value="muslim">Sahih Muslim</option><option value="abudawud">Sunan Abi Dawud</option><option value="tirmidhi">Jami at-Tirmidhi</option><option value="nasai">Sunan an-Nasa'i</option><option value="ibnmajah">Sunan Ibn Majah</option><option value="malik">Muwatta Imam Malik</option><option value="ahmad">Musnad Ahmad</option><option value="darimi">Sunan al-Darimi</option>
+<option value="all">تمام دستیاب مجموعے</option>
+<option value="bukhari">صحیح البخاری</option><option value="muslim">صحیح مسلم</option><option value="abudawud">سنن ابی داؤد</option><option value="tirmidhi">جامع الترمذی</option><option value="nasai">سنن النسائی</option><option value="ibnmajah">سنن ابن ماجہ</option><option value="malik">موطا امام مالک</option><option value="ahmad">مسند احمد</option><option value="darimi">سنن الدارمی</option>
 </select>
-<button id="bookSearchBtn" type="button">Kitab mein search karein</button>
-<p id="bookSearchStatus" role="status" aria-live="polite"></p><div id="bookSearchResults" class="grid"></div>
+<button id="bookSearchBtn" type="button">مقامی ڈیٹابیس میں تلاش کریں</button>
+<p id="bookSearchStatus" role="status" aria-live="polite">ڈیٹابیس کا اشاریہ لوڈ ہو رہا ہے…</p><div id="bookSearchResults"></div>
 </section>
 <section style="padding:18px;border:1px solid #ddd;border-radius:14px">
 <h2>Nau mashhoor Hadith collections — original sources</h2>
@@ -125,23 +125,58 @@ books.forEach(([name,url])=>{const a=document.createElement('a');a.href=url;a.ta
 const bookIndex=[
  ['Sahih al-Bukhari','bukhari'],['Sahih Muslim','muslim'],['Sunan Abi Dawud','abudawud'],['Jami at-Tirmidhi','tirmidhi'],["Sunan an-Nasa'i",'nasai'],['Sunan Ibn Majah','ibnmajah'],['Muwatta Imam Malik','malik'],['Musnad Ahmad','ahmad'],['Sunan al-Darimi','darimi']
 ];
-function runBookSearch(){
+let localManifest=null;
+const localCache=new Map();
+async function loadLocalManifest(){
+ try{
+  const r=await fetch('data/hadith/manifest.json',{cache:'no-cache'});
+  if(!r.ok) throw new Error('manifest '+r.status);
+  localManifest=await r.json();
+  $('bookSearchStatus').textContent='مقامی ڈیٹابیس: '+localManifest.total_records.toLocaleString()+' عربی روایات، '+localManifest.collections.length+' مجموعے۔';
+ }catch(e){
+  $('bookSearchStatus').textContent='مقامی ڈیٹابیس ابھی تیار نہیں۔ GitHub Actions میں “Sync open Arabic Hadith database” workflow چلنا ضروری ہے۔';
+ }
+}
+async function getLocalCollection(item){
+ if(localCache.has(item.id)) return localCache.get(item.id);
+ const r=await fetch('data/hadith/'+item.file);
+ if(!r.ok) throw new Error(item.name_en+' load failed ('+r.status+')');
+ const data=await r.json();localCache.set(item.id,data);return data;
+}
+function normHadith(s){return String(s??'').normalize('NFKC').replace(/[ًٌٍَُِّْـٰٖٓٗ]/g,'').toLowerCase().trim();}
+async function runBookSearch(){
  const term=$('bookQuery').value.trim(),scope=$('bookScope').value;
- if(!term){$('bookSearchStatus').textContent='Pehle lafz ya Hadith number likhein.';return;}
- const chosen=scope==='all'?bookIndex:bookIndex.filter(b=>b[1]===scope);
+ if(!term){$('bookSearchStatus').textContent='تلاش کے لیے لفظ یا حدیث نمبر لکھیں۔';return;}
+ if(!localManifest) await loadLocalManifest();
+ if(!localManifest){return;}
+ const chosen=scope==='all'?localManifest.collections:localManifest.collections.filter(x=>x.id===scope);
  $('bookSearchResults').replaceChildren();
- chosen.forEach(([name,slug])=>{
-  const card=document.createElement('article');card.style.cssText='padding:12px;background:white;border:1px solid #d7e6dc;border-radius:10px';
-  const h=document.createElement('h3');h.textContent=name;card.append(h);
-  const a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent('site:sunnah.com/'+slug+' '+term);a.target='_blank';a.rel='noopener';a.textContent='Is kitab mein natayij dekhein ↗';a.style.cssText='display:inline-block;padding:9px 12px;background:#08734b;color:white;border-radius:8px;text-decoration:none';card.append(a);
-  $('bookSearchResults').append(card);
- });
- $('bookSearchStatus').textContent=chosen.length+' kitab ke external search links tayyar hain. Natayij Sunnah.com par available aur search-engine indexing par munhasir hain.';
+ $('bookSearchStatus').textContent='مقامی فائلوں میں تلاش جاری ہے…';
+ const needle=normHadith(term);let found=0;const max=100;
+ for(const item of chosen){
+  try{
+   const data=await getLocalCollection(item);
+   const matches=data.records.filter(h=>[h.text_ar,h.matn_ar,h.isnad_ar,h.narrator,h.reference,h.number,h.grade_ar].some(v=>normHadith(v).includes(needle)));
+   if(!matches.length) continue;
+   const heading=document.createElement('h3');heading.textContent=(item.name_ar||item.name_en)+' — '+matches.length+' نتائج';$('bookSearchResults').append(heading);
+   for(const h of matches.slice(0,Math.max(0,max-found))){
+    const card=document.createElement('article');card.style.cssText='padding:14px;margin:10px 0;background:white;border:1px solid #d7e6dc;border-radius:10px';
+    const meta=document.createElement('p');meta.textContent='حدیث نمبر: '+(h.number||'—')+' · '+(h.reference||'');card.append(meta);
+    const ar=document.createElement('p');ar.dir='rtl';ar.style.cssText='font-size:1.25rem;line-height:2.2;text-align:right';ar.textContent=h.text_ar;card.append(ar);
+    if(h.narrator){const n=document.createElement('p');n.textContent='راوی: '+h.narrator;card.append(n);}
+    if(h.grade_ar){const g=document.createElement('p');g.textContent='درجہ (ماخذ کے مطابق): '+h.grade_ar;card.append(g);}
+    if(h.source_url){const a=document.createElement('a');a.href=h.source_url;a.target='_blank';a.rel='noopener';a.textContent='اصل ماخذ ↗';card.append(a);}
+    $('bookSearchResults').append(card);found++;if(found>=max)break;
+   }
+  }catch(e){console.warn(e);}
+  if(found>=max)break;
+ }
+ $('bookSearchStatus').textContent=found?found+' نتائج دکھائے گئے۔ زیادہ نتائج کے لیے تلاش کو مخصوص کتاب تک محدود کریں۔':'اس مقامی عربی ڈیٹابیس میں کوئی نتیجہ نہیں ملا۔';
 }
 $('bookSearchBtn').addEventListener('click',runBookSearch);
 $('bookQuery').addEventListener('keydown',e=>{if(e.key==='Enter')runBookSearch();});
 
-loadCategories();
+loadCategories();\nloadLocalManifest();
 </script>
 </body>
 </html>
