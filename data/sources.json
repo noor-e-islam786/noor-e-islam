@@ -17,7 +17,7 @@
       "title": "HadeethEnc — Urdu translated Hadith encyclopedia",
       "url": "https://hadeethenc.com/ur/home",
       "license": "Publisher terms allow republication subject to conditions; no modification, addition or deletion; cite HadeethEnc.com; include and preserve version; keep updated; no inappropriate ads",
-      "status": "terms-verified; official Urdu data package not yet imported",
+      "status": "terms-verified; live topic API browser implemented; classical nine-book corpus not included",
       "notes": "This is a selected encyclopedia, not the complete text of the nine requested classical Hadith collections. Do not relabel its own record IDs as Bukhari/Muslim/etc. numbers."
     },
     {
@@ -33,16 +33,16 @@
       "title": "Nine requested classical Hadith collections",
       "url": "https://sunnah.com/",
       "license": "Edition-specific Arabic and Urdu text rights must be confirmed",
-      "status": "redistribution rights and edition mapping not confirmed",
-      "notes": "Do not copy from third-party API mirrors merely because the repository software has an open-source license. Preserve source numbering, narrator, sanad and grader only when present in the chosen edition."
+      "status": "nine-collection external search interface implemented; edition-specific redistribution rights and local corpus not confirmed",
+      "notes": "Do not copy from third-party API mirrors merely because the repository software has an open-source license. Preserve source numbering, narrator, sanad and grader only when present in the chosen edition. The site now generates separate external search links for each of the nine named collections; search results are hosted externally and depend on search-engine indexing. This is not a bundled full-text database."
     },
     {
       "id": "requested-tafsir",
       "title": "Requested Quran tafsir works",
       "url": "https://quranenc.com/",
       "license": "Must be checked per work, publisher and edition",
-      "status": "redistribution rights not confirmed",
-      "notes": "Ibn Kathir, Tafheem-ul-Quran, Maariful Quran, Tafsir Usmani, Tadabbur-e-Quran, Bayan-ul-Quran, Tafsir-e-Naeemi, Jalalayn, Ahsan-ul-Bayan and Hafiz Muhammad Saeed (MML) must be verified individually."
+      "status": "catalogue and cross-source external search implemented; full-text redistribution rights remain unconfirmed",
+      "notes": "Ibn Kathir, Tafheem-ul-Quran, Maariful Quran, Tafsir Usmani, Tadabbur-e-Quran, Bayan-ul-Quran, Tafsir-e-Naeemi, Jalalayn, Ahsan-ul-Bayan and Hafiz Muhammad Saeed (MML) must be verified individually. The site offers keyword/ayah-reference external searches by tafsir title; no unlicensed tafsir text is copied or represented as a local corpus."
     },
     {
       "id": "quranenc-urdu-junagarhi",
