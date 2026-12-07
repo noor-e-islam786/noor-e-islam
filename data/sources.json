@@ -96,6 +96,14 @@
       "status": "installed-locally; 6,236 verse records structurally validated",
       "requiredAttribution": "Muhammad Junagarhi Urdu translation. Source: Tanzil Project (https://tanzil.net). Used unchanged for non-commercial educational reading.",
       "notes": "Raw verse text stored unchanged at data/quran/translations/ur.junagarhi.txt. Non-commercial educational use only; preserve attribution and remove if site use becomes commercial."
+    },
+    {
+      "id": "darul-andlus-hafiz-muhammad-saeed",
+      "title": "Dar-ul-Andlus publisher catalogue — Hafiz Muhammad Saeed",
+      "url": "https://www.darulandlus.pk/collections/hafiz-muhammad-saeed",
+      "license": "Publisher listing verifies bibliographic details only; digital reproduction permission not established",
+      "status": "publisher catalogue records checked; online links listed; full texts not copied",
+      "notes": "Catalogue records include Taleem-ul-Quran (six-volume set and individual volumes), Tafseer Surah Yousaf, and Asaan Bamuhavra Tajuma Quran. Tafseer Surah At-Taubah is cross-listed in an HDHMAK library catalogue. The Asaan Bamuhavra title is a translation, not a tafsir. Six-volume set publisher description states coverage Al-Fatihah through Ta-Ha."
     }
   ]
 }
