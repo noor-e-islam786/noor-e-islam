@@ -25,15 +25,6 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Dome_of_Prophet%27s_Mosque_-_Medina.jpg/960px-Dome_of_Prophet%27s_Mosque_-_Medina.jpg">
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-<script>
-const firebaseConfig={apiKey:"AIzaSyAlad308XHGfbGVFmJxRqV5VkJ6wqbcSFM",authDomain:"noor-e-islam-a8d0a.firebaseapp.com",projectId:"noor-e-islam-a8d0a",storageBucket:"noor-e-islam-a8d0a.firebasestorage.app",messagingSenderId:"597064590424",appId:"1:597064590424:web:d5c3d248980a47cd30162d"};
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.firestore();
-</script>
 <style>
 body{background:#f0fdf4;font-family:sans-serif}
 .arabic{font-size:26px;line-height:2.1;direction:rtl;text-align:right}
@@ -44,11 +35,9 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
 .navlink.active{background:#059669;color:#fff}
 .page{display:none}
 .page.active{display:block}
-#adminPanel,#loginBox{display:none}
 .daleelBox{background:#f0fdf4;border-right:4px solid #059669;padding:12px;border-radius:10px;margin-top:8px;font-size:14px;line-height:1.8}
 
 #mainContent{display:block}
-.googleBtn{background:#fff;border:2px solid #dadce0;padding:12px;border-radius:12px;width:100%;font-weight:bold}
 .userTable{width:100%;font-size:13px;border-collapse:collapse}
 .userTable th,.userTable td{border:1px solid #d1fae5;padding:8px;text-align:left}
 .userTable th{background:#059669;color:#fff}
@@ -365,21 +354,8 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
 function installPWA(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;});}else{alert('Chrome ke 3 dots > Add to Home Screen dabayein - Wahi APK wala kaam karega');}}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-let currentLang='urdu',currentTarjuma='alahazrat',currentSearch='parah',firebaseUsers=[],currentHadithLang='urdu',currentHadithSearch='book',hadithCache={};
-function showSite(){document.getElementById('loginGate').style.display='none';document.getElementById('mainContent').style.display='block';}
-function showGate(){document.getElementById('loginGate').style.display='flex';document.getElementById('mainContent').style.display='none';}
+let currentLang='urdu',currentTarjuma='alahazrat',currentSearch='parah',currentHadithLang='urdu',currentHadithSearch='book',hadithCache={};
 function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.navlink').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
-async function googleLoginReal(){try{const p=new firebase.auth.GoogleAuthProvider();let r;try{r=await auth.signInWithPopup(p);}catch(e){await auth.signInWithRedirect(p);return;}await saveUserToFirebase(r.user.displayName||'Google User',r.user.email,r.user.photoURL||'',r.user.uid);showSite();}catch(e){document.getElementById('loginError').innerText=e.message;}}
-async function saveUserToFirebase(n,e,ph,uid){if(!e)return;let now=new Date();let d={name:n,email:e.toLowerCase(),photo:ph||'',date:now.toLocaleDateString('en-GB'),time:now.toLocaleTimeString('en-GB'),fullDate:now.toISOString().slice(0,10),timestamp:Date.now(),uid:uid||e};try{await db.collection('users').doc(d.uid.replace(/[^a-zA-Z0-9-_]/g,'_')).set(d,{merge:true});}catch(e){}localStorage.setItem('noor_current_user',JSON.stringify(d));localStorage.setItem('noor_logged_in','1');updateLoginUI();}
-async function doGateLogin(){let n=document.getElementById('gateName').value.trim();let e=document.getElementById('gateEmail').value.trim().toLowerCase();if(!n){alert('Naam likhein');return;}if(!e||!e.includes('@')){alert('Sahi Gmail');return;}await saveUserToFirebase(n,e,'','manual_'+e.replace(/[^a-zA-Z0-9]/g,'_'));showSite();}
-function logoutUser(){auth.signOut().then(()=>{localStorage.removeItem('noor_current_user');localStorage.removeItem('noor_logged_in');showGate();});}
-function updateLoginUI(){let c=null;try{c=JSON.parse(localStorage.getItem('noor_current_user')||'null');}catch(e){}if(c)document.getElementById('userInfo').innerHTML='✅ '+c.name+' - '+c.email;}
-// Public access: authentication gate removed. Site content is visible to all visitors.
-showSite();
-
-async function loadUsersFromFirebase(){try{const s=await db.collection('users').orderBy('timestamp','desc').get();firebaseUsers=[];s.forEach(d=>firebaseUsers.push({id:d.id,...d.data()}));document.getElementById('firebaseStatus').innerText='✅ '+firebaseUsers.length+' users.';renderFirebaseUsers();}catch(e){document.getElementById('firebaseStatus').innerText=e.message;}}
-function renderFirebaseUsers(){let q=(document.getElementById('userSearch')?.value.toLowerCase()||'');let f=firebaseUsers.filter(u=>(u.name+' '+u.email).toLowerCase().includes(q));document.getElementById('totalUsers').innerText=firebaseUsers.length;let t=new Date().toISOString().slice(0,10);document.getElementById('todayUsers').innerText=firebaseUsers.filter(u=>u.fullDate===t).length;document.getElementById('lastUserName').innerText=firebaseUsers.length?firebaseUsers[0].name:'-';document.getElementById('usersTableBody').innerHTML=f.map((u,i)=>`<tr><td>${i+1}</td><td>${u.name}</td><td>${u.email}</td><td>${u.date}</td><td>${u.time}</td></tr>`).join('');}
-function downloadUsers(){let csv="Naam,Gmail,Date,Time\n"+firebaseUsers.map(u=>`"${u.name}","${u.email}","${u.date}","${u.time}"`).join("\n");let b=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='users.csv';a.click();}
 const LANG_INFO={urdu:{label:"Urdu"},english:{label:"English",api:"en.asad"},farsi:{label:"Farsi",api:"fa.fooladvand"},hindi:{label:"Hindi",api:"hi.hindi"},chinese:{label:"Chinese",api:"zh.jian"},turkish:{label:"Turkish",api:"tr.diyanet"}};
 const TARJUMA_INFO={thanvi:{name:"Thanvi",api:"ur.ahmedali"},alahazrat:{name:"Kanz-ul-Iman",api:"ur.kanzuliman"},junagarhi:{name:"Junagarhi",api:"ur.junagarhi"}};
 function getTarjumaApi(){return currentLang==='urdu'?TARJUMA_INFO[currentTarjuma].api:LANG_INFO[currentLang].api;}
