@@ -42,8 +42,8 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
 .page.active{display:block}
 #adminPanel,#loginBox{display:none}
 .daleelBox{background:#f0fdf4;border-right:4px solid #059669;padding:12px;border-radius:10px;margin-top:8px;font-size:14px;line-height:1.8}
-#loginGate{position:fixed;top:0;left:0;width:100%;height:100%;background-image:linear-gradient(rgba(4,60,40,.92),rgba(0,0,0,.95)),url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Dome_of_Prophet%27s_Mosque_-_Medina.jpg/960px-Dome_of_Prophet%27s_Mosque_-_Medina.jpg');background-size:cover;background-position:center;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-#mainContent{display:none}
+
+#mainContent{display:block}
 .googleBtn{background:#fff;border:2px solid #dadce0;padding:12px;border-radius:12px;width:100%;font-weight:bold}
 .userTable{width:100%;font-size:13px;border-collapse:collapse}
 .userTable th,.userTable td{border:1px solid #d1fae5;padding:8px;text-align:left}
@@ -81,28 +81,8 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
 </script>
 </head>
 <body>
-<div id="loginGate">
-<div style="max-width:400px;width:100%;text-align:center">
-<div style="background:#fff;border-radius:24px;padding:26px">
-<p class="text-5xl">🕌</p>
-<h1 class="text-3xl font-bold text-emerald-700 mt-2">Noor-e-Islam</h1>
-<p class="text-gray-500 text-sm">Quran - Hadith - Dua - Fiqhi Masail</p>
-<p class="font-bold mt-4">Login karein</p>
-<button class="googleBtn mt-4" onclick="googleLoginReal()">G Google Se Login</button>
-<p class="text-center text-xs my-3">--- YA ---</p>
-<input id="gateName" placeholder="Apna Naam">
-<input id="gateEmail" type="email" placeholder="Gmail" class="mt-2">
-<button class="btn mt-4" onclick="doGateLogin()">✅ Login Karein</button>
-<p id="loginError" class="text-red-500 text-sm mt-2"></p>
-</div>
-</div>
-</div>
 <div id="mainContent">
 <div class="max-w-4xl mx-auto p-4">
-<div class="flex justify-between bg-white rounded-full p-2 px-4 mb-3 shadow">
-<div id="userInfo" class="text-sm font-bold">👤 Guest</div>
-<button onclick="logoutUser()" class="bg-gray-500 text-white px-4 py-1 rounded-full font-bold text-sm">Logout</button>
-</div>
 <!-- LIVE MAKKAH / MADINA START -->
 <div style="max-width:750px;margin:20px auto;padding:15px;background:#000;border-radius:15px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.3);">
   <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;">
@@ -389,7 +369,8 @@ async function saveUserToFirebase(n,e,ph,uid){if(!e)return;let now=new Date();le
 async function doGateLogin(){let n=document.getElementById('gateName').value.trim();let e=document.getElementById('gateEmail').value.trim().toLowerCase();if(!n){alert('Naam likhein');return;}if(!e||!e.includes('@')){alert('Sahi Gmail');return;}await saveUserToFirebase(n,e,'','manual_'+e.replace(/[^a-zA-Z0-9]/g,'_'));showSite();}
 function logoutUser(){auth.signOut().then(()=>{localStorage.removeItem('noor_current_user');localStorage.removeItem('noor_logged_in');showGate();});}
 function updateLoginUI(){let c=null;try{c=JSON.parse(localStorage.getItem('noor_current_user')||'null');}catch(e){}if(c)document.getElementById('userInfo').innerHTML='✅ '+c.name+' - '+c.email;}
-auth.onAuthStateChanged(async(u)=>{if(u){await saveUserToFirebase(u.displayName||'Google User',u.email,u.photoURL||'',u.uid);showSite();}else if(localStorage.getItem('noor_logged_in')==='1'){showSite();updateLoginUI();}else{showGate();}});
+// Public access: authentication gate removed. Site content is visible to all visitors.
+showSite();
 
 async function loadUsersFromFirebase(){try{const s=await db.collection('users').orderBy('timestamp','desc').get();firebaseUsers=[];s.forEach(d=>firebaseUsers.push({id:d.id,...d.data()}));document.getElementById('firebaseStatus').innerText='✅ '+firebaseUsers.length+' users.';renderFirebaseUsers();}catch(e){document.getElementById('firebaseStatus').innerText=e.message;}}
 function renderFirebaseUsers(){let q=(document.getElementById('userSearch')?.value.toLowerCase()||'');let f=firebaseUsers.filter(u=>(u.name+' '+u.email).toLowerCase().includes(q));document.getElementById('totalUsers').innerText=firebaseUsers.length;let t=new Date().toISOString().slice(0,10);document.getElementById('todayUsers').innerText=firebaseUsers.filter(u=>u.fullDate===t).length;document.getElementById('lastUserName').innerText=firebaseUsers.length?firebaseUsers[0].name:'-';document.getElementById('usersTableBody').innerHTML=f.map((u,i)=>`<tr><td>${i+1}</td><td>${u.name}</td><td>${u.email}</td><td>${u.date}</td><td>${u.time}</td></tr>`).join('');}
