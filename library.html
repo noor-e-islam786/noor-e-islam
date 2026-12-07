@@ -52,7 +52,7 @@ const tafsirs=[
 ["Ahsan-ul-Bayan","Exact edition and publisher verification pending."],
 ["Hafiz Muhammad Saeed (MML)","Exact title, full Quran coverage and publisher/source still unverified."]
 ];
-function cards(id,items,extra){document.getElementById(id).innerHTML=items.map(v=>'<article class="item"><h3>'+v[0]+'</h3><p class="muted">'+(v[1]||extra)+'</p><span class="badge">Full text: verification pending</span>'+(v[2]?'<p><a href="'+v[2]+'" target="_blank" rel="noopener">Online reference kholein ↗</a></p>':'')+'</article>').join('');}
+function cards(id,items,extra){document.getElementById(id).innerHTML=items.map(v=>'<article class="item"><h3>'+v[0]+'</h3><p class="muted">'+(v[1]||extra)+'</p><span class="badge">'+(v[2]?(id==="translations"?"Official source linked · local copy pending":"Online collection linked · local copy pending"):"Full text: verification pending")+'</span>'+(v[2]?'<p><a href="'+v[2]+'" target="_blank" rel="noopener">Online reference kholein ↗</a></p>':'')+'</article>').join('');}
 cards("translations",translations.map(x=>[x[0],x[1],x[2]]),"Redistribution permission and exact edition not confirmed.");
 cards("hadith",collections.map(x=>[x[0],"Arabic/Urdu edition, numbering, narrator and grading source pending.",x[1]]),"");
 cards("tafsir",tafsirs.map(x=>Array.isArray(x)?x:[x,"Exact edition, publisher and redistribution permission pending."]),"");
