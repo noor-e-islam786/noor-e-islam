@@ -16,15 +16,20 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Install extraction dependency
-        run: python3 -m pip install pypdf
+      - name: Install PDF and Urdu OCR dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-urd tesseract-ocr-ara
+          python3 -m pip install pypdf
+          tesseract --list-langs
       - name: Build Arabic and Urdu local editions
         run: python3 scripts/build_hadith_database.py data/hadith
-      - name: Download and extract authorized AhleSunnatPak Urdu Bukhari PDFs
+      - name: OCR all six authorized AhleSunnatPak Urdu Bukhari volumes and detect hadith number candidates
         run: python3 scripts/import_ahlesunnatpak_bukhari_pdfs.py data/hadith
       - name: Validate database integrity
         run: python3 scripts/validate_hadith_database.py data/hadith
@@ -34,7 +39,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/hadith
-            git commit -m "Sync local Hadith database and Urdu Bukhari source text"
+            git commit -m "OCR Urdu Bukhari PDFs and detect hadith number candidates"
             git pull --rebase origin main
             git push
           else
