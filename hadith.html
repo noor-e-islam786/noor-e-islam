@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hadith in Urdu – Sahih Bukhari, Muslim & Sihah Sitta | Noor-e-Islam</title>
-<meta name="description" content="Urdu, Arabic aur English mein Hadith parhein. Sahih Bukhari, Sahih Muslim, Abu Dawood, Tirmizi, Nasai aur Ibn Majah mein kitab, number, lafz ya hawalay se talash karein.">
+<meta name="description" content="Urdu, Arabic aur English mein Hadith parhein. Sahih Bukhari, Sahih Muslim, Abu Dawood, Tirmizi, Nasai aur Ibn Majah mein HadeethEnc topics aur nau mashhoor kutub ke external search links.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://noor-e-islam786.github.io/noor-e-islam/hadith.html">
 <meta property="og:title" content="Hadith in Urdu – Sihah Sitta | Noor-e-Islam">
-<meta property="og:description" content="Hadith ko Urdu, Arabic aur English mein kitab, number, lafz ya hawalay se dhoondhein.">
+<meta property="og:description" content="Hadith ko HadeethEnc topics aur Sunnah.com external search links ke zariye talash karein.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://noor-e-islam786.github.io/noor-e-islam/hadith.html">
 <meta name="twitter:card" content="summary">
@@ -38,6 +38,19 @@
 <p id="status" role="status" aria-live="polite">API se data load ho raha hai…</p>
 <div id="results"></div>
 <div style="display:flex;gap:12px;align-items:center;margin-top:12px"><button id="prev" disabled>پچھلا صفحہ</button><span id="pages"></span><button id="next" disabled>اگلا صفحہ</button></div>
+</section>
+<section style="padding:18px;background:#eef8f1;border:1px solid #cde8d6;border-radius:14px;margin:16px 0">
+<h2>🔎 Nau Hadith Kutub mein search</h2>
+<p>Yahan se aap apne lafz, riwayat number ya jumlay ko Sunnah.com par har kitab mein alag ya tamam kutub mein dhoondh sakte hain. Search external index par khulti hai; yeh abhi local downloaded mukammal database nahi hai.</p>
+<label for="bookQuery">Lafz, jumla ya Hadith number</label>
+<input id="bookQuery" type="search" placeholder="مثلاً إنما الأعمال، 1، نماز">
+<label for="bookScope">Kitab</label>
+<select id="bookScope" style="padding:10px;margin:8px 0;width:100%">
+<option value="all">Tamam 9 kutub</option>
+<option value="bukhari">Sahih al-Bukhari</option><option value="muslim">Sahih Muslim</option><option value="abudawud">Sunan Abi Dawud</option><option value="tirmidhi">Jami at-Tirmidhi</option><option value="nasai">Sunan an-Nasa'i</option><option value="ibnmajah">Sunan Ibn Majah</option><option value="malik">Muwatta Imam Malik</option><option value="ahmad">Musnad Ahmad</option><option value="riyadussalihin">Riyad as-Salihin</option>
+</select>
+<button id="bookSearchBtn" type="button">Kitab mein search karein</button>
+<p id="bookSearchStatus" role="status" aria-live="polite"></p><div id="bookSearchResults" class="grid"></div>
 </section>
 <section style="padding:18px;border:1px solid #ddd;border-radius:14px">
 <h2>Nau mashhoor Hadith collections — original sources</h2>
@@ -109,6 +122,25 @@ $('next').addEventListener('click',()=>{if(page<lastPage){page++;loadList();}});
 const books=[
 ['Sahih al-Bukhari','https://sunnah.com/bukhari'],['Sahih Muslim','https://sunnah.com/muslim'],['Sunan Abi Dawud','https://sunnah.com/abudawud'],['Jami at-Tirmidhi','https://sunnah.com/tirmidhi'],["Sunan an-Nasa'i",'https://sunnah.com/nasai'],['Sunan Ibn Majah','https://sunnah.com/ibnmajah'],['Muwatta Imam Malik','https://sunnah.com/malik'],['Musnad Ahmad','https://sunnah.com/ahmad'],['Riyad as-Salihin','https://sunnah.com/riyadussalihin']];
 books.forEach(([name,url])=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=name+' ↗';a.style.cssText='display:block;padding:12px;border:1px solid #ddd;border-radius:10px';$('books').append(a);});
+const bookIndex=[
+ ['Sahih al-Bukhari','bukhari'],['Sahih Muslim','muslim'],['Sunan Abi Dawud','abudawud'],['Jami at-Tirmidhi','tirmidhi'],["Sunan an-Nasa'i",'nasai'],['Sunan Ibn Majah','ibnmajah'],['Muwatta Imam Malik','malik'],['Musnad Ahmad','ahmad'],['Riyad as-Salihin','riyadussalihin']
+];
+function runBookSearch(){
+ const term=$('bookQuery').value.trim(),scope=$('bookScope').value;
+ if(!term){$('bookSearchStatus').textContent='Pehle lafz ya Hadith number likhein.';return;}
+ const chosen=scope==='all'?bookIndex:bookIndex.filter(b=>b[1]===scope);
+ $('bookSearchResults').replaceChildren();
+ chosen.forEach(([name,slug])=>{
+  const card=document.createElement('article');card.style.cssText='padding:12px;background:white;border:1px solid #d7e6dc;border-radius:10px';
+  const h=document.createElement('h3');h.textContent=name;card.append(h);
+  const a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent('site:sunnah.com/'+slug+' '+term);a.target='_blank';a.rel='noopener';a.textContent='Is kitab mein natayij dekhein ↗';a.style.cssText='display:inline-block;padding:9px 12px;background:#08734b;color:white;border-radius:8px;text-decoration:none';card.append(a);
+  $('bookSearchResults').append(card);
+ });
+ $('bookSearchStatus').textContent=chosen.length+' kitab ke external search links tayyar hain. Natayij Sunnah.com par available aur search-engine indexing par munhasir hain.';
+}
+$('bookSearchBtn').addEventListener('click',runBookSearch);
+$('bookQuery').addEventListener('keydown',e=>{if(e.key==='Enter')runBookSearch();});
+
 loadCategories();
 </script>
 </body>
