@@ -49,9 +49,9 @@
       "title": "QuranEnc — Muhammad Junagarhi Urdu translation",
       "url": "https://quranenc.com/ur/browse/urdu_junagarhi",
       "license": "Publisher permits downloading and republication subject to conditions: exact unchanged content, QuranEnc.com source credit, edition/version, transcript information retained, updates followed, no inappropriate advertising",
-      "status": "online-reader-enabled; QuranEnc v1.1.3; local offline bundle not yet installed",
+      "status": "official QuranEnc publisher page linked; local Tanzil Urdu edition installed separately",
       "requiredAttribution": "Muhammad Junagarhi Urdu translation, QuranEnc.com, version 1.1.3. Preserve source transcript and footnotes unchanged.",
-      "notes": "The Quran reader requests a surah from the official QuranEnc API and caches the unmodified response in browser localStorage. If online fetch fails, Arabic remains available locally and the official publisher page is linked."
+      "notes": "The live reader now uses the local Tanzil Urdu Junagarhi file at data/quran/translations/ur.junagarhi.txt. QuranEnc remains an official online source with its own revised v1.1.3 edition and separate republication conditions; it is not the local file currently displayed."
     },
     {
       "id": "tanzil-urdu-translations",
@@ -87,6 +87,15 @@
       "status": "installed-locally; 6,236 verse records structurally validated",
       "requiredAttribution": "Abul A'la Maududi Urdu translation. Source: Tanzil Project (https://tanzil.net). Used unchanged for non-commercial educational reading.",
       "notes": "Raw verse text stored unchanged at data/quran/translations/ur.maududi.txt. Non-commercial educational use only; preserve attribution and remove if site use becomes commercial."
+    },
+    {
+      "id": "tanzil-urdu-junagarhi",
+      "title": "Muhammad Junagarhi Urdu Quran translation",
+      "url": "https://tanzil.net/trans/",
+      "license": "Tanzil Urdu translation terms: non-commercial use only; do not modify; credit translator and Tanzil",
+      "status": "installed-locally; 6,236 verse records structurally validated",
+      "requiredAttribution": "Muhammad Junagarhi Urdu translation. Source: Tanzil Project (https://tanzil.net). Used unchanged for non-commercial educational reading.",
+      "notes": "Raw verse text stored unchanged at data/quran/translations/ur.junagarhi.txt. Non-commercial educational use only; preserve attribution and remove if site use becomes commercial."
     }
   ]
 }
