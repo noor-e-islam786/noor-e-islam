@@ -190,6 +190,7 @@ async function init(){
   $('status').textContent='Arabic Quran mukammal local file se tayyar hai — 114 Surah, 6,236 ayat.';
   const params=new URLSearchParams(location.search);const n=Number(params.get('surah'));
   if(n>=1&&n<=114)$('surah').value=String(n);
+  const requestedAyah=Number(params.get('ayah'));if(requestedAyah>0)$('ayah').value=String(requestedAyah);
   $('edition').value='ar';
   loadSurah();
  }catch(e){$('status').textContent='Quran data load nahi ho saka. Page refresh karein; agar masla rahe to humein batayein.';}
