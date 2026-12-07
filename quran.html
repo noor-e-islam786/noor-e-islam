@@ -1,24 +1,76 @@
-<!DOCTYPE html>
-<html lang="ur"><head>
-<title>Quran Pak | Noor-e-Islam</title>
-<meta name="description" content="Quran Pak aur Urdu tarjuma ke mutalliq learning resources Noor-e-Islam par dekhein.">
-<meta name="robots" content="noindex,follow">
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quran Pak with Urdu Translation | 114 Surah Online - Noor-e-Islam</title>
+<meta name="description" content="Quran Pak online parhein: tamam 114 Surah Arabic matn aur Urdu tarjuma ke sath. Surah select karein aur ayat number se bhi dhoondein.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://noor-e-islam786.github.io/noor-e-islam/quran.html">
-<meta property="og:title" content="Quran Pak | Noor-e-Islam">
-<meta property="og:description" content="Quran Pak aur Urdu tarjuma ke mutalliq learning resources Noor-e-Islam par dekhein.">
-<meta property="og:type" content="website">
+<meta property="og:title" content="Quran Pak with Urdu Translation | Noor-e-Islam">
+<meta property="og:description" content="Read all 114 Quran surahs online with Arabic text and Urdu translation.">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://noor-e-islam786.github.io/noor-e-islam/quran.html">
 <meta name="twitter:card" content="summary">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;height:100%;font-family:Arial,sans-serif;background:#f0fdf4}iframe{display:block;width:100%;height:100%;height:100dvh;border:0}</style>
-<!-- Google tag (gtag.js) -->
+<meta name="theme-color" content="#047857">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0fdf4;color:#16352b;font-family:Arial,sans-serif;line-height:1.7}.wrap{max-width:900px;margin:auto;padding:18px}.top{background:#065f46;color:white;border-radius:20px;padding:24px;text-align:center}.top h1{margin:0;font-size:30px}.top p{margin:8px 0 0}.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}.nav a,.btn{background:#047857;color:white;text-decoration:none;border:0;border-radius:10px;padding:10px 15px;font-weight:bold;cursor:pointer}.panel,.verse{background:white;border:1px solid #d1fae5;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 3px 12px #064e3b0c}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-weight:bold;font-size:14px}select,input{width:100%;padding:12px;border:1px solid #a7f3d0;border-radius:10px;background:white;font-size:16px;margin-top:5px}.arabic{font-size:29px;line-height:2.1;text-align:right;direction:rtl;color:#064e3b}.translation{font-size:19px;text-align:right;direction:rtl;margin-top:10px}.ref{color:#64748b;font-size:13px;font-weight:bold}.status{text-align:center;padding:12px;color:#047857}.footer{text-align:center;color:#64748b;font-size:13px;padding:20px}@media(max-width:600px){.controls{grid-template-columns:1fr}.arabic{font-size:25px}.wrap{padding:12px}}
+</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BBW47K8PFF"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-BBW47K8PFF');
-</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BBW47K8PFF');</script>
 </head>
-<body><iframe id="appFrame" title="Noor-e-Islam Quran" src="index.html"></iframe><script>
-(() => {const frame=document.getElementById('appFrame');let timer;function showFeature(){try{const doc=frame.contentDocument;if(!doc)return;const main=doc.getElementById('mainContent');if(!main||getComputedStyle(main).display==='none')return;const host=main.querySelector('.max-w-4xl'),feature=doc.getElementById('quran');if(!host||!feature)return;Array.from(host.children).forEach(child=>child.style.display=child===feature?'block':'none');feature.classList.add('active');feature.style.margin='0 auto';feature.style.maxWidth='760px';if(timer)clearInterval(timer)}catch(_){}}frame.addEventListener('load',()=>{showFeature();timer=setInterval(showFeature,400)})})();
-</script></body></html>
+<body>
+<main class="wrap">
+<header class="top"><h1>📖 قرآنِ پاک</h1><p>Noor-e-Islam — Quran with Arabic text and Urdu translation</p></header>
+<nav class="nav" aria-label="Main navigation"><a href="./">Home</a><a href="tafseer.html">Tafheem-ul-Quran</a><a href="tilawat.html">Tilawat Audio</a><a href="asma.html">Allah ke 99 Naam</a></nav>
+<section class="panel">
+<h2>Quran Majeed — 114 Surah</h2>
+<p>Surah select karein. Arabic matn aur tarjuma internet se load hoga. Ayat number dene par sirf woh ayat dikhayi jayegi.</p>
+<div class="controls">
+<div><label for="surah">Surah select karein</label><select id="surah"><option>Surah list load ho rahi hai...</option></select></div>
+<div><label for="edition">Urdu tarjuma</label><select id="edition"><option value="ur.kanzuliman">Kanz-ul-Iman</option><option value="ur.jalandhry">Fateh Muhammad Jalandhari</option><option value="ur.ahmedali">Ahmed Ali</option><option value="en.asad">English — Muhammad Asad</option></select></div>
+<div><label for="ayah">Ayat number (optional)</label><input id="ayah" type="number" min="1" placeholder="Khali chhorein to poori Surah"></div>
+<div style="display:flex;align-items:end"><button class="btn" id="load" style="width:100%">Surah Parhein</button></div>
+</div>
+<p id="status" class="status" role="status">Surah list load ho rahi hai...</p>
+</section>
+<section id="result" aria-live="polite"></section>
+<footer class="footer">Noor-e-Islam · Quran reading resource. Translation editions are identified above; please consult qualified scholars for interpretation.</footer>
+</main>
+<script>
+const API='https://api.alquran.cloud/v1';
+const $=id=>document.getElementById(id);
+let surahs=[];
+function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+async function init(){
+ try{
+  const r=await fetch(API+'/surah');if(!r.ok)throw new Error('Surah list unavailable');
+  const j=await r.json();if(j.code!==200)throw new Error('API response error');
+  surahs=j.data;$('surah').replaceChildren(...surahs.map(s=>{const o=node('option','',s.number+' — '+s.englishName+' ('+s.name+')');o.value=s.number;return o;}));
+  $('status').textContent='114 Surah tayyar hain. Apni pasand ki Surah select karein.';
+  const params=new URLSearchParams(location.search);const n=Number(params.get('surah'));if(n>=1&&n<=114)$('surah').value=String(n);
+  if(n>=1&&n<=114)loadSurah();
+ }catch(e){$('status').textContent='Surah list load nahi ho saki. Internet connection check karke refresh karein.';}
+}
+async function loadSurah(){
+ const n=Number($('surah').value),edition=$('edition').value,ayah=Number($('ayah').value);
+ const selected=surahs.find(s=>s.number===n);if(!selected)return;
+ if(ayah&&(!Number.isInteger(ayah)||ayah<1||ayah>selected.numberOfAyahs)){$('status').textContent='Is Surah mein itni ayat nahi hain.';return;}
+ $('status').textContent='Quran load ho raha hai...';$('result').replaceChildren();
+ try{
+  const [arRes,trRes]=await Promise.all([fetch(API+'/surah/'+n+'/quran-uthmani'),fetch(API+'/surah/'+n+'/'+edition)]);
+  if(!arRes.ok||!trRes.ok)throw new Error('Network response error');
+  const [ar,tr]=await Promise.all([arRes.json(),trRes.json()]);
+  if(ar.code!==200||tr.code!==200)throw new Error('Translation unavailable');
+  let verses=ar.data.ayahs.map((a,i)=>({a,t:tr.data.ayahs[i]}));if(ayah)verses=verses.filter(v=>v.a.numberInSurah===ayah);
+  const heading=node('h2','',selected.englishName+' — '+selected.name);const sub=node('p','ref','Surah '+n+' · '+selected.numberOfAyahs+' Ayat · Translation: '+tr.data.edition.englishName);
+  $('result').append(heading,sub);
+  verses.forEach(v=>{const card=node('article','verse');card.append(node('div','ref','Surah '+n+':'+v.a.numberInSurah));card.append(node('div','arabic',v.a.text));card.append(node('div','translation',v.t.text));$('result').append(card);});
+  $('status').textContent=ayah?'Ayat '+ayah+' load ho gayi.':'Surah '+selected.englishName+' load ho gayi.';
+  history.replaceState(null,'','?surah='+n+(ayah?'&ayah='+ayah:''));
+ }catch(e){$('status').textContent='Quran load nahi ho saka. Thori dair baad dobara koshish karein.';}
+}
+$('load').addEventListener('click',loadSurah);$('surah').addEventListener('change',()=>$('ayah').value='');
+init();
+</script>
+</body></html>
