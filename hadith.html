@@ -24,24 +24,92 @@
 </style>
 </head>
 <body>
-<main class="wrap">
-<section class="hero"><h1>📚 Hadith Library — Noor-e-Islam</h1><p>Nau requested Hadith collections ke verified online reading sources</p><nav class="links"><a href="./">Home</a><a href="quran.html">Quran</a><a href="library.html">Islamic Library</a><a href="tafseer.html">Tafseer</a></nav></section>
-<section class="panel"><h2>Hadith collections</h2><p class="muted">Neeche collection ke source pages diye gaye hain. Arabic/English text, numbering aur grading publisher ki edition ke mutabiq dekhein. Urdu tarjuma har collection mein available hona zaroori nahi. Hum kisi sanad, narrator ya grade ko source se verify kiye baghair khud se add nahi karte.</p><div id="books" class="grid"></div></section>
-<section class="panel"><h2>Hadith metadata ke bare mein</h2><p>Hadith number kitab aur edition ke mutabiq farq ho sakta hai. Grade sirf usi muhaqqiq ke naam ke sath dikhana chahiye jis ne grade diya ho. Sanad ko original source se hi lena chahiye. Is page par abhi unverified sanad ya grades publish nahi kiye ja rahe.</p><p><a href="https://hadeethenc.com/ur/home" target="_blank" rel="noopener">HadeethEnc — Urdu hadith, explanations and source references ↗</a></p></section>
+<main class="wrap" style="max-width:1050px;margin:auto;padding:16px;font-family:system-ui;line-height:1.7">
+<header class="hero" style="background:#0b5e3b;color:white;padding:24px;border-radius:16px;text-align:center">
+<h1>📚 Noor-e-Islam — Hadith Library</h1><p>Urdu aur Arabic Ahadith · category browsing · tafseeli mutala</p>
+<nav><a style="color:white" href="./">Home</a> · <a style="color:white" href="quran.html">Quran</a> · <a style="color:white" href="library.html">Islamic Library</a> · <a style="color:white" href="tafseer.html">Tafseer</a></nav>
+</header>
+<section style="background:#f7faf8;padding:18px;border-radius:14px;margin:16px 0">
+<h2>HadeethEnc Urdu collection</h2>
+<p>Yahan HadeethEnc ke verified Urdu category data se ahadith live load hoti hain. Yeh Bukhari, Muslim ya doosri 9 kutub ka replacement nahi; un kutub ke original reading links neeche alag diye gaye hain.</p>
+<label for="language">Zaban:</label> <select id="language"><option value="ur">اردو</option><option value="ar">العربية</option></select>
+<label for="category">Mauzu:</label> <select id="category"><option value="">Categories load ho rahi hain…</option></select>
+<button id="load" type="button">Ahadith dekhein</button>
+<p id="status" role="status" aria-live="polite">API se data load ho raha hai…</p>
+<div id="results"></div>
+<div style="display:flex;gap:12px;align-items:center;margin-top:12px"><button id="prev" disabled>پچھلا صفحہ</button><span id="pages"></span><button id="next" disabled>اگلا صفحہ</button></div>
+</section>
+<section style="padding:18px;border:1px solid #ddd;border-radius:14px">
+<h2>Nau mashhoor Hadith collections — original sources</h2>
+<p>Yeh kitab ke asli reading pages hain. Inhein HadeethEnc ki topic-based riwayaat se alag rakha gaya hai.</p>
+<div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px" id="books"></div>
+</section>
+<section style="margin:16px 0;padding:16px;background:#f7faf8;border-radius:14px">
+<h3>Source aur ehtiyat</h3><p>Live Urdu/Arabic text, sharh aur grading HadeethEnc API se aati hai. Attribution ke liye HadeethEnc.com ka link diya gaya hai. Kisi riwayat ka grade wahi dikhaya jata hai jo source API return kare. Internet connection zaroori hai.</p>
+<a href="https://hadeethenc.com/ur/home" target="_blank" rel="noopener">HadeethEnc official website ↗</a>
+</section>
 </main>
 <script>
+const API='https://hadeethenc.com/api/v1';
+const $=id=>document.getElementById(id);
+let page=1,lastPage=1,activeCategory='';
+const esc=s=>String(s??'');
+async function api(path){
+ const response=await fetch(API+path,{headers:{Accept:'application/json'}});
+ if(!response.ok) throw new Error('Server response '+response.status);
+ return response.json();
+}
+function showError(e){$('status').textContent='Data load nahi ho saka: '+e.message+'. Internet check karein ya dobara koshish karein.';}
+async function loadCategories(){
+ $('status').textContent='Urdu categories load ho rahi hain…';
+ try{
+  const lang=$('language').value;
+  const rows=await api('/categories/roots/?language='+encodeURIComponent(lang));
+  $('category').replaceChildren();
+  rows.forEach(row=>{const o=document.createElement('option');o.value=row.id;o.textContent=row.title+' ('+row.hadeeths_count+')';$('category').append(o);});
+  if(rows.length){activeCategory=rows[0].id;page=1;await loadList();}
+  else $('status').textContent='Is zaban mein categories available nahi.';
+ }catch(e){showError(e);}
+}
+async function loadList(){
+ const cat=$('category').value;if(!cat){$('status').textContent='Pehle mauzu select karein.';return;}
+ activeCategory=cat;$('status').textContent='Ahadith load ho rahi hain…';$('results').replaceChildren();
+ try{
+  const data=await api('/hadeeths/list/?language='+$('language').value+'&category_id='+encodeURIComponent(cat)+'&page='+page+'&per_page=10');
+  lastPage=Number(data.meta?.last_page||1);
+  data.data.forEach(item=>{
+   const article=document.createElement('article');article.style.cssText='padding:14px;margin:12px 0;background:white;border:1px solid #ddd;border-radius:12px';
+   const title=document.createElement('h3');title.textContent=item.title;article.append(title);
+   const btn=document.createElement('button');btn.type='button';btn.textContent='Mukammal Hadith aur sharh dekhein';btn.addEventListener('click',()=>loadDetail(item.id,article));article.append(btn);
+   $('results').append(article);
+  });
+  $('status').textContent='Kul '+(data.meta?.total_items??data.data.length)+' entries · Page '+page+' / '+lastPage;
+  $('pages').textContent=page+' / '+lastPage;$('prev').disabled=page<=1;$('next').disabled=page>=lastPage;
+ }catch(e){showError(e);}
+}
+async function loadDetail(id,container){
+ const box=document.createElement('div');box.textContent='Hadith detail load ho rahi hai…';container.append(box);
+ try{
+  const d=await api('/hadeeths/one/?language='+$('language').value+'&id='+encodeURIComponent(id));
+  box.replaceChildren();
+  const add=(label,value)=>{
+   if(!value)return;
+   const h=document.createElement('h4');h.textContent=label;box.append(h);
+   const p=document.createElement('p');p.textContent=Array.isArray(value)?value.join(' · '):String(value);box.append(p);
+  };
+  add('Hadith ka matn',d.hadeeth);add('Hawala / attribution',d.attribution);add('Darja (source ke mutabiq)',d.grade);add('Sharh',d.explanation);add('Fawaid',d.hints);
+  const src=document.createElement('a');src.href='https://hadeethenc.com/'+$('language').value+'/browse/hadith/'+id;src.target='_blank';src.rel='noopener';src.textContent='HadeethEnc par asal record dekhein ↗';box.append(src);
+ }catch(e){box.textContent='Detail load nahi hui: '+e.message;}
+}
+$('language').addEventListener('change',loadCategories);
+$('category').addEventListener('change',()=>{page=1;loadList();});
+$('load').addEventListener('click',()=>{page=1;loadList();});
+$('prev').addEventListener('click',()=>{if(page>1){page--;loadList();}});
+$('next').addEventListener('click',()=>{if(page<lastPage){page++;loadList();}});
 const books=[
-["Sahih al-Bukhari","https://sunnah.com/bukhari"],
-["Sahih Muslim","https://sunnah.com/muslim"],
-["Sunan Abi Dawud","https://sunnah.com/abudawud"],
-["Jami at-Tirmidhi","https://sunnah.com/tirmidhi"],
-["Sunan an-Nasa'i","https://sunnah.com/nasai"],
-["Sunan Ibn Majah","https://sunnah.com/ibnmajah"],
-["Muwatta Imam Malik","https://sunnah.com/malik"],
-["Musnad Ahmad","https://sunnah.com/ahmad"],
-["Riyad as-Salihin","https://sunnah.com/riyadussalihin"]
-];
-document.getElementById('books').innerHTML=books.map(b=>'<article class="panel"><h3>'+b[0]+'</h3><a class="open" href="'+b[1]+'" target="_blank" rel="noopener">Original collection kholein ↗</a><p class="muted">Publisher: Sunnah.com. Check exact edition and grading notes on source.</p></article>').join('');
+['Sahih al-Bukhari','https://sunnah.com/bukhari'],['Sahih Muslim','https://sunnah.com/muslim'],['Sunan Abi Dawud','https://sunnah.com/abudawud'],['Jami at-Tirmidhi','https://sunnah.com/tirmidhi'],["Sunan an-Nasa'i",'https://sunnah.com/nasai'],['Sunan Ibn Majah','https://sunnah.com/ibnmajah'],['Muwatta Imam Malik','https://sunnah.com/malik'],['Musnad Ahmad','https://sunnah.com/ahmad'],['Riyad as-Salihin','https://sunnah.com/riyadussalihin']];
+books.forEach(([name,url])=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=name+' ↗';a.style.cssText='display:block;padding:12px;border:1px solid #ddd;border-radius:10px';$('books').append(a);});
+loadCategories();
 </script>
 </body>
 </html>
