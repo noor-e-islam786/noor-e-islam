@@ -580,26 +580,1056 @@ async function loadNamazTime(){
 loadNamazTime();
   // ===== QUIZ BATTLE - IMPROVED GAME ENGINE =====
 const quizData = [
-  {q:"Quran Majid me kitni Surtein hain?",o:["110","114","116","120"],a:1},
-  {q:"Pehli Wahi kis Surah ki ibtidaai ayaat thin?",o:["Surah Fatiha","Surah Alaq","Surah Yaseen","Surah Baqarah"],a:1},
-  {q:"Nabi Kareem ﷺ ki wiladat aam tor par kis saal batayi jati hai?",o:["570 CE","571 CE","575 CE","580 CE"],a:1},
-  {q:"Jannat ke kitne darwaze hain?",o:["7","8","9","10"],a:1},
-  {q:"Quran ki sab se lambi Surah kaunsi hai?",o:["Surah Yaseen","Surah Baqarah","Surah Kahf","Surah Rahman"],a:1},
-  {q:"Roza kis Islami mahine mein farz hai?",o:["Shawwal","Rajab","Ramzan","Zil Hajj"],a:2},
-  {q:"Hazrat Abu Bakr رضی اللہ عنہ ka mashhoor laqab kya hai?",o:["Farooq","Siddiq","Ghani","Haider"],a:1},
-  {q:"Baitullah kis shehar mein hai?",o:["Madinah","Makkah","Jerusalem","Baghdad"],a:1},
-  {q:"Hanafi fiqh ke mutabiq wuzu ke farz kitne hain?",o:["3","4","5","6"],a:1},
-  {q:"Surah Fatiha ki mashhoor ginti ke mutabiq kitni ayaat hain?",o:["5","6","7","8"],a:2},
-  {q:"Hazrat Musa علیہ السلام par kaunsi kitab nazil hui?",o:["Zaboor","Injeel","Taurat","Quran"],a:2},
-  {q:"Islam ke bunyadi arkaan kitne hain?",o:["4","5","6","7"],a:1},
-  {q:"Ibtidaai hijrat-e-Muslimin kis mulk ki taraf hui?",o:["Madinah","Habsha","Taif","Kufa"],a:1},
-  {q:"Mashhoor riwayat ke mutabiq pehle muazzin kaun thay?",o:["Hazrat Bilal رضی اللہ عنہ","Hazrat Umar رضی اللہ عنہ","Hazrat Ali رضی اللہ عنہ","Hazrat Usman رضی اللہ عنہ"],a:0},
-  {q:"Ghazwa-e-Badr kis Hijri saal mein hua?",o:["1 Hijri","2 Hijri","3 Hijri","4 Hijri"],a:1},
-  {q:"Namaz-e-Janaza mein kitni takbeerein kahi jati hain?",o:["3","4","5","6"],a:1},
-  {q:"Hazrat Ibrahim علیہ السلام ka laqab kya hai?",o:["Khalilullah","Kaleemullah","Roohullah","Habibullah"],a:0},
-  {q:"Hadith ke mutabiq banday ke aamaal mein sab se pehle kis ibadat ka hisaab hoga?",o:["Roza","Zakat","Namaz","Hajj"],a:2},
-  {q:"Quran Majid kis zaban mein nazil hua?",o:["Farsi","Arabi","Ibrani","Suryani"],a:1},
-  {q:"Islam ka pehla qibla kya tha?",o:["Khana Kaaba","Masjid-e-Nabawi","Bait-ul-Maqdis","Masjid-e-Quba"],a:2}
+  {
+    "q": "Quran mein kitni suratein hain?",
+    "o": [
+      "110",
+      "114",
+      "116",
+      "120"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Quran ki sab se lambi surat?",
+    "o": [
+      "Al-Imran",
+      "Al-Baqarah",
+      "An-Nisa",
+      "Al-Maidah"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Quran ki sab se chhoti surat?",
+    "o": [
+      "Al-Asr",
+      "Al-Ikhlas",
+      "Al-Kawthar",
+      "An-Nasr"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Quran ki pehli surat?",
+    "o": [
+      "Al-Baqarah",
+      "Al-Fatiha",
+      "Al-Ikhlas",
+      "An-Nas"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Quran ki aakhri surat?",
+    "o": [
+      "Al-Falaq",
+      "Al-Ikhlas",
+      "Al-Kawthar",
+      "An-Nas"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Ayat-ul-Kursi kis surat mein hai?",
+    "o": [
+      "Al-Baqarah",
+      "Al-Imran",
+      "An-Nisa",
+      "Al-Maidah"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Ayat-ul-Kursi ka ayat number?",
+    "o": [
+      "255",
+      "256",
+      "257",
+      "258"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Surah Ikhlas mein kitni ayaat hain?",
+    "o": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Surah Fatiha mein kitni ayaat hain?",
+    "o": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Quran kis zaban mein nazil hua?",
+    "o": [
+      "Farsi",
+      "Arabi",
+      "Ibrani",
+      "Suryani"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Zaboor kis Nabi ko di gayi?",
+    "o": [
+      "Musa",
+      "Dawood",
+      "Isa",
+      "Ibrahim"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Taurat kis Nabi ko di gayi?",
+    "o": [
+      "Musa",
+      "Dawood",
+      "Isa",
+      "Yahya"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Injeel kis Nabi ko di gayi?",
+    "o": [
+      "Musa",
+      "Dawood",
+      "Isa",
+      "Sulaiman"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Bismillah ke baghair kaunsi surat shuru hoti hai?",
+    "o": [
+      "Al-Anfal",
+      "At-Tawbah",
+      "Yunus",
+      "Hud"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Bismillah do martaba kis surat mein aati hai?",
+    "o": [
+      "An-Naml",
+      "Maryam",
+      "Yusuf",
+      "Al-Kahf"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Ashab-e-Fil ka waqia kis surat mein hai?",
+    "o": [
+      "Al-Fil",
+      "Al-Qadr",
+      "Al-Asr",
+      "Al-Maun"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Ashab-e-Kahf ka waqia kis surat mein hai?",
+    "o": [
+      "Al-Kahf",
+      "Yasin",
+      "Maryam",
+      "Al-Mulk"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Makri ke naam par Quran ki surat?",
+    "o": [
+      "An-Naml",
+      "Al-Ankabut",
+      "Al-Fil",
+      "Al-Baqarah"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Madhumakhi ke naam par Quran ki surat?",
+    "o": [
+      "An-Nahl",
+      "An-Nas",
+      "Al-Alaq",
+      "Al-Maun"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Lohe ke naam par Quran ki surat?",
+    "o": [
+      "Al-Hadid",
+      "Al-Qamar",
+      "Al-Fajr",
+      "Al-Balad"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Hazrat Musa ke muqabil kaun tha?",
+    "o": [
+      "Namrood",
+      "Firawn",
+      "Jalut",
+      "Qarun"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hazrat Isa ki walida ka naam?",
+    "o": [
+      "Hawwa",
+      "Maryam",
+      "Asiya",
+      "Hajar"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hazrat Yusuf ke walid kaun thay?",
+    "o": [
+      "Ishaq",
+      "Yaqub",
+      "Ibrahim",
+      "Harun"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hazrat Yunus ko kis makhlooq ne nigal liya?",
+    "o": [
+      "Machhli",
+      "Oont",
+      "Parinda",
+      "Saanp"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Hazrat Ibrahim ka laqab?",
+    "o": [
+      "Khalilullah",
+      "Kaleemullah",
+      "Roohullah",
+      "Habibullah"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Aakhri Nabi kaun hain?",
+    "o": [
+      "Isa",
+      "Musa",
+      "Muhammad ﷺ",
+      "Ibrahim"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Nabi Kareem ﷺ ki walida ka naam?",
+    "o": [
+      "Amina",
+      "Halimah",
+      "Safiyyah",
+      "Khadijah"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Nabi Kareem ﷺ ke walid ka naam?",
+    "o": [
+      "Abu Talib",
+      "Abdullah",
+      "Abdul Muttalib",
+      "Hamza"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Nabi Kareem ﷺ kis qabeelay se thay?",
+    "o": [
+      "Banu Tamim",
+      "Quraysh",
+      "Aws",
+      "Khazraj"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Pehli wahi kis ghaar mein nazil hui?",
+    "o": [
+      "Thawr",
+      "Hira",
+      "Uhud",
+      "Saur"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Pehli wahi kis surat ki ibtidaai ayaat thin?",
+    "o": [
+      "Al-Fatiha",
+      "Al-Alaq",
+      "Al-Muddaththir",
+      "Al-Ikhlas"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hijrat ke safar mein Nabi ﷺ ke saathi?",
+    "o": [
+      "Umar",
+      "Abu Bakr",
+      "Ali",
+      "Usman"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Nabi ﷺ ne hijrat kis shehar ki taraf ki?",
+    "o": [
+      "Taif",
+      "Madinah",
+      "Shaam",
+      "Yemen"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Masjid-e-Quba kis shehar mein hai?",
+    "o": [
+      "Makkah",
+      "Madinah",
+      "Taif",
+      "Jerusalem"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Ghazwa-e-Badr kis Hijri saal hua?",
+    "o": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Ghazwa-e-Uhud kis Hijri saal hua?",
+    "o": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Sulh-e-Hudaybiyyah kis Hijri saal hui?",
+    "o": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Fath-e-Makkah kis Hijri saal hua?",
+    "o": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Nabi ﷺ ki pehli zawja kaun thin?",
+    "o": [
+      "Aisha",
+      "Khadijah",
+      "Hafsa",
+      "Sawdah"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Pehle Khalifa-e-Rashid kaun thay?",
+    "o": [
+      "Umar",
+      "Abu Bakr",
+      "Usman",
+      "Ali"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Doosre Khalifa-e-Rashid kaun thay?",
+    "o": [
+      "Abu Bakr",
+      "Umar",
+      "Usman",
+      "Ali"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Teesre Khalifa-e-Rashid kaun thay?",
+    "o": [
+      "Abu Bakr",
+      "Umar",
+      "Usman",
+      "Ali"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Chauthe Khalifa-e-Rashid kaun thay?",
+    "o": [
+      "Talha",
+      "Ali",
+      "Zubair",
+      "Muawiyah"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hazrat Abu Bakr ka laqab?",
+    "o": [
+      "Farooq",
+      "Siddiq",
+      "Ghani",
+      "Saifullah"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hazrat Umar ka mashhoor laqab?",
+    "o": [
+      "Siddiq",
+      "Farooq",
+      "Ghani",
+      "Amin"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hazrat Usman ka laqab?",
+    "o": [
+      "Zun-Noorain",
+      "Farooq",
+      "Siddiq",
+      "Asadullah"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Hazrat Khalid bin Waleed ka laqab?",
+    "o": [
+      "Saifullah",
+      "Farooq",
+      "Zun-Noorain",
+      "Siddiq"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Islam ke bunyadi arkaan kitne hain?",
+    "o": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Rozana farz namazein kitni hain?",
+    "o": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Fajr ki farz rakaat kitni hain?",
+    "o": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Zuhr ki farz rakaat kitni hain?",
+    "o": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Asr ki farz rakaat kitni hain?",
+    "o": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Maghrib ki farz rakaat kitni hain?",
+    "o": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Isha ki farz rakaat kitni hain?",
+    "o": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Muslimon ka qibla kya hai?",
+    "o": [
+      "Masjid-e-Aqsa",
+      "Khana Kaaba",
+      "Masjid-e-Quba",
+      "Masjid-e-Nabawi"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hanafi fiqh ke mutabiq wuzu ke farz kitne?",
+    "o": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Ramzan ke roze kis Islami mahine mein hain?",
+    "o": [
+      "Shawwal",
+      "Rajab",
+      "Ramzan",
+      "Zul-Hijjah"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Zakat ki aam mashhoor sharah kitni hai?",
+    "o": [
+      "1%",
+      "2.5%",
+      "5%",
+      "10%"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hajj kis Islami mahine mein ada hota hai?",
+    "o": [
+      "Ramzan",
+      "Shawwal",
+      "Zul-Hijjah",
+      "Muharram"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Eid-ul-Fitr kis mahine ki pehli tareekh ko hoti hai?",
+    "o": [
+      "Ramzan",
+      "Shawwal",
+      "Zul-Qadah",
+      "Muharram"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Eid-ul-Adha kis mahine mein hoti hai?",
+    "o": [
+      "Ramzan",
+      "Shawwal",
+      "Zul-Hijjah",
+      "Safar"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Waqfa-e-Arafat kis tareekh ko hota hai?",
+    "o": [
+      "8 Zul-Hijjah",
+      "9 Zul-Hijjah",
+      "10 Zul-Hijjah",
+      "12 Zul-Hijjah"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Safaa aur Marwah ke darmiyan amal?",
+    "o": [
+      "Tawaf",
+      "Sa'i",
+      "Rami",
+      "Wuquf"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Kaaba ke gird saat chakkar?",
+    "o": [
+      "Sa'i",
+      "Tawaf",
+      "Rami",
+      "Ihram"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Masjid-e-Aqsa kis shehar mein hai?",
+    "o": [
+      "Makkah",
+      "Madinah",
+      "Jerusalem",
+      "Taif"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Zamzam ka kunwan kis masjid mein hai?",
+    "o": [
+      "Masjid-e-Nabawi",
+      "Masjid-e-Haram",
+      "Masjid-e-Aqsa",
+      "Masjid-e-Quba"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Islami calendar ka pehla mahina?",
+    "o": [
+      "Safar",
+      "Muharram",
+      "Rajab",
+      "Ramzan"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Islami calendar ka aakhri mahina?",
+    "o": [
+      "Zul-Qadah",
+      "Zul-Hijjah",
+      "Shawwal",
+      "Ramzan"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Laylat-ul-Qadr ka zikr kis surat mein hai?",
+    "o": [
+      "Al-Qadr",
+      "Al-Fil",
+      "Al-Asr",
+      "Al-Kawthar"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Jumu'ah haftay ke kis din ko kehte hain?",
+    "o": [
+      "Monday",
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Sahih Bukhari ke musannif kaun hain?",
+    "o": [
+      "Imam Muslim",
+      "Imam Bukhari",
+      "Imam Tirmidhi",
+      "Imam Abu Dawood"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Sahih Muslim ke musannif kaun hain?",
+    "o": [
+      "Imam Muslim",
+      "Imam Bukhari",
+      "Imam Nasai",
+      "Imam Ibn Majah"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Jami Tirmidhi ke musannif?",
+    "o": [
+      "Imam Malik",
+      "Imam Tirmidhi",
+      "Imam Abu Dawood",
+      "Imam Nasai"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Muwatta ke musannif?",
+    "o": [
+      "Imam Shafii",
+      "Imam Malik",
+      "Imam Ahmad",
+      "Imam Bukhari"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hadith ki Isnad se murad?",
+    "o": [
+      "Hadith ka matn",
+      "Rawiyon ki sanad",
+      "Kitab ka naam",
+      "Bab ka tarjuma"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hadith ke Matn se murad?",
+    "o": [
+      "Rawiyon ki fehrist",
+      "Hadith ke alfaaz",
+      "Musannif ka naam",
+      "Jild ka number"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Adhan mein Hayya alas-salah ka matlab?",
+    "o": [
+      "Namaz ki taraf aao",
+      "Roze ki taraf aao",
+      "Zakat do",
+      "Hajj karo"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Allah ke nazdeek fazilat ka mayar Quran ke mutabiq?",
+    "o": [
+      "Maal",
+      "Nasab",
+      "Taqwa",
+      "Qabeela"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Nabi ﷺ ko kis umar mein nubuwwat mili?",
+    "o": [
+      "25",
+      "30",
+      "40",
+      "50"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Nabi ﷺ ka wisal kis shehar mein hua?",
+    "o": [
+      "Makkah",
+      "Madinah",
+      "Taif",
+      "Jerusalem"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hijrat ke baad Madinah ka purana naam?",
+    "o": [
+      "Yathrib",
+      "Najran",
+      "Khaybar",
+      "Yamamah"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Ghazwa-e-Khandaq ka doosra naam?",
+    "o": [
+      "Ahzab",
+      "Badr",
+      "Hunayn",
+      "Tabuk"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Ameen-ul-Ummah kis Sahabi ka laqab hai?",
+    "o": [
+      "Abu Ubaidah bin Jarrah",
+      "Bilal bin Rabah",
+      "Salman Farsi",
+      "Abu Hurairah"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Islam mein walidain ke sath husn-e-sulook kis ka haq hai?",
+    "o": [
+      "Sirf dost",
+      "Maa baap",
+      "Sirf padosi",
+      "Sirf tajir"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Sabr aur namaz se madad mangne ki taleem kis surat mein hai?",
+    "o": [
+      "Al-Baqarah",
+      "Al-Fil",
+      "Al-Kawthar",
+      "Al-Lahab"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Surah Al-Asr mein nijat ke liye kya bataya gaya?",
+    "o": [
+      "Sirf maal",
+      "Iman, nek amal, haq aur sabr ki naseehat",
+      "Safar",
+      "Tijarat"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Pehle muazzin-e-Islam kaun mashhoor hain?",
+    "o": [
+      "Bilal ibn Rabah",
+      "Abu Bakr",
+      "Umar",
+      "Usman"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Khana Kaaba kis shehar mein hai?",
+    "o": [
+      "Madinah",
+      "Makkah",
+      "Jerusalem",
+      "Baghdad"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Jannat ke kitne darwaze hain?",
+    "o": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Namaz-e-Janaza mein kitni takbeerein hoti hain?",
+    "o": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Quran ki kaunsi surat ko Umm-ul-Kitab kaha jata hai?",
+    "o": [
+      "Al-Fatiha",
+      "Al-Baqarah",
+      "Yasin",
+      "Al-Mulk"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Quran ki pehli wahi ka pehla lafz?",
+    "o": [
+      "Alhamdu",
+      "Iqra",
+      "Qul",
+      "Ya ayyuhal"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Quran mein Musa علیہ السلام ka zikr kis tarah hota hai?",
+    "o": [
+      "Nabi aur Rasool",
+      "Badshah",
+      "Farishte",
+      "Sahabi"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Quran mein Sulaiman علیہ السلام ko kis makhlooq ki boli samajhne ka ilm diya gaya?",
+    "o": [
+      "Parindon",
+      "Sirf machhliyon",
+      "Sirf oonton",
+      "Sirf ghodon"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Hazrat Ismail علیہ السلام ke walid kaun thay?",
+    "o": [
+      "Ishaq",
+      "Ibrahim",
+      "Yaqub",
+      "Yusuf"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Hazrat Maryam ke bete kaun thay?",
+    "o": [
+      "Yahya",
+      "Isa",
+      "Musa",
+      "Yusuf"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Kis Nabi ko Kaleemullah kaha jata hai?",
+    "o": [
+      "Musa",
+      "Dawood",
+      "Yusuf",
+      "Idris"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Kis Nabi ko Khalilullah kaha jata hai?",
+    "o": [
+      "Musa",
+      "Ibrahim",
+      "Isa",
+      "Yunus"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Quran mein insaniyat ko kis cheez se paida kiya gaya bataya gaya?",
+    "o": [
+      "Noor",
+      "Mitti",
+      "Aag",
+      "Hawa"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Surah Al-Kawthar mein kitni ayaat hain?",
+    "o": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Quran mein Ramzan ko kis cheez ke nuzool ka mahina kaha gaya?",
+    "o": [
+      "Taurat",
+      "Quran",
+      "Zaboor",
+      "Injeel"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Sahih Muslim ke baad mashhoor Sihah Sitta mein kaunsi kitab hai?",
+    "o": [
+      "Sunan Abu Dawood",
+      "Muwatta",
+      "Musnad Ahmad",
+      "Mishkat"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Sunan Abu Dawood ke musannif kaun hain?",
+    "o": [
+      "Imam Abu Dawood",
+      "Imam Nasai",
+      "Imam Tirmidhi",
+      "Imam Malik"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Sunan an-Nasai ke musannif kaun hain?",
+    "o": [
+      "Imam Nasai",
+      "Imam Ibn Majah",
+      "Imam Muslim",
+      "Imam Bukhari"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Sunan Ibn Majah ke musannif kaun hain?",
+    "o": [
+      "Imam Nasai",
+      "Imam Ibn Majah",
+      "Imam Tirmidhi",
+      "Imam Abu Dawood"
+    ],
+    "a": 1
+  }
 ];
 let quizIdx=0,quizScore=0,quizTimer=null,quizTimeLeft=15,quizRound=[],quizStreak=0,quizLocked=false;
 let myBest=parseInt(localStorage.getItem('noor_quiz_best')||'0',10);
