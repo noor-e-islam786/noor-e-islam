@@ -141,7 +141,7 @@ function changeLive(city){
 <p id="installHint" class="text-xs mt-2">Agar button se na ho to Chrome ke 3 dots > Add to Home Screen dabayein</p>
 <div class="flex flex-wrap justify-center gap-2 mt-4">
 <button class="navlink active" onclick="showPage('home',this)">Home</button>
-<button class="navlink" onclick="showPage('quran',this)">Quran</button>
+<a href="quran.html" class="navlink" style="text-decoration:none">Quran</a>
 <a href="tilawat.html" style="background:#7c3aed;color:white;padding:10px 14px;border-radius:20px;font-weight:bold;text-decoration:none">🎧 Tilawat-e-Quran</a>
 <button class="navlink" onclick="showPage('hadith',this)">Hadith</button>
 <button class="navlink" onclick="window.location.href='tafseer.html'">📖 Tafheem-ul-Quran - Maududi</button>
@@ -202,7 +202,7 @@ function changeLive(city){
   <p class="text-xs mt-2 text-gray-500">Counter band kar ke bhi yaad rahega, save ho jata hai.</p>
 </div>
 <p class="mt-3">Quran <b>API se</b> - Hadith <b>API se</b> - Dua <b>Mukammal Arabic + Urdu Tarjuma</b></p>
-<button class="btn mt-4" onclick="showPage('quran',document.querySelectorAll('.navlink')[1])">📖 Mukammal Quran</button>
+<button class="btn mt-4" onclick="window.location.href='quran.html'">📖 Mukammal Quran</button>
 <button class="btn mt-2" style="background:#d97706" onclick="showPage('hadith',document.querySelectorAll('.navlink')[2])">📖 Mukammal Hadith</button>
 <button class="btn mt-2" style="background:#2563eb" onclick="showPage('dua',document.querySelectorAll('.navlink')[3])">🤲 Mukammal Duain</button>
 </div>
