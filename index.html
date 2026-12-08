@@ -89,7 +89,7 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
     <button onclick="changeLive('madina')" id="btnMadina" style="padding:10px 20px;border:none;border-radius:20px;background:#fff;color:#000;font-weight:bold;cursor:pointer;">🕌 Madina Live</button>
   </div>
   <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;">
-    <iframe id="liveFrame" src="https://www.youtube.com/embed/IsJTAdC3-Jw" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    <iframe id="liveFrame" loading="lazy" src="https://www.youtube.com/embed/IsJTAdC3-Jw" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen allow="autoplay; encrypted-media"></iframe>
   </div>
   <p style="color:#ccc;font-size:13px;margin-top:10px;">Makkah Mukarramah aur Madina Munawwara se Live - Noor-e-Islam</p>
 </div>
@@ -1748,7 +1748,7 @@ async function copyLink(){
 }
 </script>
 <!-- AZAN + QURAN REMINDER START -->
-<audio id="azanAudio" src="azan.mp3" preload="auto"></audio>
+<audio id="azanAudio" src="azan.mp3" preload="none"></audio>
 
 <button onclick="document.getElementById('azanAudio').play()" style="position:fixed; bottom:20px; right:20px; z-index:9999; padding:12px 18px; background:#0a7a42; color:white; border:none; border-radius:50px; font-size:15px; box-shadow:0 4px 10px rgba(0,0,0,0.3);">🔊 Azan Test Karo</button>
 
