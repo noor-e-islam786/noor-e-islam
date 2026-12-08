@@ -49,7 +49,7 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
 .userTable th{background:#059669;color:#fff}
 .searchBtn,.langBtn,.tarjumaBtn{padding:10px 8px;background:#ecfdf5;border:2px solid #a7f3d0;border-radius:12px;font-weight:bold;color:#065f46;cursor:pointer;text-align:center;font-size:13px}
 .searchBtn.active,.langBtn.active,.tarjumaBtn.active{background:#059669;color:#fff}
-.kaabaBg{background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/The_Kabah_in_the_Grand_Mosque_of_Makkah%2C_Saudi_Arabia_%2852501405646%29.jpg/960px-The_Kabah_in_the_Grand_Mosque_of_Makkah%2C_Saudi_Arabia_%2852501405646%29.jpg');background-size:cover;background-position:center}
+.kaabaBg{background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),url('The_Kabah_in_the_Grand_Mosque_of_Makkah,_Saudi_Arabia_(52501405646)%20(1).jpg');background-size:cover;background-position:center}
 .gumbadBg{background-image:linear-gradient(rgba(4,60,40,.75),rgba(0,0,0,.85)),url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Dome_of_Prophet%27s_Mosque_-_Medina.jpg/960px-Dome_of_Prophet%27s_Mosque_-_Medina.jpg');background-size:cover;background-position:center}
 #installBtn{display:inline-block}
 </style>
@@ -80,7 +80,7 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
 </script>
 </head>
 <body>
-<div id="mainContent">
+<main id="mainContent">
 <div class="max-w-4xl mx-auto p-4">
 <!-- LIVE MAKKAH / MADINA START -->
 <div style="max-width:750px;margin:20px auto;padding:15px;background:#000;border-radius:15px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.3);">
@@ -93,22 +93,30 @@ input,select{border:2px solid #d1fae5;padding:12px;border-radius:12px;width:100%
     <button onclick="changeLive('madina')" id="btnMadina" style="padding:10px 20px;border:none;border-radius:20px;background:#fff;color:#000;font-weight:bold;cursor:pointer;">🕌 Madina Live</button>
   </div>
   <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;">
-    <iframe id="liveFrame" loading="lazy" src="https://www.youtube.com/embed/IsJTAdC3-Jw" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    <button type="button" id="livePlaceholder" onclick="changeLive('makkah')" aria-label="Makkah live stream chalayein" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#10251e;color:#fff;font-size:18px;font-weight:bold;cursor:pointer;">▶ Makkah Live chalane ke liye yahan dabayein</button>
   </div>
   <p style="color:#ccc;font-size:13px;margin-top:10px;">Makkah Mukarramah aur Madina Munawwara se Live - Noor-e-Islam</p>
 </div>
 <script>
 function changeLive(city){
-  let frame = document.getElementById('liveFrame');
-  let b1 = document.getElementById('btnMakkah');
-  let b2 = document.getElementById('btnMadina');
-  if(city === 'makkah'){
-    frame.src = "https://www.youtube.com/embed/IsJTAdC3-Jw";
-    b1.style.background = "#d4af37"; b2.style.background = "#fff";
-  } else {
-    frame.src = "https://www.youtube.com/embed/10aUPlTW8wQ";
-    b1.style.background = "#fff"; b2.style.background = "#d4af37";
+  const container=document.getElementById('liveFrame')?.parentElement||document.querySelector('#livePlaceholder')?.parentElement;
+  const url=city==='makkah'?"https://www.youtube.com/embed/IsJTAdC3-Jw":"https://www.youtube.com/embed/10aUPlTW8wQ";
+  let frame=document.getElementById('liveFrame');
+  if(!frame && container){
+    container.innerHTML='';
+    frame=document.createElement('iframe');
+    frame.id='liveFrame';
+    frame.title=city==='makkah'?'Makkah Mukarramah live stream':'Madina Munawwara live stream';
+    frame.loading='lazy';
+    frame.allowFullscreen=true;
+    frame.allow='autoplay; encrypted-media; picture-in-picture';
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+    container.appendChild(frame);
   }
+  if(frame){frame.src=url;frame.title=city==='makkah'?'Makkah Mukarramah live stream':'Madina Munawwara live stream';}
+  const b1=document.getElementById('btnMakkah'),b2=document.getElementById('btnMadina');
+  if(b1&&b2){b1.style.background=city==='makkah'?'#d4af37':'#fff';b2.style.background=city==='madina'?'#d4af37':'#fff';}
 }
 </script>
 <!-- LIVE MAKKAH / MADINA END -->
@@ -359,7 +367,7 @@ function changeLive(city){
     <b>🏆 TOP 10 CHAMPIONS - LIVE LEADERBOARD</b>
     <div id="leaderboardBox" class="mt-2 text-sm">Load ho raha hai...</div>
   </div>
-</div>
+</main>
 <script>
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
