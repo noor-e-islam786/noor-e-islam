@@ -50,11 +50,11 @@
 <section class="panel" id="dua-reader">
 <h2>Online Dua Reader</h2>
 <p>Interactive dua reader neeche baghair login ke khulta hai. Apni pasand ki dua category select karein aur Arabic matn aur Urdu tarjuma parhein.</p>
-<iframe id="appFrame" title="Noor-e-Islam Dua Reader" src="index.html"></iframe>
+<iframe id="appFrame" title="Noor-e-Islam Dua Reader" src="index.html" loading="lazy"></iframe>
 </section>
 </main>
 <script>
-(() => {const frame=document.getElementById('appFrame');let timer;function showFeature(){try{const doc=frame.contentDocument;if(!doc)return;const main=doc.getElementById('mainContent');if(!main||getComputedStyle(main).display==='none')return;const host=main.querySelector('.max-w-4xl'),feature=doc.getElementById('dua');if(!host||!feature)return;Array.from(host.children).forEach(child=>child.style.display=child===feature?'block':'none');feature.classList.add('active');feature.style.margin='0 auto';feature.style.maxWidth='760px';if(timer)clearInterval(timer)}catch(_){}}frame.addEventListener('load',()=>{showFeature();timer=setInterval(showFeature,400)})})();
+(() => {const frame=document.getElementById('appFrame');frame.addEventListener('load',()=>{let attempts=0;function showFeature(){try{const doc=frame.contentDocument;if(!doc)return;const main=doc.getElementById('mainContent');const host=main&&main.querySelector('.max-w-4xl');const feature=doc.getElementById('dua');if(main&&host&&feature&&getComputedStyle(main).display!=='none'){Array.from(host.children).forEach(child=>child.style.display=child===feature?'block':'none');feature.classList.add('active');feature.style.margin='0 auto';feature.style.maxWidth='760px';return;}}catch(_){}if(++attempts<40)requestAnimationFrame(showFeature);}requestAnimationFrame(showFeature);},{once:true});})();
 </script>
 </body>
 </html>
