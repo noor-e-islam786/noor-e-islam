@@ -27,6 +27,12 @@
 </head>
 <body>
 <main class="wrap">
+<section class="panel" id="dua-reader">
+<h2>Online Dua Reader</h2>
+<p>Interactive dua reader neeche baghair login ke khulta hai. Apni pasand ki dua category select karein aur Arabic matn aur Urdu tarjuma parhein.</p>
+<iframe id="appFrame" title="Noor-e-Islam Dua Reader" src="index.html" loading="lazy"></iframe>
+</section>
+
 <section class="hero">
 <h1>Masnoon Duain in Urdu – Arabic aur Tarjuma</h1>
 <p>Rozana zindagi mein parhi jane wali duain Arabic matn aur Urdu tarjume ke sath parhein. Subah, shaam, namaz, neend, safar, khane aur ghar se mutalliq duaon ke liye neeche reader kholein.</p>
@@ -47,11 +53,7 @@
 <h2>Noor-e-Islam ke mazeed safhay</h2>
 <nav class="links"><a href="quran.html">Quran Urdu Tarjuma</a><a href="hadith.html">Hadith in Urdu</a><a href="tafseer.html">Tafseer-ul-Quran</a><a href="tilawat.html">Quran Tilawat</a><a href="asma.html">Asma-ul-Husna</a><a href="index.html">Home</a></nav>
 </section>
-<section class="panel" id="dua-reader">
-<h2>Online Dua Reader</h2>
-<p>Interactive dua reader neeche baghair login ke khulta hai. Apni pasand ki dua category select karein aur Arabic matn aur Urdu tarjuma parhein.</p>
-<iframe id="appFrame" title="Noor-e-Islam Dua Reader" src="index.html" loading="lazy"></iframe>
-</section>
+
 </main>
 <script>
 (() => {const frame=document.getElementById('appFrame');frame.addEventListener('load',()=>{let attempts=0;function showFeature(){try{const doc=frame.contentDocument;if(!doc)return;const main=doc.getElementById('mainContent');const host=main&&main.querySelector('.max-w-4xl');const feature=doc.getElementById('dua');if(main&&host&&feature&&getComputedStyle(main).display!=='none'){Array.from(host.children).forEach(child=>child.style.display=child===feature?'block':'none');feature.classList.add('active');feature.style.margin='0 auto';feature.style.maxWidth='760px';return;}}catch(_){}if(++attempts<40)requestAnimationFrame(showFeature);}requestAnimationFrame(showFeature);},{once:true});})();
