@@ -19,6 +19,7 @@
   gtag('config', 'G-BBW47K8PFF');
 </script>
 </head>
-<body><iframe id="appFrame" title="Noor-e-Islam Quiz Battle" src="index.html"></iframe><script>
+<body>
+<div id="siteBackButton" style="max-width:1200px;margin:10px auto;padding:0 16px;text-align:left"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}" style="border:0;border-radius:10px;background:#08734b;color:#fff;padding:9px 17px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 2px 7px #0002">← Back</button></div><iframe id="appFrame" title="Noor-e-Islam Quiz Battle" src="index.html"></iframe><script>
 (() => {const frame=document.getElementById('appFrame');let timer;function showFeature(){try{const doc=frame.contentDocument;if(!doc)return;const main=doc.getElementById('mainContent');if(!main||getComputedStyle(main).display==='none')return;const host=main.querySelector('.max-w-4xl'),feature=doc.getElementById('quiz');if(!host||!feature)return;Array.from(host.children).forEach(child=>child.style.display=child===feature?'block':'none');feature.classList.add('active');feature.style.margin='0 auto';feature.style.maxWidth='760px';if(timer)clearInterval(timer)}catch(_){}}frame.addEventListener('load',()=>{showFeature();timer=setInterval(showFeature,400)})})();
 </script></body></html>
