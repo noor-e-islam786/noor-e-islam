@@ -10,6 +10,7 @@ const featurePages = {
   home: 'home.html',
   quran: 'quran.html',
   hadith: 'hadith.html',
+  tafseer: 'tafseer.html',
   dua: 'dua.html',
   fiqh: 'fiqh.html',
   hajj: 'hajj.html',
@@ -44,6 +45,7 @@ self.addEventListener('fetch', event => {
           document.querySelectorAll('.kaabaBg .navlink').forEach(button => {
             const label = button.textContent.trim();
             const key = label.includes('Home') ? 'home' :
+              label.includes('Quran Tafseer') ? 'tafseer' :
               label.includes('Quran') ? 'quran' :
               label.includes('Hadith') ? 'hadith' :
               label.includes('Dua') ? 'dua' :
