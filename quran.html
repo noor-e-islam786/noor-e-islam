@@ -36,17 +36,11 @@
 <div class="controls">
 <div><label for="surah">Surah select karein</label><select id="surah"><option>Surah list load ho rahi hai...</option></select></div>
 <div><label for="edition">Urdu tarjuma</label><select id="edition"><option value="ar">Arabic Uthmani — Tanzil v1.1 (available offline)</option><option value="ur.kanzuliman">Kanz-ul-Iman — full local text</option><option value="ur.jalandhry">Fateh Muhammad Jalandhry — full local text</option><option value="ur.maududi">Tafheem-ul-Quran — full local text</option><option value="ur.taqiusmani" disabled>Aasan Tarjuma-e-Quran — permission pending</option><option value="ur.israr" disabled>Bayan-ul-Quran — permission pending</option><option value="ur.junagarhi">Muhammad Junagarhi — full local text</option></select></div>
-<div><label for="ayah">Ayat number (optional)</label><input id="ayah" type="number" min="1" placeholder="Khali chhorein to poori Surah"></div>
+<div><label for="ayah">Ayat number ya lafz / jumla (optional)</label><input id="ayah" type="text" inputmode="text" placeholder="Ayat no. ya lafz likhein؛ khali chhorein to poori Surah"></div>
 <div style="display:flex;align-items:end"><button class="btn" id="load" style="width:100%">Surah Parhein</button></div>
 </div>
 <p id="status" class="status" role="status">Surah list load ho rahi hai...</p>
-</section>
-
-<section class="panel" id="quran-search">
-<h2>🔎 Quran mein lafz se talash</h2>
-<p>Arabic aur installed Urdu tarjumoñ mein poore Quran ki local search. Search result ayat reference ke sath khulega.</p>
-<div class="controls"><div><label for="qsearch">Lafz / jumla</label><input id="qsearch" type="search" placeholder="مثلاً صبر، نماز، رحمت یا کوئی عربی لفظ"></div><div style="display:flex;align-items:end"><button class="btn" id="qsearchBtn" style="width:100%">Quran mein talash karein</button></div></div>
-<p id="qsearchStatus" class="status" role="status" aria-live="polite"></p><div id="qsearchResults"></div>
+<p id="qsearchStatus" class="status" role="status" aria-live="polite">Ayat number ya lafz se talash optional hai.</p><div id="qsearchResults"></div>
 </section>
 
 <section id="result" aria-live="polite"></section>
@@ -199,8 +193,10 @@ async function init(){
  }catch(e){$('status').textContent='Quran data load nahi ho saka. Page refresh karein; agar masla rahe to humein batayein.';}
 }
 async function loadSurah(){
- const n=Number($('surah').value),ayah=Number($('ayah').value),edition=$('edition').value;
+ const n=Number($('surah').value),rawAyah=$('ayah').value.trim(),edition=$('edition').value;
  if(!n||n<1||n>114)return;
+ if(rawAyah && !/^\d+$/.test(rawAyah)){await searchQuran();return;}
+ const ayah=rawAyah?Number(rawAyah):0;
  if(ayah&&(!Number.isInteger(ayah)||ayah<1||ayah>AYAH_COUNTS[n-1])){$('status').textContent='Is Surah mein itni ayat nahi hain.';return;}
  const start=AYAH_COUNTS.slice(0,n-1).reduce((a,b)=>a+b,0),end=start+AYAH_COUNTS[n-1];
  let verses=quranLines.slice(start,end).map((text,i)=>({text,number:i+1}));
@@ -283,7 +279,7 @@ async function getSearchCorpus(){
  searchCorpus=corpus;return corpus;
 }
 async function searchQuran(){
- const raw=$('qsearch').value.trim(),query=normSearch(raw);
+ const raw=$('ayah').value.trim(),query=normSearch(raw);
  if(query.length<2){$('qsearchStatus').textContent='Kam az kam 2 huruf likhein.';return;}
  $('qsearchResults').replaceChildren();$('qsearchStatus').textContent='Arabic aur 4 Urdu tarjumoñ mein search ho rahi hai…';
  try{
@@ -298,9 +294,8 @@ async function searchQuran(){
   });
  }catch(e){$('qsearchStatus').textContent='Search data load nahi hui: '+e.message;}
 }
-$('qsearchBtn').addEventListener('click',searchQuran);
-$('qsearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchQuran();});
 $('load').addEventListener('click',loadSurah);
+$('ayah').addEventListener('keydown',e=>{if(e.key==='Enter')loadSurah();});
 $('surah').addEventListener('change',()=>$('ayah').value='');
 init();
 </script>
